@@ -172,6 +172,14 @@ a.q:hover{color:var(--ai);background-size:100% 1px}
 /* 人別・読み解き */
 .plinks{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:32px}
 .essay{max-width:780px;margin:0 0 56px;padding:clamp(24px,4vw,44px);background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -24px var(--shadow)}
+.nears{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin:0 0 44px}
+.near{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:7px;padding:18px 20px;background:var(--sheet);border:1px solid var(--line);border-radius:4px;transition:transform .2s,box-shadow .2s}
+.near:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px var(--shadow)}
+.near:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.nn{font:800 20px "Shippori Mincho B1",serif}.nn small{font-size:.6em;font-weight:600;color:var(--sub);margin-left:3px}
+.nt{font:700 14px/1.5 "Shippori Mincho B1",serif;color:var(--ai)}
+.nr{font-size:12.5px;line-height:1.6}.nr b{display:block;font-weight:500;font-size:11px;color:var(--faint)}
+.pnote{margin:-4px 0 14px;font-size:12.5px;color:var(--sub)}
 .essay{position:relative;overflow:hidden}.essay>:not(.pani){position:relative}
 .pani{position:absolute;right:-6%;bottom:-8%;width:min(64%,460px);height:auto;fill:var(--ai);opacity:.07;pointer-events:none}
 .pname{margin:0;font:800 clamp(24px,3.4vw,30px)/1.3 "Shippori Mincho B1",serif;letter-spacing:.04em}
@@ -274,6 +282,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
  </section>
 
  <section class="view wrap vpad" id="v-people" hidden>
+  <div id="pnear"></div>
   <div class="plinks" id="plist"></div>
   <div id="pprof"></div>
   <div class="grid" id="pgrid"></div>
@@ -623,10 +632,26 @@ async function saveImg(u){
  if(/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
  const url=URL.createObjectURL(blob),dl=document.createElement("a");dl.href=url;dl.download=file.name;document.body.appendChild(dl);dl.click();dl.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("画像を保存しました");
 }
+const normI=v=>String(v).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+function closeness(a,b){
+ let sc=0,shared=0;const same=[];
+ for(const th of themes()){const x=items(a,th.id),y=items(b,th.id);if(!has(x)||!has(y))continue;shared++;
+  const ys=y.map(normI).filter(Boolean);
+  for(const v of x){const n=normI(v);if(!n)continue;if(ys.some(q=>q===n||(q.length>=3&&n.length>=3&&(q.includes(n)||n.includes(q))))){sc+=3;same.push(v.trim())}}}
+ const va=(S.profiles[a]||{}).values||[],vb=(S.profiles[b]||{}).values||[];
+ const common=va.filter(v=>vb.includes(v));sc+=common.length*2+shared*.2;
+ return {sc,same,common};
+}
 function renderPeople(){
  const all=themes(),me=myName();
- const us=Object.keys(S.ans).filter(u=>all.some(th=>has(items(u,th.id)))).sort((a,b)=>(b===me)-(a===me));
+ const cnt=u=>all.filter(th=>has(items(u,th.id))).length;
+ const mine=!!me&&cnt(me)>0;
+ const sc={};if(mine)for(const u of Object.keys(S.ans))if(u!==me)sc[u]=closeness(me,u);
+ const us=Object.keys(S.ans).filter(u=>cnt(u)>0).sort((a,b)=>((b===me)-(a===me))||(mine?(sc[b].sc-sc[a].sc):(cnt(b)-cnt(a))));
  if(!us.includes(S.person))S.person=us[0]||null;
+ const near=mine?us.filter(u=>u!==me&&sc[u].sc>0).slice(0,3):[];
+ $("#pnear").innerHTML=near.length?'<h2 class="sh">あなたと近い人</h2><div class="nears">'+near.map(u=>{const o=sc[u],p=S.profiles[u]||{};return `<button class="near" data-person="${esc(u)}"><span class="nn">${esc(u)}<small>さん</small></span>${p.title?`<span class="nt">${esc(p.title)}</span>`:""}${o.same.length?`<span class="nr"><b>同じものを選んでいます</b>${o.same.slice(0,3).map(esc).join("・")}</span>`:""}${o.common.length?`<span class="nr"><b>近い価値観</b>${o.common.slice(0,4).map(esc).join("・")}</span>`:""}</button>`}).join("")+'</div><h2 class="sh">みんなの手帖</h2><p class="pnote">あなたと近い順に並んでいます</p>'
+  :(mine?"":'<p class="pnote">名前を登録して書くと、あなたと好みや価値観の近い人が上に並びます。</p>');
  $("#plist").innerHTML=us.length?us.map(u=>`<button class="f" aria-pressed="${u===S.person}" data-person="${esc(u)}">${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も書いていません。</p>';
  $("#pprof").innerHTML=S.person?profHTML(S.person):"";
  fitTitles();
@@ -698,7 +723,7 @@ document.addEventListener("click",e=>{
  else if(t.dataset.cat){S.cat=t.dataset.cat;render()}
  else if(t.dataset.theme){S.theme=t.dataset.theme;S.topen=true;renderThemes();scrollTo({top:0})}
  else if(t.dataset.img)saveImg(t.dataset.img);
- else if(t.dataset.person){S.person=t.dataset.person;render()}
+ else if(t.dataset.person){S.person=t.dataset.person;render();if(t.classList.contains("near"))$("#pprof").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(t.dataset.up){const k=+t.dataset.up,a=$("#i"+k),b=$("#i"+(k-1));[a.value,b.value]=[b.value,a.value]}
  else if(t.id==="add")openAdd();
  else if(t.id==="dSave")deckSave();
