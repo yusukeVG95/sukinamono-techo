@@ -14,7 +14,7 @@
    PICTURE: 紙の束から1枚ずつめくる「いまの一枚」と、版画のカバーが並ぶ棚
    COLOUR and TYPE: 白い紙 #fbfaf7、藍墨 #1c2633、藍 #2a4a7a の一色刷り／Shippori Mincho B1 + Zen Kaku Gothic New
    LAYOUT: 細いヘッダー → 見出しと進捗 → いまの一枚 → 罫線で区切った棚 */
-:root{color-scheme:light dark;--paper:light-dark(#fbfaf7,#14181e);--sheet:light-dark(#ffffff,#1a1f27);--ink:light-dark(#1c2633,#e8e5de);--sub:light-dark(#6b7380,#a2a8b1);--faint:light-dark(#9aa1ab,#6f7681);--line:light-dark(#e3e1db,#2b313a);--ai:light-dark(#2a4a7a,#a9c1e6);--aiInk:light-dark(#fff,#14181e);--rule:light-dark(rgba(42,74,122,.09),rgba(169,193,230,.10));--shadow:light-dark(rgba(28,38,51,.10),rgba(0,0,0,.45))}
+:root{color-scheme:light dark;--paper:light-dark(#fbfaf7,#14181e);--sheet:light-dark(#ffffff,#1a1f27);--ink:light-dark(#1c2633,#e8e5de);--sub:light-dark(#4a5361,#b9bec6);--faint:light-dark(#6f7785,#8f96a1);--line:light-dark(#e3e1db,#2b313a);--ai:light-dark(#2a4a7a,#a9c1e6);--aiInk:light-dark(#fff,#14181e);--rule:light-dark(rgba(42,74,122,.09),rgba(169,193,230,.10));--shadow:light-dark(rgba(28,38,51,.10),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -55,8 +55,7 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 .deck::before{transform:translate(8px,10px) rotate(1.6deg)}
 .deck::after{transform:translate(-6px,6px) rotate(-1.2deg)}
 .deck.flat::before,.deck.flat::after{display:none}
-.sw{position:relative;z-index:1;background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -18px var(--shadow),0 2px 6px var(--shadow);padding:16px 16px 22px;touch-action:pan-y;cursor:grab;user-select:none;transition:transform .45s cubic-bezier(.3,1.35,.5,1),opacity .35s;
- background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);background-position:0 18px}
+.sw{position:relative;z-index:1;background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -18px var(--shadow),0 2px 6px var(--shadow);padding:16px 16px 22px;touch-action:pan-y;cursor:grab;user-select:none;transition:transform .45s cubic-bezier(.3,1.35,.5,1),opacity .35s}
 .sw.drag{transition:none;cursor:grabbing}
 .sw input{user-select:text}
 .swcv{border-radius:2px;overflow:hidden}.swcv .cv{aspect-ratio:2/1}
@@ -67,9 +66,9 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 .fld{display:flex;align-items:center;gap:12px;margin:0 6px}
 .fld .n{width:1.3em;text-align:center;font-size:20px;color:var(--faint);flex:none}
 .fld:first-of-type .n{color:var(--ai)}
-.fld input{flex:1;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:10px 2px;min-height:44px;font:16px "Zen Kaku Gothic New",sans-serif;color:var(--ink)}
+.fld input{flex:1;border:0;border-bottom:1px solid light-dark(#c9ccd2,#3a414c);background:transparent;border-radius:0;padding:10px 2px;min-height:44px;font:16px "Zen Kaku Gothic New",sans-serif;color:var(--ink)}
 .fld input:focus{outline:0;border-bottom-color:var(--ai)}
-.fld input::placeholder{color:var(--faint)}
+.fld input::placeholder{color:light-dark(#8a919c,#7d848f)}
 .acts2{display:flex;justify-content:center;gap:36px;margin-top:22px}
 .rb{display:grid;justify-items:center;gap:6px;border:0;background:none;cursor:pointer;font-size:12px;color:var(--sub)}
 .rb i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--sheet);transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s}
@@ -104,9 +103,9 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 .card:hover .cvw{transform:translateY(-4px);box-shadow:0 14px 28px -12px var(--shadow)}
 .card .meta{margin:4px 0 0}
 .card h3{margin:0;font-size:21px;line-height:1.4;font-weight:800}
-.card.empty .cvw{opacity:.62}
+.card.empty .cvw{opacity:.8}
 .card.empty h3{color:var(--sub)}
-.blank{margin:0;color:var(--faint);font-size:13px}
+.blank{margin:0;color:var(--sub);font-size:13px}
 .rank{list-style:none;margin:0;padding:0}
 .rank li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
 .rank li:first-child{border-top:1px solid var(--line)}
@@ -144,15 +143,18 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 
 /* 人別・読み解き */
 .plinks{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:32px}
-.essay{max-width:700px;margin:0 0 56px;padding:0 0 40px;border-bottom:1px solid var(--line)}
-.essay .pk{margin:0 0 6px;font-size:13px;color:var(--ai)}
-.essay h2{margin:0 0 26px;font-size:clamp(28px,4.4vw,42px);line-height:1.35;font-weight:800}
-.essay .body p{margin:0 0 1.1em;font-size:16px;line-height:2.05;text-align:justify}
-.nb{display:inline-block}
-.ptags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;font-size:13px;color:var(--sub)}
+.essay{max-width:780px;margin:0 0 56px;padding:clamp(24px,4vw,44px);background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -24px var(--shadow)}
+.pname{margin:0;font:800 clamp(24px,3.4vw,30px)/1.3 "Shippori Mincho B1",serif;letter-spacing:.04em}
+.pname span{font-size:.6em;font-weight:600;margin-left:.2em;color:var(--sub)}
+.essay .pk{margin:2px 0 18px;font-size:13px;color:var(--sub)}
+.ptitle{margin:0 0 22px;font-weight:800;line-height:1.4;color:var(--ai)}
+.ptitle .nb{display:block;white-space:nowrap}
+.essay .body p{margin:0 0 .9em;font-size:15.5px;line-height:1.95;text-align:justify}
+.ptags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;font-size:13px;color:var(--sub)}
 .ptags span::before{content:"— ";color:var(--faint)}
-.essay .pm{font-size:12px;color:var(--faint);margin:18px 0 0}
-.essay.wait{color:var(--sub)}
+.essay .pm{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.essay .pm b{font:800 12px "Shippori Mincho B1",serif;color:var(--ink);letter-spacing:.06em}
+.essay.wait{color:var(--sub);box-shadow:none;background:transparent;border-style:dashed}
 .essay.wait p{margin:0}
 
 /* ダイアログ */
@@ -179,8 +181,8 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .foot{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;font-size:12px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media(max-width:760px){.intro{grid-template-columns:1fr}.thead{grid-template-columns:1fr}.tabs{order:3;width:100%;margin:0 0 4px -12px}.bar{padding-top:6px}.who{margin-left:auto}}
-@media(max-width:600px){.keys{display:none}.search{width:100%}.sp{display:none}.grid{gap:36px 20px}.essay .body p{text-align:left}}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.thead{grid-template-columns:1fr}.tabs{order:3;width:100%;margin:0 0 4px;justify-content:space-between}.tab{padding:10px 4px}.tab[aria-current=true]::after{left:4px;right:4px}.bar{padding-top:6px;gap:4px 12px}.who{margin-left:auto;max-width:46vw}}
+@media(max-width:600px){.essay{padding:22px 20px 18px;margin-bottom:40px}.essay .body p{font-size:13.5px;line-height:1.8;margin-bottom:.7em;text-align:left}.essay .pk{margin-bottom:12px}.ptitle{margin-bottom:14px}.ptags{font-size:12px;margin-top:10px}.deck{width:calc(100% - 12px)}.deck::before{transform:translate(5px,6px) rotate(1deg)}.deck::after{transform:translate(-4px,4px) rotate(-.8deg)}.sw{padding:12px 12px 18px}.acts2{gap:28px}.tools{gap:10px 16px}.tools .btn{margin-left:auto}.keys{display:none}.search{width:100%}.sp{display:none}.grid{gap:36px 20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head>
 <body>
@@ -532,15 +534,24 @@ function renderThemes(){
 }
 function profHTML(u){
  const p=S.profiles[u],n=themes().filter(th=>has(items(u,th.id))).length;
- if(p&&p.title)return `<article class="essay"><p class="pk">${esc(u)} さんは、こんな人かもしれません</p><h2>${String(p.title).split("、").map((x,i,a)=>`<span class="nb">${esc(x)}${i<a.length-1?"、":""}</span>`).join("")}</h2><div class="body">${String(p.text||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}</div>${Array.isArray(p.tags)&&p.tags.length?`<div class="ptags">${p.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="pm">${esc(p.n||"")}ページの回答から、Claudeが読み解きました${p.at?"　"+esc(new Date(p.at).toLocaleDateString("ja-JP",{month:"long",day:"numeric"}))+"更新":""}</p></article>`;
+ if(p&&p.title)return `<article class="essay"><p class="pname">${esc(u)}<span>さん</span></p><p class="pk">は、こんな人かもしれません</p><h2 class="ptitle">${String(p.title).split("、").map((x,i,a)=>`<span class="nb">${esc(x)}${i<a.length-1?"、":""}</span>`).join("")}</h2><div class="body">${String(p.text||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}</div>${Array.isArray(p.tags)&&p.tags.length?`<div class="ptags">${p.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="pm"><span>${esc(p.n||"")}ページの回答から、Claudeが読み解きました${p.at?"　"+esc(new Date(p.at).toLocaleDateString("ja-JP",{month:"long",day:"numeric"}))+"更新":""}</span><b>好きなもの手帖</b></p></article>`;
  return `<article class="essay wait"><p class="pk">どんな人かの読み解き</p><p>${n>=5?"次の更新（平日12時・18時）で、回答から読み解いた「どんな人か」がここに載ります。":`あと${5-n}ページ書くと、回答から読み解いた「どんな人か」がここに載ります。`}</p></article>`;
 }
+function fitTitles(){
+ for(const el of document.querySelectorAll(".ptitle")){
+  const w=el.clientWidth;if(!w)continue;
+  const L=Math.max(...[...el.querySelectorAll(".nb")].map(x=>[...x.textContent].length),1);
+  el.style.fontSize=Math.max(16,Math.min(40,Math.floor(w/(L*1.0))))+"px";
+ }
+}
+window.addEventListener("resize",()=>{clearTimeout(window.__ft);window.__ft=setTimeout(fitTitles,120)});
 function renderPeople(){
  const all=themes(),me=myName();
  const us=Object.keys(S.ans).filter(u=>all.some(th=>has(items(u,th.id)))).sort((a,b)=>(b===me)-(a===me));
  if(!us.includes(S.person))S.person=us[0]||null;
  $("#plist").innerHTML=us.length?us.map(u=>`<button class="f" aria-pressed="${u===S.person}" data-person="${esc(u)}">${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も書いていません。</p>';
  $("#pprof").innerHTML=S.person?profHTML(S.person):"";
+ fitTitles();
  $("#pgrid").innerHTML=S.person?all.filter(th=>has(items(S.person,th.id))).map(th=>cardHTML(th,S.person,false)).join(""):"";
 }
 function render(){
