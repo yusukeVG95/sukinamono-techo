@@ -564,6 +564,7 @@ function renderThemes(){
    +'<h2 class="sh">カテゴリから探す</h2>'+cs.map(c=>{const l=all.filter(x=>x.cat===c);return `<section class="tcat"><h3>${esc(c)}<small>${l.length}のお題</small></h3><div class="tlinks">${l.map(x=>`<button class="f" data-theme="${esc(x.id)}">${esc(x.t)}<small>${countFor(x.id)}</small></button>`).join("")}</div></section>`}).join("");
   return;
  }
+ const us=Object.keys(S.ans).filter(u=>has(items(u,th.id))).sort((a,b)=>((b===me)-(a===me))||((S.ans[b].a[th.id].at||0)-(S.ans[a].a[th.id].at||0)));
  $("#tlist").innerHTML=`<button class="back" data-tback>← お題の一覧へ</button><div class="thead"><div class="cvw">${cover(th)}</div><div><p class="meta" style="margin:0 0 6px"><span><span class="no">${numOf(th.id)}</span>　${esc(th.cat)}</span></p><h2>${esc(th.t)}</h2><p class="blank">${us.length}人が書いています</p></div></div>`
   +(us.length?'<div class="rkgs">'+[0,1,2].map(k=>{
     const g=new Map();
