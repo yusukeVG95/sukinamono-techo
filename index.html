@@ -41,10 +41,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(24px,4vw,40px)}
 h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 .about{margin:0 0 18px;color:var(--sub);font-size:14.5px;line-height:2}
-.prog{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--sub)}
-.prog b{font:600 15px "Shippori Mincho B1",serif;color:var(--ink);white-space:nowrap}
-.track{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
-#bar{position:absolute;inset:0 auto 0 0;width:0;background:var(--ai);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.stat{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:14px 16px 12px}
+.stop{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.sl{font-size:12px;color:var(--sub)}.sn{font:600 15px "Shippori Mincho B1",serif;color:var(--sub);white-space:nowrap}.sn b{font-size:26px;color:var(--ai);font-weight:800;margin-right:2px}
+.sp2{margin-left:auto;font-size:12px;color:var(--ai);font-weight:600}
+.sbar{display:flex;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.sbar i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}.sbar .f{background:var(--ai)}.sbar .p{background:color-mix(in srgb,var(--ai) 38%,#fff)}
+.slg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--sub)}
+.slg i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--line);margin-right:5px;vertical-align:-1px}.slg i.f{background:var(--ai)}.slg i.p{background:color-mix(in srgb,var(--ai) 38%,#fff)}
+.stat.mini{display:flex;align-items:center;gap:12px;padding:8px 14px;flex:0 1 340px}.stat.mini .sbar{flex:1;height:8px}.stat.mini .sn b{font-size:20px}
+.addwrap{display:flex;justify-content:center;margin-top:26px}
+.addbig{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 22px;border:1.5px dashed var(--ai);border-radius:10px;color:var(--ai);background:var(--sheet);max-width:100%;transition:background .2s,transform .2s}
+.addbig:hover{background:color-mix(in srgb,var(--ai) 7%,var(--sheet));transform:translateY(-1px)}.addbig:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+.addbig .plus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ai);color:#fff;font-size:20px;flex:none}
+.addbig b{display:block;font-size:15px}.addbig small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--sheet)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ai);color:#fff}.seg button:focus-visible{outline:2px solid var(--ai);outline-offset:-2px}
+#mineprof:empty{display:none}#mineprof{margin-top:64px}
 .st{font-size:12px;color:var(--faint);margin:10px 0 0}
 
 /* いまの一枚 */
@@ -84,7 +98,7 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 
 /* 棚 */
 .shelf{border-top:1px solid var(--line);padding-top:clamp(36px,5vw,56px);padding-bottom:24px}
-.shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;margin-bottom:22px}
+.shead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-bottom:22px}
 .shead h2{margin:0;font-size:clamp(26px,3.4vw,32px);font-weight:800}
 .shead .cnt{color:var(--faint);font-size:13px}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:30px}
@@ -258,20 +272,22 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
    <h1>わたしをつくる、<br>好きなもの。</h1>
    <div>
     <p class="about">わたしが自分の「好き」を書きためておくための手帖です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけ、好きなものを<strong>ひとつからで大丈夫</strong>なので置いていってください（多くても3つまで）。</p>
-    <div class="prog"><b id="prog">0 / 0</b><div class="track"><div id="bar"></div></div></div>
+    <div class="stat" id="stat"></div>
     <p class="st" id="st" role="status">接続中…</p>
    </div>
   </div>
   <div class="wrap today">
    <div class="deckwrap"><div class="deck" id="deck"></div></div>
    <p class="keys">→ / Enter で書きとめて次へ　← であとで　カードは左右にドラッグでもめくれます</p>
+   <div class="addwrap"><button class="addbig" id="add2"><span class="plus">＋</span><span><b>書きたいお題が見つからない？</b><small>自分でお題を足すと、みんなの手帖にも並びます</small></span></button></div>
   </div>
+  <div class="wrap" id="mineprof"></div>
   <div class="wrap shelf">
-   <div class="shead"><h2>わたしの棚</h2><span class="cnt" id="shcnt"></span></div>
+   <div class="shead"><h2>わたしの棚</h2><div class="stat mini" id="shcnt"></div></div>
    <div class="tools">
     <div class="filters" id="cats"></div>
     <span class="sp"></span>
-    <label class="chk"><input type="checkbox" id="only">白紙だけ</label>
+    <div class="seg" id="only" role="group" aria-label="ページの絞り込み"><button data-only="" aria-pressed="true">すべて</button><button data-only="blank" aria-pressed="false">白紙だけ</button><button data-only="part" aria-pressed="false">3つそろっていない</button></div>
     <input id="q" class="search" type="search" placeholder="お題をさがす" aria-label="お題をさがす">
     <button class="btn ghost" id="add">お題を足す</button>
    </div>
@@ -559,12 +575,14 @@ const cardHTML=(th,u,mineMode)=>{
   ${mineMode?`<div class="cfoot"><button class="link" data-edit="${esc(th.id)}">${ok?"書き直す →":"書く →"}</button></div>`:""}</article>`;
 };
 function renderMine(){
- const all=themes(),me=myName(),done=all.filter(th=>has(items(me,th.id))).length;
- $("#prog").textContent=`${done} / ${all.length}`;
- $("#bar").style.width=(all.length?done/all.length*100:0)+"%";
- $("#shcnt").textContent=`${all.length}のお題のうち、${done}ページを書きました`;
+ const all=themes(),me=myName(),nf=th=>items(me,th.id).filter(v=>v&&String(v).trim()).length;
+ const full=all.filter(th=>nf(th)>=3).length,part=all.filter(th=>{const n=nf(th);return n>0&&n<3}).length,done=full+part,T=all.length||1;
+ const bar=`<div class="sbar"><i class="f" style="width:${full/T*100}%"></i><i class="p" style="width:${part/T*100}%"></i></div>`;
+ $("#stat").innerHTML=`<div class="stop"><span class="sl">書いたページ</span><span class="sn"><b>${done}</b> / ${all.length}</span><span class="sp2">${done>=all.length&&all.length?"ぜんぶ書きました":`あと${all.length-done}ページ`}</span></div>${bar}<div class="slg"><span><i class="f"></i>3つそろった ${full}</span><span><i class="p"></i>書きかけ ${part}</span><span><i></i>白紙 ${all.length-done}</span></div>`;
+ $("#shcnt").innerHTML=`<span class="sn"><b>${done}</b> / ${all.length}</span>${bar}`;
+ if(me&&done){$("#mineprof").innerHTML=`<h2 class="sh">わたしの読み解き</h2>`+profHTML(me)+shelfHTML(me);fitTitles()}else $("#mineprof").innerHTML="";
  $("#cats").innerHTML=cats().map(c=>`<button class="f" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
- const list=all.filter(th=>(S.cat==="すべて"||th.cat===S.cat)&&(!S.q||th.t.toLowerCase().includes(S.q.toLowerCase()))&&(!S.only||!has(items(me,th.id))));
+ const list=all.filter(th=>(S.cat==="すべて"||th.cat===S.cat)&&(!S.q||th.t.toLowerCase().includes(S.q.toLowerCase()))&&(!S.only||(S.only==="blank"?nf(th)===0:(nf(th)>0&&nf(th)<3))));
  $("#grid").innerHTML=list.length?list.map(th=>cardHTML(th,me,true)).join(""):'<p class="none">当てはまるお題がありません。</p>';
  renderDeck(false);
 }
@@ -746,14 +764,14 @@ document.addEventListener("click",e=>{
  else if(t.dataset.shelf)saveShelf(t.dataset.shelf).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.person){S.person=t.dataset.person;render();if(t.classList.contains("near"))$("#pprof").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(t.dataset.up){const k=+t.dataset.up,a=$("#i"+k),b=$("#i"+(k-1));[a.value,b.value]=[b.value,a.value]}
- else if(t.id==="add")openAdd();
+ else if(t.id==="add"||t.closest("#add2"))openAdd();
  else if(t.id==="dSave")deckSave();
  else if(t.id==="dSkip")deckSkip();
  else if(t.id==="again"){S.skipped=[];renderDeck(true)}
  else if(t.id==="meBtn")openMe();
 });
 $("#q").addEventListener("input",e=>{S.q=e.target.value.trim();renderMine()});
-$("#only").addEventListener("change",e=>{S.only=e.target.checked;renderMine()});
+$("#only").addEventListener("click",e=>{const b=e.target.closest("[data-only]");if(!b)return;S.only=b.dataset.only;document.querySelectorAll("#only [data-only]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderMine()});
 window.addEventListener("hashchange",route);
 renderMe();route();refresh(false);
 for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/motifs.json","motifs"],["data/shelves.json","shelves"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});

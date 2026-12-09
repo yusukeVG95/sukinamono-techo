@@ -107,6 +107,11 @@ M["rocket"]=f'<rect x="-80" y="-55" width="160" height="110" fill="#d7e1e6" opac
 M["castella"]=f'<ellipse cx="0" cy="18" rx="64" ry="20" fill="{D}"/><path d="M60 14h26" stroke="{I}" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="10" rx="52" ry="14" fill="{Y}" {s2}/><path d="M-30 6q30-10 60 0" fill="none" stroke="#c7932e" stroke-width="3" stroke-linecap="round"/><path d="M-12-6q-6-12 0-22M10-6q-6-12 0-22" {ln} stroke-width="2"/>'
 M["penguin"]=f'<path d="M-80 40q40-8 80 0t80 0v15h-160z" fill="#cfdde6"/><path d="M-20 40q-16-30-4-62q8-16 24-16t24 16q12 32-4 62z" fill="{D}"/><path d="M-12 38q-10-26-2-50q6-8 14-8t14 8q8 24-2 50z" fill="{C}"/><circle cx="-4" cy="-26" r="2.5" fill="{C}"/><path d="M4-24l10 3-10 3z" fill="{Y}"/><path d="M-10 40l-6 4h12zM10 40l6 4h-12z" fill="{Y}"/><path d="M50-30l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="{Y}"/>'
 M["sheep"]=f'<path d="M-50 20q-14-10-4-24q-2-16 16-16q8-12 24-6q14-8 26 4q18 0 16 18q10 14-6 22q-4 12-20 8q-12 8-26 0q-20 6-26-6z" fill="{C}" {s3}/><path d="M34-10q14-4 20 8q-4 14-18 10z" fill="{D}"/><path d="M-30 26v16M-14 28v16M10 28v16M24 26v16" stroke="{D}" stroke-width="5" stroke-linecap="round"/>'
+M["resort"]=f'<rect x="-80" y="-55" width="160" height="110" fill="#cfe0e8" opacity=".5"/><rect x="-74" y="14" width="148" height="36" rx="8" fill="#8fb0d8" {s3}/><path d="M-60 30q10-6 20 0t20 0M10 34q10-6 20 0t20 0" fill="none" stroke="{C}" stroke-width="2.5" stroke-linecap="round"/><path d="M-30 14V-30" stroke="{I}" stroke-width="3"/><path d="M-66-26q36-30 72 0z" fill="{A}" {s2}/><path d="M-48-26q18-20 36 0" fill="none" stroke="{C}" stroke-width="2"/><path d="M20 10h44l-6-12h-34z" fill="{C}" {s2}/><path d="M56-30l6 30" stroke="{I}" stroke-width="2"/><path d="M50-34l14 4-6 12z" fill="{Y}"/>'
+M["pagoda"]=f'<circle cx="46" cy="-34" r="10" fill="{A}"/><path d="M0-52v10" stroke="{I}" stroke-width="3"/>'+"".join(f'<path d="M-{w} {y}q{w} -10 {2*w} 0l-6-8h-{2*w-12}z" fill="{I}"/><rect x="-{w-14}" y="{y}" width="{2*w-28}" height="10" fill="{C}" {s2}/>' for w,y in ((22,-34),(28,-16),(34,2),(40,20)))+f'<path d="M-60 46h120" {s3}/><path d="M-50 46q4-20 0-30M52 46q-6-18 2-28" fill="none" stroke="{A}" stroke-width="5" stroke-linecap="round"/>'
+M["frame"]=f'<rect x="-50" y="-40" width="100" height="74" fill="{Y}" {s3}/><rect x="-40" y="-30" width="80" height="54" fill="#cfdde6" {s2}/><path d="M-40 24l20-26 14 16 12-12 34 22z" fill="{G}"/><circle cx="20" cy="-14" r="7" fill="{A}"/><path d="M-12-40l12-12 12 12" fill="none" {s2}/><path d="M-70 46h140" {s2}/>'
+M["koma"]=f'<path d="M0-48v14" stroke="{I}" stroke-width="5" stroke-linecap="round"/><path d="M-46-14q46-30 92 0q-20 34-46 50q-26-16-46-50z" fill="{C}" {s3}/><path d="M-46-14q46 14 92 0" fill="none" stroke="{A}" stroke-width="6"/><path d="M-30 6q30 10 60 0" fill="none" stroke="{G}" stroke-width="5"/><path d="M0 36v8" stroke="{I}" stroke-width="3"/><path d="M-70 46h140" {s2}/><path d="M50-30q14 4 18 16M-50-30q-14 4-18 16" fill="none" {s2} stroke-linecap="round"/>'
+M["riceko"]=f'<path d="M-46-4h92q-4 46-46 46t-46-46z" fill="{C}" {s3}/><path d="M-30 30h60" stroke="{A}" stroke-width="3"/><path d="M-44-4q6-24 26-20q10-14 26-6q18-8 26 8q10 4 10 18z" fill="#fbfaf5" {s2}/><path d="M-14-14q20-14 40-4q6 8-4 10q-20 6-36-6z" fill="{A}" {s2}/>'+circles(((-2,-14),(8,-12),(18,-10)),1.6,C)+f'<path d="M30-44L72-14M40-48L76-20" fill="none" {s} stroke-linecap="round"/>'
 def dedupe(svg):
     def fix(m):
         tag,attrs,end=m.group(1),m.group(2),m.group(3)
@@ -115,5 +120,8 @@ def dedupe(svg):
         return "<"+tag+"".join(f' {k}="{v}"' for k,v in d.items())+end
     return re.sub(r'<(\w+)((?:\s+[\w:-]+="[^"]*")*)\s*(/?>)',fix,svg)
 M={k:dedupe(v) for k,v in M.items()}
+_p=os.path.join(H,"..","data","motifs.json")
+old=json.load(open(_p,encoding="utf-8")) if os.path.exists(_p) else {}
+old.update(M);M=old  # 定期タスクが足したモチーフは残す
 json.dump(M,open(os.path.join(H,"..","data","motifs.json"),"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
 print(len(M),"motifs")

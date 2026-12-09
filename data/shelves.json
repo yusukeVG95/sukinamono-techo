@@ -163,5 +163,20 @@
   ],
   "n": 8,
   "at": 1796823374616
+ },
+ "おなち": {
+  "items": [
+   "resort",
+   "pagoda",
+   "sake",
+   "frame",
+   "heron",
+   "riceko",
+   "koma",
+   "mic",
+   "veggies"
+  ],
+  "n": 10,
+  "at": 1796823993501
  }
 }
