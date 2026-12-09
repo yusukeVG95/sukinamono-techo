@@ -226,6 +226,12 @@ a.q:hover{color:var(--ai);background-size:100% 1px}
 @media(min-width:601px){#pgrid .card.mh{display:flex}.pmore{display:none}}
 @media(max-width:600px){#pgrid{grid-template-columns:1fr;gap:0}#pgrid .card{gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}#pgrid .card .cvw{display:none}#pgrid .card h3{font-size:17px;margin:0}#pgrid .meta{margin:0}.pmore{margin-top:16px}
  .letter li{grid-template-columns:1fr;gap:4px}.lg{justify-self:start;padding:2px 10px;margin:0}}
+#mapsec{margin:0 0 56px}.mapf{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px}
+#map{height:min(62vh,480px);border-radius:6px;border:1px solid var(--line);z-index:0;background:#eef0ee}
+.mapn{margin:8px 0 0;font-size:12px;color:var(--sub)}
+.mpin{background:none;border:0}.mpin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#fff;border:2px solid var(--ai);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mpin i{font-style:normal;font-size:15px;line-height:1;transform:rotate(45deg)}.mpin b{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:var(--ai);color:#fff;font-size:10px;line-height:16px;text-align:center}
+.mpop p{margin:0}.mpop .mt{font-size:11px;color:#6f7785}.mpop .mn{font-weight:700;font-size:14px;margin:2px 0 4px}.mpop .mw{font-size:12px;margin-bottom:6px}.mpop a{font-size:12px}
 .essay{position:relative;overflow:hidden}.essay>:not(.pani){position:relative}
 .pani{position:absolute;right:-6%;bottom:-8%;width:min(64%,460px);height:auto;fill:var(--ai);opacity:.07;pointer-events:none}
 .pname{margin:0;font:800 clamp(24px,3.4vw,30px)/1.3 "Shippori Mincho B1",serif;letter-spacing:.04em}
@@ -328,6 +334,13 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
  </section>
 
  <section class="view wrap vpad" id="v-themes" hidden>
+  <section id="mapsec" hidden>
+   <h2 class="sh">みんなのおすすめマップ</h2>
+   <p class="pnote">みんなが手帖に書いた場所を、地図にしました。ピンを押すと、だれのおすすめかがわかります。</p>
+   <div class="mapf" id="mapf"></div>
+   <div id="map" role="region" aria-label="みんなのおすすめマップ"></div>
+   <p class="mapn" id="mapn"></p>
+  </section>
   <div id="tindex"></div>
   <div id="tlist" hidden></div>
  </section>
@@ -410,7 +423,7 @@ const cats=()=>["すべて",...KINDS,...(S.custom.some(t=>t.cat===ADDED)?[ADDED]
 const catOf=t=>KINDS.includes(t.rawCat)?t.rawCat:(KINDS.includes(S.cmap[t.id])?S.cmap[t.id]:ADDED);
 const VIEWS=["mine","themes","people"];
 const ME_KEY="henai-library-me";
-const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},motifs:{},shelves:{},recs:{},topen:false,animals:{}};
+const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},motifs:{},shelves:{},recs:{},places:[],mapType:"すべて",topen:false,animals:{}};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const themes=()=>[...BASE.map(([id,cat,t])=>({id,cat,t,base:true})),...S.custom.map(t=>({...t,cat:catOf(t)}))];
@@ -631,6 +644,31 @@ function popHTML(us,th){
  if(!L.length)return "";const mx=L[0].n;
  return `<section class="pop"><h3>よく選ばれているもの</h3><ol>${L.map(o=>`<li><span class="pl">${esc(o.v)}</span><span class="pb"><i style="width:${o.n/mx*100}%"></i></span><span class="pn">${o.n}人${o.top?`<small>（1位に${o.top}人）</small>`:""}</span></li>`).join("")}</ol></section>`;
 }
+const PICON={"温泉":"♨️","カフェ":"☕","花屋":"💐","本屋":"📚","ラーメン屋":"🍜","町中華":"🥟","パン屋":"🥐","雑貨屋":"🛍️","古着屋":"👕","美術館や博物館":"🖼️","動物園や水族館":"🐟","道の駅":"🚏","コワーキングスペース":"💻","宿やホテル":"🏨","コース料理のおいしいお店":"🍽️","島":"🏝️","生産者の食材":"🥬","手土産":"🎁","渾身のひと品":"🍴"};
+const PSHORT={"美術館や博物館":"美術館・博物館","動物園や水族館":"動物園・水族館","コワーキングスペース":"コワーキング","コース料理のおいしいお店":"コース料理","生産者の食材":"食材の生産者"};
+let MAP=null,MLAYER=null,LEAF=null;
+function loadLeaflet(){if(LEAF)return LEAF;LEAF=new Promise((ok,ng)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);const sc=document.createElement("script");sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";sc.onload=ok;sc.onerror=ng;document.head.appendChild(sc)});return LEAF}
+async function renderMap(){
+ const pl=(S.places||[]).filter(p=>p&&isFinite(p.lat)&&isFinite(p.lng));
+ $("#mapsec").hidden=S.topen||!pl.length;if($("#mapsec").hidden)return;
+ const types=Object.keys(PICON).filter(t=>pl.some(p=>p.theme===t));
+ if(S.mapType!=="すべて"&&!types.includes(S.mapType))S.mapType="すべて";
+ $("#mapf").innerHTML=["すべて",...types].map(t=>`<button class="f" aria-pressed="${t===S.mapType}" data-mtype="${esc(t)}">${t==="すべて"?"すべて":PICON[t]+" "+esc(PSHORT[t]||t)}</button>`).join("");
+ try{await loadLeaflet()}catch(e){$("#mapn").textContent="地図を読み込めませんでした。";return}
+ const L=window.L,me=myName();
+ if(!MAP){MAP=L.map("map",{scrollWheelZoom:false,zoomControl:true}).setView([36.2,137.5],5);
+  L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{minZoom:4,maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'}).addTo(MAP);
+  MLAYER=L.layerGroup().addTo(MAP)}
+ MLAYER.clearLayers();
+ const vis=pl.filter(p=>S.mapType==="すべて"||p.theme===S.mapType),pts=[];
+ for(const p of vis){
+  const who=(p.who||[]).map(u=>u===me?"あなた":u+"さん").join("・");
+  const ic=L.divIcon({className:"mpin",html:`<span><i>${PICON[p.theme]||"📍"}</i></span>${(p.who||[]).length>1?`<b>${p.who.length}</b>`:""}`,iconSize:[34,34],iconAnchor:[17,30],popupAnchor:[0,-28]});
+  L.marker([p.lat,p.lng],{icon:ic,title:p.name}).addTo(MLAYER).bindPopup(`<div class="mpop"><p class="mt">${PICON[p.theme]||""} ${esc(PSHORT[p.theme]||p.theme)}</p><p class="mn">${esc(p.name)}</p><p class="mw">おすすめ：${esc(who)}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q||p.name)}" target="_blank" rel="noopener">Googleマップで開く ↗</a></div>`);
+  pts.push([p.lat,p.lng])}
+ const fk=S.mapType+":"+vis.length;setTimeout(()=>{MAP.invalidateSize();if(pts.length&&MAP._fk!==fk){MAP._fk=fk;if(S.mapType==="すべて")MAP.fitBounds([[32.5,130.5],[41.5,141.5]]);else MAP.fitBounds(pts,{padding:[30,30],maxZoom:12})}},60);
+ $("#mapn").textContent=`${vis.length}か所${S.mapType==="すべて"?"":`（${PSHORT[S.mapType]||S.mapType}）`}。地図は2本指（パソコンではボタン）で拡大できます。海外は入れていません。`;
+}
 function renderThemes(){
  const all=themes(),me=myName();if(!themeById(S.theme))S.theme=all[0].id;
  const th=themeById(S.theme);
@@ -746,7 +784,7 @@ function renderPeople(){
  const pl=S.person?all.filter(th=>has(items(S.person,th.id))).sort((a,b)=>((nfi(b)>=3)-(nfi(a)>=3))||(rnd(a.id)-rnd(b.id))):[];
  $("#pgrid").innerHTML=pl.map((th,i)=>cardHTML(th,S.person,false).replace('<article class="card ',`<article class="card ${!S.pmore&&i>=6?"mh ":""}`)).join("")+(!S.pmore&&pl.length>6?`<button class="pmore" data-pmore>残り${pl.length-6}ページも見る ↓</button>`:"");
 }
-function render(){
+function render(){setTimeout(()=>{if(S.view==="themes")renderMap()},0);
  for(const b of document.querySelectorAll(".tab"))b.setAttribute("aria-current",b.dataset.view===S.view);
  for(const v of VIEWS)$("#v-"+v).hidden=v!==S.view;
  renderMine();if(S.view==="themes")renderThemes();if(S.view==="people")renderPeople();
@@ -813,6 +851,7 @@ document.addEventListener("click",e=>{
  else if(t.dataset.theme){S.theme=t.dataset.theme;S.topen=true;renderThemes();scrollTo({top:0})}
  else if(t.closest("[data-seenprof]")){const me=myName();localStorage.setItem("sk-seen-"+me,profVer(me));$("#newprof").innerHTML="";$("#mineprof").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(t.closest("[data-pmore]")){S.pmore=true;renderPeople()}
+ else if(t.dataset.mtype){S.mapType=t.dataset.mtype;renderMap()}
  else if(t.dataset.img)saveImg(t.dataset.img);
  else if(t.dataset.shelf)saveShelf(t.dataset.shelf).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.person){S.person=t.dataset.person;render();if(t.classList.contains("near"))$("#pprof").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -830,7 +869,7 @@ window.addEventListener("hashchange",route);
 renderMe();route();
 try{const c=JSON.parse(localStorage.getItem("sk-cache")||"null");if(c&&c.answers){applyList(c);status("前回の内容を表示しています。最新を読み込み中…")}}catch(e){}
 refresh(false);
-for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/motifs.json","motifs"],["data/shelves.json","shelves"],["data/recs.json","recs"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
+for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/motifs.json","motifs"],["data/shelves.json","shelves"],["data/recs.json","recs"],["data/places.json","places"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
 setInterval(()=>{if(document.visibilityState==="visible"&&$("#ov").hidden)refresh(true)},60000);
 }
 </script>
