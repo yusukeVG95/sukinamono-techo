@@ -201,6 +201,7 @@ details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--sub);m
    <p style="margin:0 0 8px">登録している名前：<b id="meName"></b></p>
    <p class="note" style="margin:0 0 8px">別の端末でも同じ名前で書きたいときは、この引き継ぎコードをその端末の「名前を登録する」で貼り付けてください。コードは人に教えないでください。</p>
    <div class="code"><input id="meCode" readonly aria-label="引き継ぎコード"><button type="button" class="btn ghost" id="meCopy">コピー</button></div>
+   <details id="meRenBox"><summary>名前を変える</summary><p class="note" style="margin:6px 0 0">これまでの回答は新しい名前に引き継がれます。</p><div class="code" style="margin-top:8px"><input id="meR" maxlength="20" placeholder="新しい名前" aria-label="新しい名前"><button type="button" class="btn" id="meRen">変更する</button></div></details>
   </div>
   <p class="err" id="meE" role="alert"></p>
   <div class="acts"><button type="button" class="btn ghost" id="meX">閉じる</button><button class="btn" id="meOk">決定</button></div>
@@ -290,6 +291,19 @@ $("#meF").addEventListener("submit",async e=>{
 });
 $("#meX").addEventListener("click",()=>closeMe(!!S.me));
 $("#ov2").addEventListener("click",e=>{if(e.target.id==="ov2")closeMe(!!S.me)});
+$("#meRen").addEventListener("click",async()=>{
+ const n=$("#meR").value.trim().slice(0,20),old=S.me;
+ if(!old)return;if(!n||n===old.name)return meErr("新しい名前を入力してください。");
+ const nu={name:n,key:old.key},mine=Object.entries((S.ans[old.name]||{a:{}}).a),b=$("#meRen");
+ b.disabled=true;meErr("");status("名前を変更中…");
+ try{
+  await apiPost({action:"hello"},nu);
+  for(const [tid,e] of mine){const th=themeById(tid);await apiPost({action:"save",theme:tid,title:th?th.t:"",items:e.i},nu)}
+  for(const [tid] of mine)await apiPost({action:"save",theme:tid,title:"",items:["","",""]},old);
+  S.me=nu;storeMe();renderMe();$("#meR").value="";openMe();status(`名前を「${n}」に変更しました`);
+ }catch(x){meErr(x.code==="taken"?"その名前はすでに使われています。別の名前にしてください。":"変更の途中で失敗しました："+x.message);status("名前の変更に失敗しました")}
+ finally{b.disabled=false}
+});
 $("#meCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#meCode").value);$("#meCopy").textContent="コピーしました"}catch(e){$("#meCode").select()}});
 
 /* 保存 */
