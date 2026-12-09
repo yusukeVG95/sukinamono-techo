@@ -609,7 +609,7 @@ async function saveImg(u){
  y+=28;x.fillStyle="#2a4a7a";x.font=`800 ${ts}px ${fm}`;for(const s of tl){y+=Math.round(ts*1.32);x.fillText(s,P,y)}
  const paras=String(p.text||"").split(String.fromCharCode(10)).filter(Boolean);
  const wrap=(t,w)=>{const out=[];let cur="";for(const ch of t){if(cur&&x.measureText(cur+ch).width>w){if("、。」）！？".includes(ch)){cur+=ch;continue}out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
- const top=y+60,bottom=H-P-120;let fs=31,lines=[];
+ const top=y+84,bottom=H-P-120;let fs=31,lines=[];
  for(;fs>=20;fs--){x.font=`400 ${fs}px ${fg}`;lines=paras.map(t=>wrap(t,W-2*P));const h=lines.reduce((s,l)=>s+l.length*fs*1.75,0)+(paras.length-1)*fs*.75;if(top+h<=bottom)break}
  x.fillStyle="#1c2633";x.font=`400 ${fs}px ${fg}`;y=top;
  for(const l of lines){for(const s of l){x.fillText(s,P,y);y+=fs*1.75}y+=fs*.75}
