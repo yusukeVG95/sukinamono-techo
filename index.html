@@ -575,7 +575,7 @@ const cardHTML=(th,u,mineMode)=>{
   ${mineMode?`<div class="cfoot"><button class="link" data-edit="${esc(th.id)}">${ok?"書き直す →":"書く →"}</button></div>`:""}</article>`;
 };
 function renderMine(){
- const all=themes(),me=myName(),nf=th=>items(me,th.id).filter(v=>v&&String(v).trim()).length;
+ const all=themes(),me=myName(),nf=th=>(items(me,th.id)||[]).filter(v=>v&&String(v).trim()).length;
  const full=all.filter(th=>nf(th)>=3).length,part=all.filter(th=>{const n=nf(th);return n>0&&n<3}).length,done=full+part,T=all.length||1;
  const bar=`<div class="sbar"><i class="f" style="width:${full/T*100}%"></i><i class="p" style="width:${part/T*100}%"></i></div>`;
  $("#stat").innerHTML=`<div class="stop"><span class="sl">書いたページ</span><span class="sn"><b>${done}</b> / ${all.length}</span><span class="sp2">${done>=all.length&&all.length?"ぜんぶ書きました":`あと${all.length-done}ページ`}</span></div>${bar}<div class="slg"><span><i class="f"></i>3つそろった ${full}</span><span><i class="p"></i>書きかけ ${part}</span><span><i></i>白紙 ${all.length-done}</span></div>`;
