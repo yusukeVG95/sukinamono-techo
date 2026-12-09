@@ -755,12 +755,14 @@ async function saveShelf(u){const sh=S.shelves[u];if(!sh)return;
 }
 const normI=v=>String(v).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
 function closeness(a,b){
- let sc=0,shared=0;const same=[];
- for(const th of themes()){const x=items(a,th.id),y=items(b,th.id);if(!has(x)||!has(y))continue;shared++;
+ let sc=0,shared=0,na=0,nb=0;const same=[];
+ for(const th of themes()){const x=items(a,th.id),y=items(b,th.id);if(has(x))na++;if(has(y))nb++;if(!has(x)||!has(y))continue;shared++;
   const ys=y.map(normI).filter(Boolean);
-  for(const v of x){const n=normI(v);if(!n)continue;if(ys.some(q=>q===n||(q.length>=3&&n.length>=3&&(q.includes(n)||n.includes(q))))){sc+=3;same.push(v.trim())}}}
+  for(const v of x){const n=normI(v);if(!n)continue;if(ys.some(q=>q===n||(q.length>=3&&n.length>=3&&(q.includes(n)||n.includes(q))))){same.push(v.trim())}}}
  const va=(S.profiles[a]||{}).values||[],vb=(S.profiles[b]||{}).values||[];
- const common=va.filter(v=>vb.includes(v));sc+=common.length*2+shared*.2;
+ const common=va.filter(v=>vb.includes(v));
+ // 回答の多い人ほど有利にならないよう、同じものは平方根で逓減・共通お題は少ない方の回答数で割る
+ sc=3*Math.sqrt(same.length)+common.length*2+2*shared/Math.max(1,Math.min(na,nb));
  return {sc,same,common};
 }
 const aniIco=u=>{const a=S.animals[(S.profiles[u]||{}).animal];return a?`<svg class="pa" viewBox="0 0 100 100" aria-hidden="true"><path d="${esc(a.d)}"/></svg>`:""};

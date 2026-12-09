@@ -5,6 +5,7 @@ src=json.load(open(sys.argv[1],encoding="utf-8"))
 geos=[json.load(open(p,encoding="utf-8")) for p in sys.argv[2:]]
 manual=json.load(open(os.path.join(os.path.dirname(__file__),"places_manual.json"),encoding="utf-8"))
 BAD={"黒（目黒）","らーめん一信","一刻","三又温泉","パンびより"}
+REN={"まつうらゆうすけ":"やたろー"}
 out={}
 for g in geos:
     for x in g:
@@ -14,6 +15,7 @@ for g in geos:
         who=[]
         for i in x["idx"]:
             for w in src[i]["who"]:
+                w=REN.get(w,w)
                 if w not in who: who.append(w)
         out[x["name"]]={"name":x["name"],"theme":x["theme"],"who":who,"lat":round(h["lat"],5),"lng":round(h["lng"],5),"q":x["q"]}
 for m in manual:
