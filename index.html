@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>偏愛ライブラリ</title>
-<meta name="claude:search" content="温泉・ラーメン屋・映画・本屋などのお題ごとに、好きなものTOP3を書きためて共有するページ。カードを1枚ずつスワイプしながら答えていき、金・銀・銅のメダルつきのカードで一覧できる。お題の追加、お題別・人別の閲覧もできる、プロフィール帳や推しリストのような共有ボード。">
+<title>好きなもの手帖</title>
+<meta name="claude:search" content="温泉・ラーメン屋・映画・本屋などのお題ごとに、好きなものTOP3を書きためて共有する手帖のようなページ。お題ごとに青い色調でそろえたカバーイラストがつく。カードを1枚ずつスワイプしながら答えていき、金・銀・銅のメダルつきのカードで一覧できる。お題の追加、お題別・人別の閲覧もできる、プロフィール帳や推しリストのような共有ボード。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 親しみやすく、少し情緒的。自分の「好き」の書庫
+/* VOICE: 親しみやすく、少し情緒的。自分をあらわす「好き」の手帖
    IDEA: 1枚ずつめくる「好き」のカードデッキ＋書庫の棚
    PICTURE: 重なったカードの束。右へ送ると保存、左へ送るとあとで
    COLOUR and TYPE: 深い湖の青 #1d5b79 の帯、白地、水色 #8fd0ec、メダルの金銀銅／Zen Maru Gothic + Noto Sans JP
@@ -122,13 +122,31 @@ h2.sec{font-size:22px;margin:34px 0 14px;line-height:1.2}
 .mebox{margin:4px 0 0}.link.light{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .code{display:flex;gap:8px}.code input{flex:1;font-size:13px}
 details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--sub);min-height:32px}details input{width:100%;margin-top:8px}#meN{width:100%}
+/* カバー */
+.cv{display:block;width:100%;height:auto;aspect-ratio:5/3}
+.card{padding:0;overflow:hidden;gap:0;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,40,56,.13)}
+.card .cb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card.empty .cv{opacity:.5;filter:saturate(.5)}
+.card.empty{border-style:dashed}
+.swcv{margin:-20px -22px 2px}.swcv .cv{aspect-ratio:2.2/1}
+.sw{overflow:hidden}
+.stamp{z-index:2;background:rgba(255,255,255,.92)}
+.thead{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;max-width:720px}
+.thead .cv{aspect-ratio:3/1}
+#tlist .thead h2{position:absolute;left:22px;bottom:14px;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
 @media(max-width:600px){.tab{padding:10px 12px;font-size:15px}#q{max-width:none}.sp{display:none}.deck,.sw,.done{min-height:420px}.keys{display:none}}
-@media(prefers-reduced-motion:reduce){#bar,.sw,.rb{transition:none}}
+@media(prefers-reduced-motion:reduce){#bar,.sw,.rb,.card{transition:none}.card:hover{transform:none}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6488"/><stop offset="1" stop-color="#113c54"/></linearGradient>
+<radialGradient id="glow" cx=".72" cy=".25" r=".65"><stop offset="0" stop-color="#8fd0ec" stop-opacity=".5"/><stop offset="1" stop-color="#8fd0ec" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#8fd0ec" opacity=".2"/></pattern>
+</defs></svg>
 <header class="band"><div class="wrap">
  <div class="hd">
   <div>
-   <h1>偏愛ライブラリ</h1>
+   <h1>好きなもの手帖</h1>
    <p class="lead">好きなもの、3つずつ。</p>
    <p class="about">わたしが自分の「好き」を書きためておくための棚です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけでも、TOP3を置いていってください。</p>
   </div>
@@ -240,6 +258,44 @@ const rankHTML=a=>'<ol class="rank">'+[0,1,2].map(k=>{const v=(a[k]||"").trim();
 const ICON_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const ICON_H='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.4 1.1 4.4 2.5C12 6.1 13.3 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg>';
 
+/* カバー画像：青のデュオトーンでそろえたお題ごとのイラスト */
+const L="#d7f0fa",SK="#8fd0ec",W="#fff",MD="#3f8fb6";
+const st=(c,w)=>`stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+const MOTIF={
+b01:`<path d="M58 72h84l-8 26H66z" fill="${L}"/><rect x="54" y="66" width="92" height="9" rx="4" fill="${SK}"/><path d="M84 58c-6-8 6-12 0-20M100 58c-6-8 6-12 0-20M116 58c-6-8 6-12 0-20" ${st(W,4)}/>`,
+b02:`<path d="M86 30h12v10c0 6 14 14 14 34v18c0 4-3 6-6 6H78c-3 0-6-2-6-6V74c0-20 14-28 14-34z" fill="${L}"/><rect x="84" y="26" width="16" height="6" rx="2" fill="${SK}"/><rect x="80" y="66" width="24" height="18" rx="2" fill="${SK}"/><path d="M120 80h24l-3 16h-18z" fill="${W}"/><ellipse cx="132" cy="80" rx="12" ry="3" fill="${SK}"/>`,
+b03:`<path d="M90 86V46l38-10v40" ${st(L,5)}/><path d="M90 46l38-10v10L90 56z" fill="${L}"/><ellipse cx="82" cy="86" rx="10" ry="8" fill="${W}"/><ellipse cx="120" cy="76" rx="10" ry="8" fill="${W}"/><path d="M146 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${SK}"/>`,
+b04:`<path d="M80 34L54 48l10 18 10-5v37h52V61l10 5 10-18-26-14c-2 8-10 12-20 12s-18-4-20-12z" fill="${L}"/><path d="M80 34c2 8 10 12 20 12s18-4 20-12" ${st(SK,4)}/><rect x="112" y="62" width="8" height="10" rx="1" fill="${SK}"/>`,
+b05:`<rect x="56" y="50" width="12" height="46" fill="${L}"/><rect x="70" y="40" width="14" height="56" fill="${SK}"/><rect x="86" y="46" width="10" height="50" fill="${W}"/><rect x="98" y="36" width="16" height="60" fill="${L}"/><rect x="116" y="52" width="12" height="44" fill="${SK}"/><rect x="130" y="44" width="10" height="52" fill="${W}" transform="rotate(10 135 96)"/><rect x="50" y="96" width="100" height="5" fill="${SK}"/><path d="M73 48h8M101 44h10M101 50h10" ${st(W,2)}/>`,
+b06:`<path d="M100 96L82 58M100 96V50M100 96l18-38" ${st(L,4)}/><path d="M73 58q0-14 9-16q9 2 9 16q-9 6-18 0z" fill="${SK}"/><path d="M91 50q0-14 9-16q9 2 9 16q-9 6-18 0z" fill="${W}"/><path d="M109 58q0-14 9-16q9 2 9 16q-9 6-18 0z" fill="${SK}"/><path d="M78 72h44l-10 28H88z" fill="${L}"/>`,
+b07:`<rect x="64" y="44" width="62" height="40" rx="4" fill="${L}"/><rect x="70" y="50" width="50" height="28" rx="2" fill="${SK}"/><path d="M56 86h78l-6 8H62z" fill="${W}"/><rect x="136" y="70" width="16" height="22" rx="3" fill="${L}"/><path d="M152 75c7 0 7 10 0 10" ${st(L,3)}/><path d="M78 58h24M78 66h34" ${st(W,3)}/>`,
+b08:`<path d="M56 50l44-22 44 22z" fill="${L}"/><rect x="56" y="50" width="88" height="5" fill="${SK}"/><rect x="62" y="56" width="10" height="32" fill="${W}"/><rect x="78" y="56" width="10" height="32" fill="${W}"/><rect x="94" y="56" width="10" height="32" fill="${W}"/><rect x="110" y="56" width="10" height="32" fill="${W}"/><rect x="126" y="56" width="10" height="32" fill="${W}"/><rect x="54" y="88" width="92" height="8" fill="${SK}"/><circle cx="100" cy="42" r="4" fill="${SK}"/>`,
+b09:`<path d="M52 62h96c0 22-20 36-48 36S52 84 52 62z" fill="${L}"/><ellipse cx="100" cy="62" rx="48" ry="7" fill="${SK}"/><path d="M66 62c6-6 10 6 16 0s10 6 16 0 10 6 16 0 10 6 16 0" ${st(W,3)}/><circle cx="82" cy="58" r="6" fill="${W}"/><path d="M112 56l34-34M120 58l30-30" ${st(W,4)}/><path d="M64 78h72" ${st(SK,3)}/>`,
+b10:`<path d="M76 50c10-6 24-2 28 6L82 100z" fill="${SK}"/><path d="M84 66l8-2M86 78l7-2" ${st(W,2.5)}/><path d="M90 48c-4-12 2-18 6-20M94 48c2-12 10-16 16-14M86 50c-10-8-16-6-20-2" ${st(L,5)}/><circle cx="126" cy="82" r="16" fill="${L}"/><path d="M120 66l6 4 6-4" ${st(W,3)}/>`,
+b11:`<path d="M68 54h52v22c0 14-10 22-26 22s-26-8-26-22z" fill="${L}"/><path d="M120 60c14 0 14 20 0 20" ${st(L,6)}/><ellipse cx="96" cy="99" rx="40" ry="5" fill="${W}"/><ellipse cx="94" cy="54" rx="26" ry="5" fill="${SK}"/><path d="M84 44c-4-6 4-8 0-14M100 44c-4-6 4-8 0-14" ${st(W,3)}/>`,
+b12:`<ellipse cx="90" cy="76" rx="34" ry="14" fill="${L}"/><ellipse cx="90" cy="74" rx="28" ry="10" fill="${SK}"/><path d="M122 72l38-6" ${st(W,7)}/><ellipse cx="90" cy="73" rx="12" ry="6" fill="${W}"/><circle cx="92" cy="72" r="4" fill="${L}"/><path d="M66 44l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM118 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${W}"/>`,
+b13:`<ellipse cx="100" cy="80" rx="36" ry="14" fill="${W}"/><ellipse cx="100" cy="79" rx="24" ry="8" fill="${L}"/><path d="M88 78c4-10 20-10 24 0z" fill="${SK}"/><path d="M56 48v18M62 48v18M68 48v18M56 66h12M62 66v32" ${st(L,3)}/><path d="M142 46c6 6 6 22 0 28v24" ${st(L,5)}/>`,
+b14:`<circle cx="92" cy="66" r="30" fill="${L}"/><path d="M92 36c-14 14-14 46 0 60M92 36c14 14 14 46 0 60M62 66h60M66 52h52M66 80h52" ${st(SK,3)}/><path d="M126 40l26-10 3 3-15 13 3 15-4 2-8-12-9 5-1 6-4-1 1-8-6-4 2-2z" fill="${W}"/><path d="M110 36c4-6 8-9 12-11" stroke="${W}" stroke-width="2" stroke-dasharray="3 4" fill="none"/>`,
+b15:`<rect x="62" y="56" width="76" height="42" rx="3" fill="${L}"/><g transform="rotate(-14 62 54)"><rect x="62" y="42" width="76" height="12" rx="2" fill="${W}"/><path d="M70 42h8l-6 12h-8zM90 42h8l-6 12h-8zM110 42h8l-6 12h-8zM130 42h8l-6 12h-8z" fill="${SK}"/></g><circle cx="100" cy="77" r="9" fill="${SK}"/>`,
+b16:`<circle cx="100" cy="64" r="32" fill="${L}"/><circle cx="100" cy="46" r="7" fill="${SK}"/><circle cx="117" cy="58" r="7" fill="${SK}"/><circle cx="111" cy="79" r="7" fill="${SK}"/><circle cx="89" cy="79" r="7" fill="${SK}"/><circle cx="83" cy="58" r="7" fill="${SK}"/><circle cx="100" cy="64" r="4" fill="${W}"/><path d="M126 84c14 6 20 12 24 18" ${st(W,8)}/>`,
+b17:`<path d="M84 48L74 32M100 48l12-18" ${st(L,3)}/><rect x="62" y="48" width="74" height="48" rx="8" fill="${L}"/><rect x="69" y="55" width="50" height="34" rx="5" fill="${SK}"/><circle cx="128" cy="62" r="3.5" fill="${W}"/><circle cx="128" cy="74" r="3.5" fill="${W}"/><path d="M94 60l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${W}"/>`,
+b18:`<rect x="58" y="34" width="80" height="64" rx="3" fill="${W}"/><rect x="62" y="38" width="34" height="26" fill="${L}"/><rect x="100" y="38" width="34" height="26" fill="${SK}"/><rect x="62" y="68" width="72" height="26" fill="${L}"/><path d="M120 64c0-8 10-14 22-14s22 6 22 14-10 14-22 14l-10 8 2-9c-8-2-14-7-14-13z" fill="${W}"/><path d="M132 62h20M134 68h14" ${st(SK,2.5)}/>`,
+b19:`<path d="M100 48c-12-8-28-10-44-8v52c16-2 32 0 44 8z" fill="${L}"/><path d="M100 48c12-8 28-10 44-8v52c-16-2-32 0-44 8z" fill="${W}"/><path d="M64 54c10-1 20 1 28 5M64 64c10-1 20 1 28 5M64 74c10-1 20 1 28 5M108 59c8-4 18-6 28-5M108 69c8-4 18-6 28-5" ${st(SK,2)}/><path d="M124 42v26l5-4 5 4V42z" fill="${SK}"/>`,
+b20:`<rect x="62" y="34" width="80" height="12" rx="3" fill="${SK}" transform="rotate(-6 100 40)"/><rect x="60" y="54" width="80" height="42" rx="4" fill="${L}"/><path d="M100 54v42M60 75h40" ${st(W,3)}/><circle cx="80" cy="64" r="5" fill="${SK}"/><path d="M108 64h24M108 72h18M108 84h24" ${st(SK,4)}/><circle cx="72" cy="86" r="3" fill="${W}"/><circle cx="84" cy="86" r="3" fill="${W}"/>`,
+b21:`<rect x="58" y="40" width="84" height="52" rx="5" fill="${L}"/><rect x="64" y="46" width="72" height="40" rx="2" fill="${SK}"/><path d="M94 56v20l18-10z" fill="${W}"/><path d="M90 92h20l4 6H86z" fill="${W}"/>`,
+b22:`<circle cx="150" cy="34" r="10" fill="${W}" opacity=".85"/><path d="M64 94c10-18 62-18 72 0z" fill="${L}"/><path d="M104 82c-2-14 2-26 8-34" ${st(W,5)}/><path d="M112 48c-10-6-22-4-28 4M112 48c10-8 22-6 28 2M112 48c-4-10-14-14-22-12M112 48c6-10 16-12 22-8" ${st(W,5)}/><path d="M30 96c10-6 20 6 30 0s20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0V120H30z" fill="${SK}" opacity=".75"/>`,
+b23:`<rect x="60" y="58" width="80" height="40" fill="${L}"/><path d="M58 42h84l6 18H52z" fill="${W}"/><path d="M52 60a8 6 0 0 0 16 0a8 6 0 0 0 16 0a8 6 0 0 0 16 0a8 6 0 0 0 16 0a8 6 0 0 0 16 0a8 6 0 0 0 16 0z" fill="${SK}"/><rect x="104" y="70" width="22" height="28" fill="${SK}"/><rect x="70" y="72" width="24" height="16" fill="${W}"/><circle cx="121" cy="84" r="1.6" fill="${W}"/>`,
+b24:`<circle cx="78" cy="56" r="14" ${st(L,7)}/><path d="M89 65l34 24M114 82l-6 8M122 88l-6 8" ${st(L,7)}/><path d="M90 50c10-10 24-14 32-10" ${st(W,2)}/><g transform="rotate(12 131 54)"><rect x="118" y="38" width="26" height="34" rx="4" fill="${W}"/><text x="131" y="60" font-size="10" text-anchor="middle" fill="#1d5b79" font-family="sans-serif" font-weight="700">101</text></g>`,
+b25:`<path d="M30 74c20-16 44-16 62 0zM104 74c18-12 40-14 66 0z" fill="${MD}"/><path d="M86 100l10-46h8l10 46z" fill="${L}"/><path d="M100 60v6M100 74v8M100 90v8" ${st(W,2.5)}/><rect x="132" y="52" width="4" height="46" fill="${W}"/><rect x="118" y="36" width="34" height="20" rx="3" fill="${SK}"/><path d="M126 46h18" ${st(W,3)}/>`,
+b26:`<ellipse cx="102" cy="82" rx="48" ry="12" fill="${W}"/><path d="M66 80c0-13 24-13 24 0z" fill="${L}"/><path d="M90 78c0-13 24-13 24 0z" fill="${L}"/><path d="M114 80c0-13 24-13 24 0z" fill="${L}"/><path d="M71 74l2 4M77 71l1 4M84 71l-1 4M95 72l2 4M101 69l1 4M108 69l-1 4M119 74l2 4M125 71l1 4M132 71l-1 4" ${st(SK,2)}/><path d="M86 56c-4-6 4-8 0-14M102 54c-4-6 4-8 0-14M118 56c-4-6 4-8 0-14" ${st(W,3)}/>`,
+b27:`<rect x="68" y="58" width="64" height="40" rx="3" fill="${L}"/><rect x="64" y="48" width="72" height="12" rx="3" fill="${W}"/><rect x="96" y="48" width="8" height="50" fill="${SK}"/><path d="M100 48c-8-12-22-10-18-2 2 4 10 3 18 2zM100 48c8-12 22-10 18-2-2 4-10 3-18 2z" fill="${SK}"/><path d="M132 66l12 8" ${st(W,2)}/><rect x="140" y="70" width="14" height="10" rx="2" fill="${W}" transform="rotate(30 147 75)"/>`,
+b28:`<path d="M70 58l46-18v52L70 74z" fill="${L}"/><rect x="58" y="58" width="14" height="16" rx="3" fill="${W}"/><path d="M76 74l5 18h8l-3-15" fill="${W}"/><path d="M124 52l14-8M126 66h16M124 80l14 8" ${st(W,4)}/><ellipse cx="116" cy="66" rx="5" ry="26" fill="${SK}"/>`
+};
+function cover(th,big){
+ const m=MOTIF[th.id]||`<rect x="72" y="30" width="56" height="68" rx="5" fill="${L}"/><path d="M116 30v22l5-4 5 4V30z" fill="${SK}"/><text x="100" y="78" font-size="34" text-anchor="middle" fill="#1d5b79" font-family="'Zen Maru Gothic',sans-serif" font-weight="900">${esc([...th.t][0]||"？")}</text>`;
+ return `<svg class="cv" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(th.t)}"><rect width="200" height="120" fill="url(#gbg)"/><rect width="200" height="120" fill="url(#glow)"/><rect width="200" height="120" fill="url(#dots)"/><ellipse cx="100" cy="100" rx="54" ry="6" fill="#0a2a3b" opacity=".45"/>${m}</svg>`;
+}
+
 /* 本人情報（この端末に保存） */
 try{const v=JSON.parse(localStorage.getItem(ME_KEY)||"null");if(v&&v.name&&v.key)S.me=v}catch(e){}
 function storeMe(){try{localStorage.setItem(ME_KEY,JSON.stringify(S.me))}catch(e){}}
@@ -325,7 +381,7 @@ function renderDeck(force){
  }
  d.classList.toggle("flat",list.length<2);
  d.innerHTML=`<div class="sw" id="sw"><span class="stamp ok">保存</span><span class="stamp ng">あとで</span>
-  <div class="top"><span class="cat">${esc(next.cat)}</span><span class="cnt left">あと ${rest} 枚</span></div>
+  <div class="swcv">${cover(next)}</div><div class="top"><span class="cat">${esc(next.cat)}</span><span class="cnt left">あと ${rest} 枚</span></div>
   <h3>${esc(next.t)}</h3><p class="ask">あなたのTOP3は？ 1つだけでもOK</p>
   <div class="fld"><span class="m m1">1</span><input id="d0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"></div>
   <div class="fld"><span class="m m2">2</span><input id="d1" maxlength="40" placeholder="2番目" aria-label="2位"></div>
@@ -371,7 +427,7 @@ function renderMine(){
  $("#cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
  const list=all.filter(th=>(S.cat==="すべて"||th.cat===S.cat)&&(!S.q||th.t.toLowerCase().includes(S.q.toLowerCase()))&&(!S.only||!has(items(me,th.id))));
  $("#grid").innerHTML=list.length?list.map(th=>{const a=items(me,th.id),ok=has(a),n=countFor(th.id);
-  return `<article class="card ${ok?"":"empty"}"><div class="top"><span class="cat">${esc(th.cat)}</span><button class="link" data-see="${esc(th.id)}">みんなの回答 ${n}件 →</button></div><h3>${esc(th.t)}</h3>${ok?rankHTML(a):'<p class="hint">まだ書いていません</p>'}<button class="btn ${ok?"ghost":""}" data-edit="${esc(th.id)}">${ok?"書き直す":"TOP3を書く"}</button></article>`}).join(""):'<p class="none">当てはまるお題がありません。</p>';
+  return `<article class="card ${ok?"":"empty"}">${cover(th)}<div class="cb"><div class="top"><span class="cat">${esc(th.cat)}</span><button class="link" data-see="${esc(th.id)}">みんなの回答 ${n}件 →</button></div><h3>${esc(th.t)}</h3>${ok?rankHTML(a):'<p class="hint">まだ書いていません</p>'}<button class="btn ${ok?"ghost":""}" data-edit="${esc(th.id)}">${ok?"書き直す":"TOP3を書く"}</button></div></article>`}).join(""):'<p class="none">当てはまるお題がありません。</p>';
  renderDeck(false);
 }
 function renderThemes(){
@@ -379,14 +435,14 @@ function renderThemes(){
  $("#tsel").innerHTML=all.map(th=>`<option value="${esc(th.id)}"${th.id===S.theme?" selected":""}>${esc(th.t)}（${countFor(th.id)}件）</option>`).join("");
  const th=themeById(S.theme);
  const us=Object.keys(S.ans).filter(u=>has(items(u,th.id))).sort((a,b)=>((b===me)-(a===me))||((S.ans[b].a[th.id].at||0)-(S.ans[a].a[th.id].at||0)));
- $("#tlist").innerHTML=`<h2>${esc(th.t)}</h2>`+(us.length?'<div class="rows">'+us.map(u=>`<div class="row${u===me?" me":""}"><div class="who">${esc(name(u))}</div>${rankHTML(items(u,th.id))}</div>`).join("")+"</div>":'<p class="none">まだ誰も答えていません。</p>')+`<button class="btn" data-edit="${esc(th.id)}">${has(items(me,th.id))?"自分の回答を書き直す":"自分も答える"}</button>`;
+ $("#tlist").innerHTML=`<div class="thead">${cover(th)}<h2>${esc(th.t)}</h2></div>`+(us.length?'<div class="rows">'+us.map(u=>`<div class="row${u===me?" me":""}"><div class="who">${esc(name(u))}</div>${rankHTML(items(u,th.id))}</div>`).join("")+"</div>":'<p class="none">まだ誰も答えていません。</p>')+`<button class="btn" data-edit="${esc(th.id)}">${has(items(me,th.id))?"自分の回答を書き直す":"自分も答える"}</button>`;
 }
 function renderPeople(){
  const all=themes(),me=myName();
  const us=Object.keys(S.ans).filter(u=>all.some(th=>has(items(u,th.id)))).sort((a,b)=>(b===me)-(a===me));
  if(!us.includes(S.person))S.person=us[0]||null;
  $("#plist").innerHTML=us.length?us.map(u=>`<button class="chip" aria-pressed="${u===S.person}" data-person="${esc(u)}">${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も回答していません。</p>';
- $("#pgrid").innerHTML=S.person?all.filter(th=>has(items(S.person,th.id))).map(th=>`<article class="card"><div class="top"><span class="cat">${esc(th.cat)}</span></div><h3>${esc(th.t)}</h3>${rankHTML(items(S.person,th.id))}</article>`).join(""):"";
+ $("#pgrid").innerHTML=S.person?all.filter(th=>has(items(S.person,th.id))).map(th=>`<article class="card">${cover(th)}<div class="cb"><div class="top"><span class="cat">${esc(th.cat)}</span></div><h3>${esc(th.t)}</h3>${rankHTML(items(S.person,th.id))}</div></article>`).join(""):"";
 }
 function render(){
  for(const b of document.querySelectorAll(".tab"))b.setAttribute("aria-current",b.dataset.view===S.view);
