@@ -11,7 +11,9 @@ for a in d["answers"]:
     p = people.setdefault(a["name"], {})
     if a["theme"] not in p or p[a["theme"]]["at"] <= a["at"]:
         p[a["theme"]] = a
-titles = {t["id"]: t["t"] for t in d["themes"]}
+import re
+titles = dict(re.findall(r'\["(b\d+)","[^"]+","([^"]+)"\]', (ROOT / "index.html").read_text(encoding="utf-8")))
+titles.update({t["id"]: t["t"] for t in d["themes"]})
 out = {"missing_covers": [t for t in d["themes"] if t["id"] not in covers],
        "missing_categories": [t for t in d["themes"] if not t.get("cat") and t["id"] not in cats], "people": []}
 for name, p in people.items():
