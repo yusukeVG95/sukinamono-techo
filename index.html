@@ -63,6 +63,7 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 .no{font-size:13px;color:var(--ai);font-weight:600}
 .sw h3{margin:2px 6px 2px;font-size:clamp(28px,6vw,34px);line-height:1.3;font-weight:800}
 .ask{margin:0 6px 10px;color:var(--sub);font-size:13px}
+.ask strong,.about strong{color:var(--ai);font-weight:700}
 .fld{display:flex;align-items:center;gap:12px;margin:0 6px}
 .fld .n{width:1.3em;text-align:center;font-size:20px;color:var(--faint);flex:none}
 .fld:first-of-type .n{color:var(--ai)}
@@ -226,7 +227,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
   <div class="wrap intro">
    <h1>わたしをつくる、<br>好きなもの。</h1>
    <div>
-    <p class="about">わたしが自分の「好き」を書きためておくための手帖です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけでも、TOP3を置いていってください。</p>
+    <p class="about">わたしが自分の「好き」を書きためておくための手帖です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけ、好きなものを<strong>ひとつからで大丈夫</strong>なので置いていってください（多くても3つまで）。</p>
     <div class="prog"><b id="prog">0 / 0</b><div class="track"><div id="bar"></div></div></div>
     <p class="st" id="st" role="status">接続中…</p>
    </div>
@@ -269,10 +270,10 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
   <p class="catl" id="edC"></p>
   <h2 id="edT"></h2>
   <div id="edAns">
-   <div class="fld"><span class="n">1</span><input id="i0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"><button type="button" class="up" disabled aria-hidden="true">↑</button></div>
-   <div class="fld"><span class="n">2</span><input id="i1" maxlength="40" placeholder="2番目" aria-label="2位"><button type="button" class="up" data-up="1" aria-label="2位を1位と入れ替え">↑</button></div>
-   <div class="fld"><span class="n">3</span><input id="i2" maxlength="40" placeholder="3番目" aria-label="3位"><button type="button" class="up" data-up="2" aria-label="3位を2位と入れ替え">↑</button></div>
-   <p class="note">↑で順位を入れ替えられます。全部空にして保存すると、このページは白紙に戻ります。</p>
+   <div class="fld"><span class="n">1</span><input id="i0" maxlength="40" placeholder="いちばん好きなもの（これだけでOK）" aria-label="1位"><button type="button" class="up" disabled aria-hidden="true">↑</button></div>
+   <div class="fld"><span class="n">2</span><input id="i1" maxlength="40" placeholder="2つ目（なくてもOK）" aria-label="2位"><button type="button" class="up" data-up="1" aria-label="2位を1位と入れ替え">↑</button></div>
+   <div class="fld"><span class="n">3</span><input id="i2" maxlength="40" placeholder="3つ目（なくてもOK）" aria-label="3位"><button type="button" class="up" data-up="2" aria-label="3位を2位と入れ替え">↑</button></div>
+   <p class="note">ひとつだけでも保存できます。↑で順位を入れ替えられます。全部空にして保存すると、このページは白紙に戻ります。</p>
   </div>
   <div id="edNew" hidden>
    <label class="lbl" for="nt">新しいお題</label>
@@ -483,10 +484,10 @@ function renderDeck(force){
  d.innerHTML=`<div class="sw" id="sw"><span class="stamp ok">書きとめる</span><span class="stamp ng">あとで</span>
   <div class="swcv">${cover(next)}</div>
   <div class="meta"><span><span class="no">${numOf(next.id)}</span>　${esc(next.cat)}</span><span class="left">のこり ${rest} 枚</span></div>
-  <h3>${esc(next.t)}</h3><p class="ask">あなたの好きなもの、3つまで。ひとつだけでも。</p>
-  <div class="fld"><span class="n">1</span><input id="d0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"></div>
-  <div class="fld"><span class="n">2</span><input id="d1" maxlength="40" placeholder="2番目" aria-label="2位"></div>
-  <div class="fld"><span class="n">3</span><input id="d2" maxlength="40" placeholder="3番目" aria-label="3位"></div>
+  <h3>${esc(next.t)}</h3><p class="ask"><strong>ひとつだけでOK。</strong>ほかにも浮かんだら、3つまで書けます。</p>
+  <div class="fld"><span class="n">1</span><input id="d0" maxlength="40" placeholder="いちばん好きなもの（これだけでOK）" aria-label="1位"></div>
+  <div class="fld"><span class="n">2</span><input id="d1" maxlength="40" placeholder="2つ目（なくてもOK）" aria-label="2位"></div>
+  <div class="fld"><span class="n">3</span><input id="d2" maxlength="40" placeholder="3つ目（なくてもOK）" aria-label="3位"></div>
   <div class="acts2"><button class="rb skip" id="dSkip"><i>${ICON_X}</i>あとで</button><button class="rb save" id="dSave"><i>${ICON_H}</i>書きとめる</button></div></div>`;
  bindSwipe($("#sw"));
 }
