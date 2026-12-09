@@ -384,7 +384,7 @@ b27:`<rect x="68" y="58" width="64" height="40" rx="3" fill="${L}"/><rect x="64"
 b28:`<path d="M70 58l46-18v52L70 74z" fill="${L}"/><rect x="58" y="58" width="14" height="16" rx="3" fill="${W}"/><path d="M76 74l5 18h8l-3-15" fill="${W}"/><path d="M124 52l14-8M126 66h16M124 80l14 8" ${st(W,4)}/><ellipse cx="116" cy="66" rx="5" ry="26" fill="${SK}"/>`
 };
 function cover(th,big){
- const m=MOTIF[th.id]||S.covers[th.id]||`<rect x="72" y="30" width="56" height="68" rx="5" fill="${L}"/><path d="M116 30v22l5-4 5 4V30z" fill="${SK}"/><text x="100" y="78" font-size="34" text-anchor="middle" fill="#1d5b79" font-family="'Zen Maru Gothic',sans-serif" font-weight="900">${esc([...th.t][0]||"？")}</text>`;
+ const m=MOTIF[th.id]||S.covers[th.id]||`<path d="M58 44q21-9 42 0q21-9 42 0v50q-21-8-42 0q-21-8-42 0z" fill="${L}"/><path d="M100 44v50" stroke="${SK}" stroke-width="2.5" stroke-linecap="round"/><path d="M68 58q14-5 24 0M68 68q14-5 24 0M108 58q12-5 24 0M108 68q12-5 24 0" stroke="${W}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M124 40v16l4-3 4 3V40" fill="${SK}"/>`;
  return `<svg class="cv" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(th.t)}"><g filter="url(#print)"><rect x="-6" y="-6" width="212" height="132" fill="url(#gbg)"/><rect x="-6" y="-6" width="212" height="132" fill="url(#glow)"/><rect x="-6" y="-6" width="212" height="132" fill="url(#dots)"/><ellipse cx="100" cy="100" rx="54" ry="6" fill="#0a2a3b" opacity=".45"/>${m}</g></svg>`;
 }
 
