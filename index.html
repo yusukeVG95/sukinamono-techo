@@ -219,6 +219,7 @@ details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--sub);m
    <p style="margin:0 0 8px">登録している名前：<b id="meName"></b></p>
    <p class="note" style="margin:0 0 8px">別の端末でも同じ名前で書きたいときは、この引き継ぎコードをその端末の「名前を登録する」で貼り付けてください。コードは人に教えないでください。</p>
    <div class="code"><input id="meCode" readonly aria-label="引き継ぎコード"><button type="button" class="btn ghost" id="meCopy">コピー</button></div>
+   <details><summary>引き継ぎコードで切り替える</summary><p class="note" style="margin:6px 0 0">別の名前のコードを貼ると、この端末の登録がその名前に切り替わります。</p><div class="code" style="margin-top:8px"><input id="meC2" placeholder="引き継ぎコードを貼り付け" aria-label="切り替え用の引き継ぎコード"><button type="button" class="btn" id="meSw">切り替える</button></div></details>
    <details id="meRenBox"><summary>名前を変える</summary><p class="note" style="margin:6px 0 0">これまでの回答は新しい名前に引き継がれます。</p><div class="code" style="margin-top:8px"><input id="meR" maxlength="20" placeholder="新しい名前" aria-label="新しい名前"><button type="button" class="btn" id="meRen">変更する</button></div></details>
   </div>
   <p class="err" id="meE" role="alert"></p>
@@ -347,6 +348,13 @@ $("#meF").addEventListener("submit",async e=>{
 });
 $("#meX").addEventListener("click",()=>closeMe(!!S.me));
 $("#ov2").addEventListener("click",e=>{if(e.target.id==="ov2")closeMe(!!S.me)});
+$("#meSw").addEventListener("click",async()=>{
+ const m=fromCode($("#meC2").value);if(!m)return meErr("引き継ぎコードが正しくありません。");
+ const b=$("#meSw");b.disabled=true;meErr("");
+ try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();$("#meC2").value="";openMe();render();status(`「${m.name}」に切り替えました`)}
+ catch(x){meErr(x.code==="taken"?"このコードは使えません。スプレッドシートの「メンバー」の鍵と一致していません。":"切り替えられませんでした："+x.message)}
+ finally{b.disabled=false}
+});
 $("#meRen").addEventListener("click",async()=>{
  const n=$("#meR").value.trim().slice(0,20),old=S.me;
  if(!old)return;if(!n||n===old.name)return meErr("新しい名前を入力してください。");
