@@ -46,9 +46,9 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 .sl{font-size:12px;color:var(--sub)}.sn{font:600 15px "Shippori Mincho B1",serif;color:var(--sub);white-space:nowrap}.sn b{font-size:26px;color:var(--ai);font-weight:800;margin-right:2px}
 .sp2{margin-left:auto;font-size:12px;color:var(--ai);font-weight:600}
 .sbar{display:flex;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.sbar i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}.sbar .f{background:var(--ai)}.sbar .p{background:color-mix(in srgb,var(--ai) 38%,#fff)}
+.sbar i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}.sbar .bf{background:var(--ai)}.sbar .bp{background:color-mix(in srgb,var(--ai) 38%,#fff)}
 .slg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--sub)}
-.slg i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--line);margin-right:5px;vertical-align:-1px}.slg i.f{background:var(--ai)}.slg i.p{background:color-mix(in srgb,var(--ai) 38%,#fff)}
+.slg i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--line);margin-right:5px;vertical-align:-1px}.slg i.bf{background:var(--ai)}.slg i.bp{background:color-mix(in srgb,var(--ai) 38%,#fff)}
 .stat.mini{display:flex;align-items:center;gap:12px;padding:8px 14px;flex:0 1 340px}.stat.mini .sbar{flex:1;height:8px}.stat.mini .sn b{font-size:20px}
 .addwrap{display:flex;justify-content:center;margin-top:26px}
 .addbig{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 22px;border:1.5px dashed var(--ai);border-radius:10px;color:var(--ai);background:var(--sheet);max-width:100%;transition:background .2s,transform .2s}
@@ -577,8 +577,8 @@ const cardHTML=(th,u,mineMode)=>{
 function renderMine(){
  const all=themes(),me=myName(),nf=th=>(items(me,th.id)||[]).filter(v=>v&&String(v).trim()).length;
  const full=all.filter(th=>nf(th)>=3).length,part=all.filter(th=>{const n=nf(th);return n>0&&n<3}).length,done=full+part,T=all.length||1;
- const bar=`<div class="sbar"><i class="f" style="width:${full/T*100}%"></i><i class="p" style="width:${part/T*100}%"></i></div>`;
- $("#stat").innerHTML=`<div class="stop"><span class="sl">書いたページ</span><span class="sn"><b>${done}</b> / ${all.length}</span><span class="sp2">${done>=all.length&&all.length?"ぜんぶ書きました":`あと${all.length-done}ページ`}</span></div>${bar}<div class="slg"><span><i class="f"></i>3つそろった ${full}</span><span><i class="p"></i>書きかけ ${part}</span><span><i></i>白紙 ${all.length-done}</span></div>`;
+ const bar=`<div class="sbar"><i class="bf" style="width:${full/T*100}%"></i><i class="bp" style="width:${part/T*100}%"></i></div>`;
+ $("#stat").innerHTML=`<div class="stop"><span class="sl">書いたページ</span><span class="sn"><b>${done}</b> / ${all.length}</span><span class="sp2">${done>=all.length&&all.length?"ぜんぶ書きました":`あと${all.length-done}ページ`}</span></div>${bar}<div class="slg"><span><i class="bf"></i>3つそろった ${full}</span><span><i class="bp"></i>書きかけ ${part}</span><span><i></i>白紙 ${all.length-done}</span></div>`;
  $("#shcnt").innerHTML=`<span class="sn"><b>${done}</b> / ${all.length}</span>${bar}`;
  if(me&&done){$("#mineprof").innerHTML=`<h2 class="sh">わたしの読み解き</h2>`+profHTML(me)+shelfHTML(me);fitTitles()}else $("#mineprof").innerHTML="";
  $("#cats").innerHTML=cats().map(c=>`<button class="f" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
