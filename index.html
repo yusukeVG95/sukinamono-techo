@@ -726,6 +726,7 @@ function closeness(a,b){
  return {sc,same,common};
 }
 const aniIco=u=>{const a=S.animals[(S.profiles[u]||{}).animal];return a?`<svg class="pa" viewBox="0 0 100 100" aria-hidden="true"><path d="${esc(a.d)}"/></svg>`:""};
+const PSEED=(Math.random()*4294967295)>>>0;
 function renderPeople(){
  const all=themes(),me=myName();
  const cnt=u=>all.filter(th=>has(items(u,th.id))).length;
@@ -740,7 +741,9 @@ function renderPeople(){
  $("#pprof").innerHTML=S.person?profHTML(S.person)+shelfHTML(S.person):"";
  fitTitles();
  if(S.pmoreFor!==S.person){S.pmore=false;S.pmoreFor=S.person}
- const pl=S.person?all.filter(th=>has(items(S.person,th.id))):[];
+ const nfi=th=>(items(S.person,th.id)||[]).filter(v=>v&&String(v).trim()).length;
+ const rnd=id=>{let h=PSEED;for(const c of S.person+id)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+ const pl=S.person?all.filter(th=>has(items(S.person,th.id))).sort((a,b)=>((nfi(b)>=3)-(nfi(a)>=3))||(rnd(a.id)-rnd(b.id))):[];
  $("#pgrid").innerHTML=pl.map((th,i)=>cardHTML(th,S.person,false).replace('<article class="card ',`<article class="card ${!S.pmore&&i>=6?"mh ":""}`)).join("")+(!S.pmore&&pl.length>6?`<button class="pmore" data-pmore>残り${pl.length-6}ページも見る ↓</button>`:"");
 }
 function render(){
