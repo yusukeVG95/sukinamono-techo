@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>偏愛ライブラリ</title>
+<meta name="claude:search" content="温泉・ラーメン屋・映画・本屋などのお題ごとに、好きなものTOP3を書きためて共有するページ。カードを1枚ずつスワイプしながら答えていき、金・銀・銅のメダルつきのカードで一覧できる。お題の追加、お題別・人別の閲覧もできる、プロフィール帳や推しリストのような共有ボード。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 親しみやすく、少し情緒的。自分の「好き」の書庫
+   IDEA: 1枚ずつめくる「好き」のカードデッキ＋書庫の棚
+   PICTURE: 重なったカードの束。右へ送ると保存、左へ送るとあとで
+   COLOUR and TYPE: 深い湖の青 #1d5b79 の帯、白地、水色 #8fd0ec、メダルの金銀銅／Zen Maru Gothic + Noto Sans JP
+   LAYOUT: 青い帯（タイトル・説明・タブ）→ デッキ → 絞り込み → 棚（カードグリッド） */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1519);--ink:light-dark(#16212a,#e8f0f5);--sub:light-dark(#5a6b78,#9fb2bf);--line:light-dark(#dfe8ee,#25323b);--card:light-dark(#fff,#16212a);--empty:light-dark(#f3f8fb,#121b21);--blue:light-dark(#1d5b79,#174a63);--acc:light-dark(#1d5b79,#8fd0ec);--sky:#8fd0ec;--gold:#e2a516;--silver:#97a1ad;--bronze:#c47a45;--no:light-dark(#8a99a6,#7d8e9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.m,.tab,.btn,.stamp{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding-bottom:0}
+.hd{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:900;letter-spacing:.03em}
+.lead{margin:6px 0 0;font:700 18px "Zen Maru Gothic",sans-serif;color:var(--sky)}
+.about{margin:10px 0 0;max-width:36em;opacity:.92;font-size:15px}
+.pg{min-width:220px;flex:0 1 300px}
+.pg b{font:700 15px "Zen Maru Gothic",sans-serif}
+.track{height:10px;background:rgba(255,255,255,.22);border-radius:9px;margin-top:6px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--sky);border-radius:9px;transition:width .5s}
+#st{font-size:13px;opacity:.9;margin:6px 0 0}
+nav{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:#fff;font-size:16px;font-weight:700;padding:12px 18px;border-radius:14px 14px 0 0;cursor:pointer;min-height:44px}
+.tab[aria-current=true]{background:var(--bg);color:var(--acc)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.chip small{opacity:.75;margin-left:5px}
+input,select{font:16px "Noto Sans JP",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+#q{flex:1 1 200px;max-width:320px}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--sub);cursor:pointer}
+.chk input{min-height:auto;width:18px;height:18px;accent-color:var(--acc)}
+.sp{flex:1}
+.btn{border:0;background:var(--acc);color:var(--bg);font-size:15px;font-weight:700;padding:10px 18px;border-radius:12px;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid currentColor}
+.btn.danger{color:#c0392b}
+.btn:disabled{opacity:.5;cursor:wait}
+h2.sec{font-size:22px;margin:34px 0 14px;line-height:1.2}
+
+/* デッキ */
+.deckwrap{display:grid;justify-items:center;padding:8px 0 4px}
+.deck{position:relative;width:min(100%,440px);min-height:440px}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:24px;background:var(--empty);border:1.5px solid var(--line)}
+.deck::before{transform:rotate(-4deg) translateY(10px)}
+.deck::after{transform:rotate(3deg) translateY(6px)}
+.deck.flat::before,.deck.flat::after{display:none}
+.sw{position:relative;z-index:1;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px 22px 22px;min-height:440px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 34px rgba(16,40,56,.14);touch-action:pan-y;cursor:grab;user-select:none;transition:transform .32s ease,opacity .32s}
+.sw.drag{transition:none;cursor:grabbing}
+.sw input{user-select:text}
+.sw .top{display:flex;justify-content:space-between;align-items:center}
+.sw h3{font-size:clamp(28px,6vw,36px);line-height:1.1;margin:6px 0 4px;text-wrap:balance}
+.sw .ask{margin:0;color:var(--sub);font-size:14px}
+.sw .fld{margin:0}
+.stamp{position:absolute;top:22px;padding:4px 14px;border:3px solid;border-radius:10px;font-size:22px;font-weight:900;opacity:0;pointer-events:none;transform:rotate(-12deg)}
+.stamp.ok{left:20px;color:#2f9e6b}.stamp.ng{right:20px;color:var(--no);transform:rotate(12deg)}
+.round{display:flex;justify-content:center;gap:28px;margin-top:auto;padding-top:6px}
+.rb{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(16,40,56,.12);transition:transform .15s}
+.rb:hover{transform:scale(1.07)}
+.rb svg{width:28px;height:28px}
+.rb.skip{color:var(--no)}.rb.save{color:#fff;background:var(--acc);border-color:var(--acc)}
+.rb.save svg{color:var(--bg)}
+.rbl{display:flex;justify-content:center;gap:28px;font-size:12px;color:var(--sub);margin-top:-4px}
+.rbl span{width:64px;text-align:center}
+.done{text-align:center;padding:40px 20px;display:grid;gap:12px;justify-items:center;align-content:center;min-height:440px}
+.done h3{font-size:26px;margin:0}
+.keys{font-size:12px;color:var(--sub);margin:12px 0 0;text-align:center}
+
+/* 棚 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.card.empty{background:var(--empty);border-style:dashed}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cat{font-size:12px;color:var(--sub);background:color-mix(in srgb,var(--sub) 13%,transparent);padding:2px 10px;border-radius:99px;margin:0}
+.cnt{font-size:12px;color:var(--sub)}
+.link{border:0;background:none;color:var(--acc);font:500 13px "Noto Sans JP",sans-serif;cursor:pointer;padding:6px 0;min-height:32px}
+.card h3{margin:0;font-size:19px;line-height:1.3;text-wrap:balance}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1}
+.rank li{display:flex;gap:10px;align-items:center}
+.rank li.no .t{color:var(--sub)}
+.m{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35)}
+.m1{background:var(--gold)}.m2{background:var(--silver)}.m3{background:var(--bronze)}
+.rank li:first-child .t{font-weight:700;font-size:17px}
+.t{overflow-wrap:anywhere;line-height:1.35}
+.hint{margin:0;color:var(--sub);font-size:14px;flex:1}
+.card .btn{align-self:flex-start;padding:8px 16px;min-height:40px;font-size:14px}
+.none{color:var(--sub)}
+.view[hidden]{display:none}
+.sel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.sel select{flex:1 1 260px;max-width:460px}
+#tlist h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px;line-height:1.1}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:18px}
+.row{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+.row.me{border-color:var(--acc)}
+.who{font:700 15px "Zen Maru Gothic",sans-serif;margin-bottom:8px}
+.foot{color:var(--sub);font-size:13px;border-top:1.5px solid var(--line);margin-top:28px;padding-top:14px}
+.ov{position:fixed;inset:0;background:rgba(8,20,28,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);color:var(--ink);border-radius:22px;width:min(100%,480px);max-height:calc(100vh - 32px);overflow:auto;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sheet h2{margin:6px 0 16px;font-size:24px;line-height:1.2}
+.fld{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.fld input{flex:1}
+.up{border:1.5px solid var(--line);background:var(--card);color:var(--sub);border-radius:10px;width:40px;height:44px;cursor:pointer;flex:none}
+.up[disabled]{visibility:hidden}
+.note{font-size:13px;color:var(--sub);margin:4px 0 0}
+.err{color:#c0392b;font-size:14px;min-height:1.4em;margin:8px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+.acts .danger{margin-right:auto}
+#nt{width:100%}
+.lbl{font-weight:700;display:block;margin-bottom:6px}
+.mebox{margin:4px 0 0}.link.light{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.code{display:flex;gap:8px}.code input{flex:1;font-size:13px}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--sub);min-height:32px}details input{width:100%;margin-top:8px}#meN{width:100%}
+@media(max-width:600px){.tab{padding:10px 12px;font-size:15px}#q{max-width:none}.sp{display:none}.deck,.sw,.done{min-height:420px}.keys{display:none}}
+@media(prefers-reduced-motion:reduce){#bar,.sw,.rb{transition:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+ <div class="hd">
+  <div>
+   <h1>偏愛ライブラリ</h1>
+   <p class="lead">好きなもの、3つずつ。</p>
+   <p class="about">わたしが自分の「好き」を書きためておくための棚です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけでも、TOP3を置いていってください。</p>
+  </div>
+  <div class="pg"><b id="prog">回答済み 0</b><div class="track"><div id="bar"></div></div><p id="st" role="status">接続中…</p><p class="mebox"><button class="link light" id="meBtn">名前を登録する</button></p></div>
+ </div>
+ <nav aria-label="表示切り替え">
+  <button class="tab" data-view="mine">わたしの棚</button>
+  <button class="tab" data-view="themes">お題別に見る</button>
+  <button class="tab" data-view="people">人別に見る</button>
+ </nav>
+</div></header>
+<main class="band"><div class="wrap">
+ <section class="view" id="v-mine">
+  <div class="deckwrap"><div class="deck" id="deck"></div></div>
+  <p class="keys">→ または Enter で保存して次へ ／ ← であとで ／ カードは左右にドラッグでも送れます</p>
+  <h2 class="sec">わたしの棚</h2>
+  <div class="tools">
+   <input id="q" type="search" placeholder="お題を検索" aria-label="お題を検索">
+   <label class="chk"><input type="checkbox" id="only">未回答だけ</label>
+   <span class="sp"></span>
+   <button class="btn" id="add">＋ お題を追加</button>
+  </div>
+  <div class="chips" id="cats" style="margin-bottom:18px"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section class="view" id="v-themes" hidden>
+  <div class="sel"><label for="tsel" class="lbl" style="margin:0">お題</label><select id="tsel"></select></div>
+  <div id="tlist"></div>
+ </section>
+ <section class="view" id="v-people" hidden>
+  <div class="chips" id="plist" style="margin-bottom:18px"></div>
+  <div class="grid" id="pgrid"></div>
+ </section>
+ <p class="foot">回答と追加したお題はこのページの管理者のスプレッドシートに保存され、ページを開いた人全員に表示されます。自分の回答を書き換えられるのは、名前を登録した端末からだけです。</p>
+</div></main>
+
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edT">
+ <form id="ed" autocomplete="off">
+  <p class="cat" id="edC" style="display:inline-block"></p>
+  <h2 id="edT"></h2>
+  <div id="edAns">
+   <div class="fld"><span class="m m1">1</span><input id="i0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"><button type="button" class="up" disabled aria-hidden="true">↑</button></div>
+   <div class="fld"><span class="m m2">2</span><input id="i1" maxlength="40" placeholder="2番目" aria-label="2位"><button type="button" class="up" data-up="1" aria-label="2位を1位と入れ替え">↑</button></div>
+   <div class="fld"><span class="m m3">3</span><input id="i2" maxlength="40" placeholder="3番目" aria-label="3位"><button type="button" class="up" data-up="2" aria-label="3位を2位と入れ替え">↑</button></div>
+   <p class="note">全部空にして保存すると、このお題の回答を消します。</p>
+  </div>
+  <div id="edNew" hidden>
+   <label class="lbl" for="nt">新しいお題</label>
+   <input id="nt" maxlength="30" placeholder="例：パン屋">
+   <p class="note">追加したお題はみんなに表示され、誰でも答えられます。</p>
+  </div>
+  <p class="err" id="edE" role="alert"></p>
+  <div class="acts">
+   <button type="button" class="btn ghost danger" id="edDel" hidden>お題を削除</button>
+   <button type="button" class="btn ghost" id="edX">キャンセル</button>
+   <button class="btn" id="edOk">保存</button>
+  </div>
+ </form>
+</div></div>
+
+<div class="ov" id="ov2" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="meT">
+ <form id="meF" autocomplete="off">
+  <h2 id="meT">あなたの名前</h2>
+  <div id="meNew">
+   <p class="note" style="margin:0 0 10px">みんなの一覧に表示される名前です。ニックネームでもOK。あとから変えることはできません。</p>
+   <input id="meN" maxlength="20" placeholder="例：ゆう" aria-label="名前">
+   <details><summary>別の端末で名前を登録済みの人はこちら</summary><input id="meC" placeholder="引き継ぎコードを貼り付け" aria-label="引き継ぎコード"></details>
+  </div>
+  <div id="meHave" hidden>
+   <p style="margin:0 0 8px">登録している名前：<b id="meName"></b></p>
+   <p class="note" style="margin:0 0 8px">別の端末でも同じ名前で書きたいときは、この引き継ぎコードをその端末の「名前を登録する」で貼り付けてください。コードは人に教えないでください。</p>
+   <div class="code"><input id="meCode" readonly aria-label="引き継ぎコード"><button type="button" class="btn ghost" id="meCopy">コピー</button></div>
+  </div>
+  <p class="err" id="meE" role="alert"></p>
+  <div class="acts"><button type="button" class="btn ghost" id="meX">閉じる</button><button class="btn" id="meOk">決定</button></div>
+ </form>
+</div></div>
+
+<script>
+{
+/* ▼ Apps Script を「ウェブアプリ」として公開したURLをここに入れる */
+const API="";
+const BASE=[
+ ["b01","旅","温泉"],["b02","食","日本酒銘柄"],["b03","カルチャー","アーティスト"],["b04","カルチャー","アパレルブランド"],
+ ["b05","お店・場所","本屋"],["b06","お店・場所","花屋"],["b07","お店・場所","コワーキングスペース"],["b08","お店・場所","美術館や博物館"],
+ ["b09","食","ラーメン屋"],["b10","食","生産者の食材"],["b11","食","カフェ"],["b12","食","渾身のひと品"],["b13","食","コース料理のおいしいお店"],
+ ["b14","旅","海外の旅先"],["b15","カルチャー","映画（邦画）"],["b16","カルチャー","映画（洋画）"],["b17","カルチャー","アニメ"],
+ ["b18","カルチャー","漫画"],["b19","カルチャー","本"],["b20","食","駅弁"],["b21","カルチャー","ドラマ"],
+ ["b22","旅","島"],["b23","お店・場所","雑貨屋"],["b24","旅","宿やホテル"],["b25","旅","道の駅"],
+ ["b26","食","町中華"],["b27","食","手土産"],["b28","カルチャー","広告やコピー"]
+];
+const ADDED="みんなのお題";
+const CATS=["すべて",...new Set(BASE.map(b=>b[1])),ADDED];
+const VIEWS=["mine","themes","people"];
+const ME_KEY="henai-library-me";
+const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",person:null,skipped:[],cur:null,flying:false};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const themes=()=>[...BASE.map(([id,cat,t])=>({id,cat,t,base:true})),...S.custom];
+const themeById=id=>themes().find(x=>x.id===id);
+const myName=()=>S.me?S.me.name:null;
+const items=(u,tid)=>{const e=u&&S.ans[u]&&S.ans[u].a[tid];return e&&Array.isArray(e.i)?[0,1,2].map(k=>String(e.i[k]||"")):null};
+const has=a=>!!a&&a.some(x=>x.trim());
+const countFor=tid=>Object.keys(S.ans).filter(u=>has(items(u,tid))).length;
+const name=u=>u===myName()?u+"（あなた）":u;
+const status=t=>{$("#st").textContent=t};
+const rankHTML=a=>'<ol class="rank">'+[0,1,2].map(k=>{const v=(a[k]||"").trim();return `<li class="${v?"":"no"}"><span class="m m${k+1}">${k+1}</span><span class="t">${v?esc(v):"—"}</span></li>`}).join("")+"</ol>";
+const ICON_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ICON_H='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.4 1.1 4.4 2.5C12 6.1 13.3 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg>';
+
+/* 本人情報（この端末に保存） */
+try{const v=JSON.parse(localStorage.getItem(ME_KEY)||"null");if(v&&v.name&&v.key)S.me=v}catch(e){}
+function storeMe(){try{localStorage.setItem(ME_KEY,JSON.stringify(S.me))}catch(e){}}
+const newKey=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,"0")).join("")};
+const toCode=m=>btoa(unescape(encodeURIComponent(JSON.stringify({n:m.name,k:m.key}))));
+const fromCode=c=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));return o&&o.n&&o.k?{name:String(o.n),key:String(o.k)}:null}catch(e){return null}};
+
+/* スプレッドシートとのやりとり */
+async function apiGet(){const r=await fetch(API,{cache:"no-store"});return r.json()}
+async function apiPost(body,me){
+ const m=me||S.me;
+ const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,name:m.name,key:m.key})});
+ const d=await r.json();if(!d.ok){const e=new Error(d.error||"保存できませんでした");e.code=d.code;throw e}
+ if(d.answers)applyList(d);return d;
+}
+function applyList(d){
+ const o={};for(const a of d.answers||[]){const n=String(a.name);(o[n]||(o[n]={a:{}})).a[String(a.theme)]={i:(a.i||[]).map(String),at:+a.at||0}}
+ S.ans=o;S.custom=(d.themes||[]).map(t=>({id:String(t.id),t:String(t.t).slice(0,30)||"（無題）",cat:ADDED,by:String(t.by),at:+t.at||0}));
+ S.ready=true;render();
+}
+async function refresh(quiet){
+ if(!API){status("準備中：保存先のスプレッドシートがまだつながっていません");return}
+ try{applyList(await apiGet());status(`保存オン・${Object.keys(S.ans).length}人が回答中`)}
+ catch(e){if(!quiet)status("読み込みに失敗しました。通信状況を確かめて、ページを開き直してください。")}
+}
+const canSave=()=>API&&S.ready;
+
+/* 名前の登録 */
+let meWait=null;
+const meErr=t=>{$("#meE").textContent=t};
+function openMe(){
+ $("#meNew").hidden=!!S.me;$("#meHave").hidden=!S.me;$("#meOk").hidden=!!S.me;meErr("");
+ if(S.me){$("#meName").textContent=S.me.name;$("#meCode").value=toCode(S.me)}else{$("#meN").value="";$("#meC").value=""}
+ $("#ov2").hidden=false;(S.me?$("#meCopy"):$("#meN")).focus();
+}
+function closeMe(ok){$("#ov2").hidden=true;if(meWait){const w=meWait;meWait=null;w(!!ok)}}
+const ensureMe=()=>S.me?Promise.resolve(true):new Promise(r=>{meWait=r;openMe()});
+function renderMe(){$("#meBtn").textContent=S.me?`あなた：${S.me.name}（引き継ぎコード）`:"名前を登録する"}
+$("#meF").addEventListener("submit",async e=>{
+ e.preventDefault();if(S.me){closeMe(true);return}
+ if(!API)return meErr("保存先がまだつながっていないため、登録できません。");
+ const code=$("#meC").value.trim();let m;
+ if(code){m=fromCode(code);if(!m)return meErr("引き継ぎコードが正しくありません。")}
+ else{const n=$("#meN").value.trim().slice(0,20);if(!n)return meErr("名前を入力してください。");m={name:n,key:newKey()}}
+ $("#meOk").disabled=true;
+ try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();render();closeMe(true);status(`${m.name}さんとして登録しました`)}
+ catch(x){meErr(x.code==="taken"?"この名前はほかの人（または別の端末）で登録済みです。別の名前にするか、ご本人なら元の端末の引き継ぎコードを貼り付けてください。":"登録できませんでした。通信状況を確かめてください。")}
+ finally{$("#meOk").disabled=false}
+});
+$("#meX").addEventListener("click",()=>closeMe(!!S.me));
+$("#ov2").addEventListener("click",e=>{if(e.target.id==="ov2")closeMe(!!S.me)});
+$("#meCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#meCode").value);$("#meCopy").textContent="コピーしました"}catch(e){$("#meCode").select()}});
+
+/* 保存 */
+async function saveMine(tid,arr){const th=themeById(tid);await apiPost({action:"save",theme:tid,title:th?th.t:"",items:arr})}
+
+/* デッキ */
+const deckList=()=>themes().filter(th=>!has(items(myName(),th.id))&&!S.skipped.includes(th.id));
+function renderDeck(force){
+ if(S.flying&&!force)return;
+ const d=$("#deck"),list=deckList(),rest=themes().filter(th=>!has(items(myName(),th.id))).length;
+ const next=list[0]||null;
+ if(!force&&next&&S.cur===next.id&&d.querySelector(".sw")){const l=d.querySelector(".left");if(l)l.textContent=`あと ${rest} 枚`;return}
+ S.cur=next?next.id:null;
+ if(!next){
+  d.classList.add("flat");
+  d.innerHTML=S.skipped.length&&rest?`<div class="sw done"><h3>ひとまず最後まで来ました</h3><p class="hint">あとで回したお題が ${S.skipped.length} 枚あります。</p><button class="btn" id="again">もう一度めくる</button></div>`
+   :`<div class="sw done"><h3>全部のお題に答えました</h3><p class="hint">下の棚から書き直したり、お題を足したりできます。</p><button class="btn ghost" data-view="themes">みんなの回答を見る</button></div>`;
+  return;
+ }
+ d.classList.toggle("flat",list.length<2);
+ d.innerHTML=`<div class="sw" id="sw"><span class="stamp ok">保存</span><span class="stamp ng">あとで</span>
+  <div class="top"><span class="cat">${esc(next.cat)}</span><span class="cnt left">あと ${rest} 枚</span></div>
+  <h3>${esc(next.t)}</h3><p class="ask">あなたのTOP3は？ 1つだけでもOK</p>
+  <div class="fld"><span class="m m1">1</span><input id="d0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"></div>
+  <div class="fld"><span class="m m2">2</span><input id="d1" maxlength="40" placeholder="2番目" aria-label="2位"></div>
+  <div class="fld"><span class="m m3">3</span><input id="d2" maxlength="40" placeholder="3番目" aria-label="3位"></div>
+  <div><div class="round"><button class="rb skip" id="dSkip" aria-label="あとで">${ICON_X}</button><button class="rb save" id="dSave" aria-label="保存して次へ">${ICON_H}</button></div>
+  <div class="rbl"><span>あとで</span><span>保存</span></div></div></div>`;
+ bindSwipe($("#sw"));
+}
+function fly(dir,after){
+ const c=$("#sw");if(!c||S.flying){if(!S.flying)after();return}
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ c.querySelector(dir>0?".ok":".ng").style.opacity=1;
+ c.style.transform=`translateX(${dir*130}%) rotate(${dir*18}deg)`;c.style.opacity=0;
+ S.flying=true;setTimeout(()=>{S.flying=false;after()},reduce?0:300);
+}
+function resetCard(){const c=$("#sw");if(!c)return;c.style.transform="";c.querySelector(".ok").style.opacity=0;c.querySelector(".ng").style.opacity=0}
+async function deckSave(){
+ const arr=[0,1,2].map(k=>($("#d"+k)||{value:""}).value.trim().slice(0,40));
+ if(!has(arr)){deckSkip();return}
+ if(!canSave()){resetCard();status(API?"読み込み中です。少し待ってから保存してください。":"準備中のため、まだ保存できません");return}
+ if(!(await ensureMe())){resetCard();return}
+ const tid=S.cur;
+ fly(1,()=>renderDeck(true));
+ status("保存中…");
+ try{await saveMine(tid,arr);status("保存しました")}catch(x){status("保存できませんでした："+x.message);render()}
+}
+function deckSkip(){const tid=S.cur;if(tid&&!S.skipped.includes(tid))S.skipped.push(tid);fly(-1,()=>renderDeck(true))}
+function bindSwipe(c){
+ let x0=null,dx=0,id=null;
+ c.addEventListener("pointerdown",e=>{if(e.target.closest("input,button"))return;x0=e.clientX;dx=0;id=e.pointerId;c.setPointerCapture(id);c.classList.add("drag")});
+ c.addEventListener("pointermove",e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+  const r=Math.min(Math.abs(dx)/110,1);c.querySelector(".ok").style.opacity=dx>0?r:0;c.querySelector(".ng").style.opacity=dx<0?r:0});
+ const end=()=>{if(x0===null)return;x0=null;c.classList.remove("drag");
+  if(dx>110)deckSave();else if(dx<-110)deckSkip();else resetCard()};
+ c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+}
+
+/* 棚・一覧 */
+function renderMine(){
+ const all=themes(),me=myName(),done=all.filter(th=>has(items(me,th.id))).length;
+ $("#prog").textContent=`回答済み ${done} / ${all.length}`;
+ $("#bar").style.width=(all.length?done/all.length*100:0)+"%";
+ $("#cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+ const list=all.filter(th=>(S.cat==="すべて"||th.cat===S.cat)&&(!S.q||th.t.toLowerCase().includes(S.q.toLowerCase()))&&(!S.only||!has(items(me,th.id))));
+ $("#grid").innerHTML=list.length?list.map(th=>{const a=items(me,th.id),ok=has(a),n=countFor(th.id);
+  return `<article class="card ${ok?"":"empty"}"><div class="top"><span class="cat">${esc(th.cat)}</span><button class="link" data-see="${esc(th.id)}">みんなの回答 ${n}件 →</button></div><h3>${esc(th.t)}</h3>${ok?rankHTML(a):'<p class="hint">まだ書いていません</p>'}<button class="btn ${ok?"ghost":""}" data-edit="${esc(th.id)}">${ok?"書き直す":"TOP3を書く"}</button></article>`}).join(""):'<p class="none">当てはまるお題がありません。</p>';
+ renderDeck(false);
+}
+function renderThemes(){
+ const all=themes(),me=myName();if(!themeById(S.theme))S.theme=all[0].id;
+ $("#tsel").innerHTML=all.map(th=>`<option value="${esc(th.id)}"${th.id===S.theme?" selected":""}>${esc(th.t)}（${countFor(th.id)}件）</option>`).join("");
+ const th=themeById(S.theme);
+ const us=Object.keys(S.ans).filter(u=>has(items(u,th.id))).sort((a,b)=>((b===me)-(a===me))||((S.ans[b].a[th.id].at||0)-(S.ans[a].a[th.id].at||0)));
+ $("#tlist").innerHTML=`<h2>${esc(th.t)}</h2>`+(us.length?'<div class="rows">'+us.map(u=>`<div class="row${u===me?" me":""}"><div class="who">${esc(name(u))}</div>${rankHTML(items(u,th.id))}</div>`).join("")+"</div>":'<p class="none">まだ誰も答えていません。</p>')+`<button class="btn" data-edit="${esc(th.id)}">${has(items(me,th.id))?"自分の回答を書き直す":"自分も答える"}</button>`;
+}
+function renderPeople(){
+ const all=themes(),me=myName();
+ const us=Object.keys(S.ans).filter(u=>all.some(th=>has(items(u,th.id)))).sort((a,b)=>(b===me)-(a===me));
+ if(!us.includes(S.person))S.person=us[0]||null;
+ $("#plist").innerHTML=us.length?us.map(u=>`<button class="chip" aria-pressed="${u===S.person}" data-person="${esc(u)}">${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も回答していません。</p>';
+ $("#pgrid").innerHTML=S.person?all.filter(th=>has(items(S.person,th.id))).map(th=>`<article class="card"><div class="top"><span class="cat">${esc(th.cat)}</span></div><h3>${esc(th.t)}</h3>${rankHTML(items(S.person,th.id))}</article>`).join(""):"";
+}
+function render(){
+ for(const b of document.querySelectorAll(".tab"))b.setAttribute("aria-current",b.dataset.view===S.view);
+ for(const v of VIEWS)$("#v-"+v).hidden=v!==S.view;
+ renderMine();if(S.view==="themes")renderThemes();if(S.view==="people")renderPeople();
+}
+function route(){const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:"mine";render()}
+function go(v){if(location.hash.slice(1)===v)route();else location.hash=v}
+
+/* 編集ダイアログ */
+let edId=null,edMode="answer",delArm=false,lastFocus=null;
+const err=t=>{$("#edE").textContent=t};
+function openOv(){lastFocus=document.activeElement;$("#ov").hidden=false;err("")}
+function closeOv(){$("#ov").hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function openEd(id){
+ const th=themeById(id);if(!th)return;edMode="answer";edId=id;delArm=false;
+ $("#edC").textContent=th.cat;$("#edT").textContent=th.t;$("#edAns").hidden=false;$("#edNew").hidden=true;$("#edOk").textContent="保存";
+ const a=items(myName(),id)||["","",""];[0,1,2].forEach(k=>$("#i"+k).value=a[k]);
+ const d=$("#edDel");d.hidden=th.base||th.by!==myName();d.textContent="お題を削除";
+ openOv();$("#i0").focus();
+}
+function openAdd(){
+ edMode="new";edId=null;$("#edC").textContent=ADDED;$("#edT").textContent="お題を追加";$("#edAns").hidden=true;$("#edNew").hidden=false;$("#edDel").hidden=true;$("#edOk").textContent="追加して答える";$("#nt").value="";
+ openOv();$("#nt").focus();
+}
+$("#ed").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!canSave())return err(API?"読み込み中です。少し待ってから保存してください。":"準備中のため、まだ保存できません。");
+ if(!(await ensureMe()))return err("保存するには名前の登録が必要です。");
+ const ok=$("#edOk");ok.disabled=true;
+ try{
+  if(edMode==="new"){
+   const t=$("#nt").value.trim().slice(0,30);if(!t)return err("お題を入力してください。");
+   if(themes().some(x=>x.t===t))return err("同じお題がすでにあります。");
+   const d=await apiPost({action:"addTheme",t});status("お題を追加しました");openEd(d.id);
+  }else{
+   const arr=[0,1,2].map(k=>$("#i"+k).value.trim().slice(0,40));
+   await saveMine(edId,arr);closeOv();status(has(arr)?"保存しました":"回答を消しました");
+  }
+ }catch(x){err(x.message||"保存できませんでした。")}
+ finally{ok.disabled=false}
+});
+$("#edDel").addEventListener("click",async()=>{
+ if(!delArm){delArm=true;$("#edDel").textContent="本当に削除する";return}
+ try{await apiPost({action:"deleteTheme",id:edId});closeOv();status("お題を削除しました")}catch(x){err(x.message||"削除できませんでした。")}
+});
+$("#edX").addEventListener("click",closeOv);
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
+
+document.addEventListener("keydown",e=>{
+ if(!$("#ov2").hidden){if(e.key==="Escape")closeMe(!!S.me);return}
+ if(!$("#ov").hidden){if(e.key==="Escape")closeOv();return}
+ if(S.view!=="mine"||!$("#sw")||!S.cur)return;
+ const inDeck=e.target.closest&&e.target.closest("#sw");
+ if(e.key==="Enter"&&inDeck&&e.target.tagName==="INPUT"&&!e.isComposing){e.preventDefault();const k=+e.target.id.slice(1);if(k<2&&!$("#d"+(k+1)).value)$("#d"+(k+1)).focus();else deckSave()}
+ else if(e.target.tagName!=="INPUT"&&e.target.tagName!=="SELECT"){if(e.key==="ArrowRight")deckSave();else if(e.key==="ArrowLeft")deckSkip()}
+});
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.view)go(t.dataset.view);
+ else if(t.dataset.edit)openEd(t.dataset.edit);
+ else if(t.dataset.see){S.theme=t.dataset.see;go("themes")}
+ else if(t.dataset.cat){S.cat=t.dataset.cat;render()}
+ else if(t.dataset.person){S.person=t.dataset.person;render()}
+ else if(t.dataset.up){const k=+t.dataset.up,a=$("#i"+k),b=$("#i"+(k-1));[a.value,b.value]=[b.value,a.value]}
+ else if(t.id==="add")openAdd();
+ else if(t.id==="dSave")deckSave();
+ else if(t.id==="dSkip")deckSkip();
+ else if(t.id==="again"){S.skipped=[];renderDeck(true)}
+ else if(t.id==="meBtn")openMe();
+});
+$("#q").addEventListener("input",e=>{S.q=e.target.value.trim();renderMine()});
+$("#only").addEventListener("change",e=>{S.only=e.target.checked;renderMine()});
+$("#tsel").addEventListener("change",e=>{S.theme=e.target.value;renderThemes()});
+window.addEventListener("hashchange",route);
+renderMe();route();refresh(false);
+setInterval(()=>{if(document.visibilityState==="visible"&&$("#ov").hidden)refresh(true)},60000);
+}
+</script>
+</body></html>
