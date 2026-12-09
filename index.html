@@ -135,6 +135,23 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
 .sel label{font-size:13px;color:var(--sub)}
 .sel select{border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 26px 8px 2px;min-height:44px;font:600 17px "Shippori Mincho B1",serif;color:var(--ink);border-radius:0}
 .tlinks{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:36px}
+.sh{font:800 clamp(22px,3vw,28px)/1.3 "Shippori Mincho B1",serif;margin:0 0 14px}
+.top10{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 40px}
+.trow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow:hover b{color:var(--ai)}
+.trow:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.tn{font:800 22px "Shippori Mincho B1",serif;color:var(--ai);width:1.4em;text-align:center;flex:none}
+.tcv{width:84px;aspect-ratio:5/3;flex:none;overflow:hidden;border-radius:2px;display:block}
+.tcv svg{width:100%;height:100%;display:block}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tt b{font:700 16px/1.4 "Shippori Mincho B1",serif;transition:color .2s}
+.tt small{font-size:12px;color:var(--sub)}
+.tc{flex:none;font-size:13px;color:var(--sub)}
+.tcat h3{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font:700 17px "Shippori Mincho B1",serif}
+.tcat h3 small{font:400 12px "Zen Kaku Gothic New",sans-serif;color:var(--faint)}
+.tcat .tlinks{margin-bottom:30px}
+.back{all:unset;cursor:pointer;display:inline-block;margin:0 0 20px;font-size:13px;color:var(--sub)}
+.back:hover{color:var(--ai)}
 .thead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 40px;align-items:end;margin-bottom:34px}
 .thead .cvw{border-radius:3px;overflow:hidden}.thead .cv{aspect-ratio:2/1}
 .thead h2{margin:0 0 4px;font-size:clamp(30px,4.4vw,44px);line-height:1.2;font-weight:800}
@@ -250,9 +267,8 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
  </section>
 
  <section class="view wrap vpad" id="v-themes" hidden>
-  <div class="sel"><label for="tcat">カテゴリ</label><select id="tcat"></select></div>
-  <div class="tlinks" id="tchips"></div>
-  <div id="tlist"></div>
+  <div id="tindex"></div>
+  <div id="tlist" hidden></div>
  </section>
 
  <section class="view wrap vpad" id="v-people" hidden>
@@ -331,7 +347,7 @@ const cats=()=>["すべて",...KINDS,...(S.custom.some(t=>t.cat===ADDED)?[ADDED]
 const catOf=t=>KINDS.includes(t.rawCat)?t.rawCat:(KINDS.includes(S.cmap[t.id])?S.cmap[t.id]:ADDED);
 const VIEWS=["mine","themes","people"];
 const ME_KEY="henai-library-me";
-const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{}};
+const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},topen:false};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const themes=()=>[...BASE.map(([id,cat,t])=>({id,cat,t,base:true})),...S.custom.map(t=>({...t,cat:catOf(t)}))];
@@ -541,11 +557,14 @@ function renderThemes(){
  const all=themes(),me=myName();if(!themeById(S.theme))S.theme=all[0].id;
  const th=themeById(S.theme);
  const cs=cats().filter(c=>c!=="すべて"&&all.some(x=>x.cat===c));
- S.tcat=th.cat;
- $("#tcat").innerHTML=cs.map(c=>`<option value="${esc(c)}"${c===S.tcat?" selected":""}>${esc(c)}（${all.filter(x=>x.cat===c).length}）</option>`).join("");
- $("#tchips").innerHTML=all.filter(x=>x.cat===S.tcat).map(x=>`<button class="f" aria-pressed="${x.id===S.theme}" data-theme="${esc(x.id)}">${esc(x.t)}<small>${countFor(x.id)}</small></button>`).join("");
- const us=Object.keys(S.ans).filter(u=>has(items(u,th.id))).sort((a,b)=>((b===me)-(a===me))||((S.ans[b].a[th.id].at||0)-(S.ans[a].a[th.id].at||0)));
- $("#tlist").innerHTML=`<div class="thead"><div class="cvw">${cover(th)}</div><div><p class="meta" style="margin:0 0 6px"><span><span class="no">${numOf(th.id)}</span>　${esc(th.cat)}</span></p><h2>${esc(th.t)}</h2><p class="blank">${us.length}人が書いています</p></div></div>`
+ $("#tindex").hidden=S.topen;$("#tlist").hidden=!S.topen;
+ if(!S.topen){
+  const top=all.map(x=>({x,n:countFor(x.id)})).filter(o=>o.n>0).sort((a,b)=>b.n-a.n).slice(0,10);
+  $("#tindex").innerHTML=(top.length?'<h2 class="sh">よく書かれているお題</h2><ol class="top10">'+top.map((o,i)=>`<li><button class="trow" data-theme="${esc(o.x.id)}"><span class="tn">${i+1}</span><span class="tcv">${cover(o.x)}</span><span class="tt"><b>${esc(o.x.t)}</b><small>${esc(o.x.cat)}</small></span><span class="tc">${o.n}人</span></button></li>`).join("")+"</ol>":"")
+   +'<h2 class="sh">カテゴリから探す</h2>'+cs.map(c=>{const l=all.filter(x=>x.cat===c);return `<section class="tcat"><h3>${esc(c)}<small>${l.length}のお題</small></h3><div class="tlinks">${l.map(x=>`<button class="f" data-theme="${esc(x.id)}">${esc(x.t)}<small>${countFor(x.id)}</small></button>`).join("")}</div></section>`}).join("");
+  return;
+ }
+ $("#tlist").innerHTML=`<button class="back" data-tback>← お題の一覧へ</button><div class="thead"><div class="cvw">${cover(th)}</div><div><p class="meta" style="margin:0 0 6px"><span><span class="no">${numOf(th.id)}</span>　${esc(th.cat)}</span></p><h2>${esc(th.t)}</h2><p class="blank">${us.length}人が書いています</p></div></div>`
   +(us.length?'<div class="rkgs">'+[0,1,2].map(k=>{
     const g=new Map();
     for(const u of us){const v=(items(u,th.id)[k]||"").trim();if(!v)continue;const key=v.normalize("NFKC").toLowerCase().replace(/\s+/g,"");if(!g.has(key))g.set(key,{v,who:[]});g.get(key).who.push(u)}
@@ -634,11 +653,12 @@ document.addEventListener("keydown",e=>{
 });
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
- if(t.dataset.view)go(t.dataset.view);
+ if(t.dataset.view){if(t.dataset.view==="themes")S.topen=false;go(t.dataset.view)}
+ else if("tback" in t.dataset){S.topen=false;renderThemes();scrollTo({top:0})}
  else if(t.dataset.edit)openEd(t.dataset.edit);
- else if(t.dataset.see){S.theme=t.dataset.see;go("themes")}
+ else if(t.dataset.see){S.theme=t.dataset.see;S.topen=true;go("themes")}
  else if(t.dataset.cat){S.cat=t.dataset.cat;render()}
- else if(t.dataset.theme){S.theme=t.dataset.theme;renderThemes()}
+ else if(t.dataset.theme){S.theme=t.dataset.theme;S.topen=true;renderThemes();scrollTo({top:0})}
  else if(t.dataset.person){S.person=t.dataset.person;render()}
  else if(t.dataset.up){const k=+t.dataset.up,a=$("#i"+k),b=$("#i"+(k-1));[a.value,b.value]=[b.value,a.value]}
  else if(t.id==="add")openAdd();
@@ -649,7 +669,6 @@ document.addEventListener("click",e=>{
 });
 $("#q").addEventListener("input",e=>{S.q=e.target.value.trim();renderMine()});
 $("#only").addEventListener("change",e=>{S.only=e.target.checked;renderMine()});
-$("#tcat").addEventListener("change",e=>{const f=themes().find(x=>x.cat===e.target.value);if(f){S.theme=f.id;renderThemes()}});
 window.addEventListener("hashchange",route);
 renderMe();route();refresh(false);
 for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
