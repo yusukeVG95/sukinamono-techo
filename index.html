@@ -6,7 +6,7 @@
 <meta name="description" content="お題ごとに、好きなものを3つずつ。わたしをつくる好きなものを書きためる手帖。">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbfaf7'/%3E%3Cpath d='M9 4h14v24l-7-5-7 5z' fill='%232a4a7a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 静かで上品。文芸誌や美しい手帖をめくる時間
@@ -193,10 +193,23 @@ a.q:hover{color:var(--ai);background-size:100% 1px}
 .nn{font:800 20px "Shippori Mincho B1",serif}.nn small{font-size:.6em;font-weight:600;color:var(--sub);margin-left:3px}
 .nt{font:700 14px/1.5 "Shippori Mincho B1",serif;color:var(--ai)}
 .nr{font-size:12.5px;line-height:1.6}.nr b{display:block;font-weight:500;font-size:11px;color:var(--faint)}
+@media(max-width:600px){.nears{gap:10px;margin-bottom:32px}.near{padding:13px 15px;gap:4px}.nn{font-size:18px}.nt{font-size:13px}}
 .pnote{margin:-4px 0 14px;font-size:12.5px;color:var(--sub)}
 .hako{max-width:780px;margin:-32px 0 56px}.hako svg{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 40px -30px var(--shadow)}
 .hako figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--sub)}
 @media(max-width:600px){.hako{margin:-24px 0 40px}}
+.f .pa,.nn .pa{width:15px;height:15px;fill:currentColor;opacity:.5;vertical-align:-2px;margin-right:4px}.nn .pa{width:20px;height:20px;opacity:.4;vertical-align:-3px}
+.newmark{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:11px 16px;border-radius:6px;background:color-mix(in srgb,var(--ai) 9%,var(--sheet));border:1px solid color-mix(in srgb,var(--ai) 35%,transparent);color:var(--ai)}
+.newmark .dot{width:9px;height:9px;border-radius:50%;background:var(--ai);flex:none;animation:pulse 1.6s infinite}
+.newmark b{display:block;font-size:14px}.newmark small{display:block;font-size:12px;color:var(--sub);margin-top:1px}
+@keyframes pulse{50%{opacity:.3}}
+.pop{margin:4px 0 30px;max-width:640px}.pop h3{font:700 15px "Shippori Mincho B1",serif;margin:0 0 12px}
+.pop ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pop li{display:grid;grid-template-columns:minmax(0,11em) 1fr auto;align-items:center;gap:12px;font-size:13.5px}
+.pl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.pb{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ai);border-radius:99px}
+.pn{font-size:12.5px;color:var(--sub);white-space:nowrap}.pn small{font-size:11px;margin-left:2px}
+@media(max-width:600px){.pop li{grid-template-columns:minmax(0,7.5em) 1fr auto;gap:8px;font-size:13px}.pn small{display:none}}
 .essay{position:relative;overflow:hidden}.essay>:not(.pani){position:relative}
 .pani{position:absolute;right:-6%;bottom:-8%;width:min(64%,460px);height:auto;fill:var(--ai);opacity:.07;pointer-events:none}
 .pname{margin:0;font:800 clamp(24px,3.4vw,30px)/1.3 "Shippori Mincho B1",serif;letter-spacing:.04em}
@@ -219,6 +232,7 @@ a.q:hover{color:var(--ai);background-size:100% 1px}
 .sheet .catl{font-size:12px;color:var(--faint);margin:0}
 .sheet h2{margin:4px 0 20px;font-size:26px;line-height:1.3;font-weight:800}
 .sheet .fld{margin:0 0 6px}
+.clr{font-size:17px}.clr:hover{color:var(--ai)}
 .up{border:0;background:none;color:var(--faint);width:36px;height:40px;cursor:pointer;flex:none;font-size:15px}
 .up[disabled]{visibility:hidden}
 .note{font-size:12.5px;color:var(--sub);margin:10px 0 0;line-height:1.8}
@@ -273,6 +287,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
    <div>
     <p class="about">わたしが自分の「好き」を書きためておくための手帖です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけ、好きなものを<strong>ひとつからで大丈夫</strong>なので置いていってください（多くても3つまで）。</p>
     <div class="stat" id="stat"></div>
+    <div id="newprof"></div>
     <p class="st" id="st" role="status">接続中…</p>
    </div>
   </div>
@@ -316,10 +331,10 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
   <p class="catl" id="edC"></p>
   <h2 id="edT"></h2>
   <div id="edAns">
-   <div class="fld"><span class="n">1</span><input id="i0" maxlength="40" placeholder="いちばん好きなもの（これだけでOK）" aria-label="1位"><button type="button" class="up" disabled aria-hidden="true">↑</button></div>
-   <div class="fld"><span class="n">2</span><input id="i1" maxlength="40" placeholder="2つ目（なくてもOK）" aria-label="2位"><button type="button" class="up" data-up="1" aria-label="2位を1位と入れ替え">↑</button></div>
-   <div class="fld"><span class="n">3</span><input id="i2" maxlength="40" placeholder="3つ目（なくてもOK）" aria-label="3位"><button type="button" class="up" data-up="2" aria-label="3位を2位と入れ替え">↑</button></div>
-   <p class="note">ひとつだけでも保存できます。↑で順位を入れ替えられます。全部空にして保存すると、このページは白紙に戻ります。</p>
+   <div class="fld"><span class="n">1</span><input id="i0" maxlength="40" placeholder="いちばん好きなもの（これだけでOK）" aria-label="1位"><button type="button" class="up" disabled aria-hidden="true">↑</button><button type="button" class="up clr" data-clr="0" aria-label="1位を消す">×</button></div>
+   <div class="fld"><span class="n">2</span><input id="i1" maxlength="40" placeholder="2つ目（なくてもOK）" aria-label="2位"><button type="button" class="up" data-up="1" aria-label="2位を1位と入れ替え">↑</button><button type="button" class="up clr" data-clr="1" aria-label="2位を消す">×</button></div>
+   <div class="fld"><span class="n">3</span><input id="i2" maxlength="40" placeholder="3つ目（なくてもOK）" aria-label="3位"><button type="button" class="up" data-up="2" aria-label="3位を2位と入れ替え">↑</button><button type="button" class="up clr" data-clr="2" aria-label="3位を消す">×</button></div>
+   <p class="note">ひとつだけでも保存できます。↑で順位を入れ替え、×でその1つだけ消せます（下の順位がくり上がります）。全部空にして保存すると、このページは白紙に戻ります。</p>
   </div>
   <div id="edNew" hidden>
    <label class="lbl" for="nt">新しいお題</label>
@@ -459,7 +474,7 @@ function applyList(d){
  S.ready=true;render();
 }
 async function refresh(quiet){
- try{applyList(await apiGet());status(`${Object.keys(S.ans).length}人がこの手帖に書いています`)}
+ try{const d=await apiGet();try{localStorage.setItem("sk-cache",JSON.stringify({answers:d.answers,themes:d.themes,t:Date.now()}))}catch(e){}applyList(d);status(`${Object.keys(S.ans).length}人がこの手帖に書いています`)}
  catch(e){if(!quiet)status("読み込みに失敗しました。通信状況を確かめて、ページを開き直してください。")}
 }
 const canSave=()=>S.ready;
@@ -574,6 +589,7 @@ const cardHTML=(th,u,mineMode)=>{
   <h3>${esc(th.t)}</h3>${ok?rankHTML(a,mineMode?null:th):'<p class="blank">まだ白紙のページです</p>'}
   ${mineMode?`<div class="cfoot"><button class="link" data-edit="${esc(th.id)}">${ok?"書き直す →":"書く →"}</button></div>`:""}</article>`;
 };
+const profVer=u=>{const p=S.profiles[u],h=S.shelves[u];return Math.max(p&&p.title?+p.at||0:0,h?+h.at||0:0)};
 function renderMine(){
  const all=themes(),me=myName(),nf=th=>(items(me,th.id)||[]).filter(v=>v&&String(v).trim()).length;
  const full=all.filter(th=>nf(th)>=3).length,part=all.filter(th=>{const n=nf(th);return n>0&&n<3}).length,done=full+part,T=all.length||1;
@@ -581,10 +597,19 @@ function renderMine(){
  $("#stat").innerHTML=`<div class="stop"><span class="sl">書いたページ</span><span class="sn"><b>${done}</b> / ${all.length}</span><span class="sp2">${done>=all.length&&all.length?"ぜんぶ書きました":`あと${all.length-done}ページ`}</span></div>${bar}<div class="slg"><span><i class="bf"></i>3つそろった ${full}</span><span><i class="bp"></i>書きかけ ${part}</span><span><i></i>白紙 ${all.length-done}</span></div>`;
  $("#shcnt").innerHTML=`<span class="sn"><b>${done}</b> / ${all.length}</span>${bar}`;
  if(me&&done){$("#mineprof").innerHTML=`<h2 class="sh">わたしの読み解き</h2>`+profHTML(me)+shelfHTML(me);fitTitles()}else $("#mineprof").innerHTML="";
+ const pv=profVer(me),seen=+(localStorage.getItem("sk-seen-"+me)||0);
+ $("#newprof").innerHTML=me&&pv>seen?`<button class="newmark" data-seenprof><span class="dot"></span><span><b>${seen?"あなたの読み解きが新しくなりました":"あなたの読み解きができました"}</b><small>読み解きと標本箱を見る →</small></span></button>`:"";
  $("#cats").innerHTML=cats().map(c=>`<button class="f" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
  const list=all.filter(th=>(S.cat==="すべて"||th.cat===S.cat)&&(!S.q||th.t.toLowerCase().includes(S.q.toLowerCase()))&&(!S.only||(S.only==="blank"?nf(th)===0:(nf(th)>0&&nf(th)<3))));
  $("#grid").innerHTML=list.length?list.map(th=>cardHTML(th,me,true)).join(""):'<p class="none">当てはまるお題がありません。</p>';
  renderDeck(false);
+}
+function popHTML(us,th){
+ const g=new Map();
+ for(const u of us)(items(u,th.id)||[]).forEach((v,k)=>{v=(v||"").trim();if(!v)return;const key=normI(v);if(!g.has(key))g.set(key,{v,n:0,pt:0,top:0});const o=g.get(key);o.n++;o.pt+=3-k;if(k===0)o.top++});
+ const L=[...g.values()].filter(o=>o.n>=2).sort((a,b)=>(b.n-a.n)||(b.pt-a.pt)).slice(0,6);
+ if(!L.length)return "";const mx=L[0].n;
+ return `<section class="pop"><h3>よく選ばれているもの</h3><ol>${L.map(o=>`<li><span class="pl">${esc(o.v)}</span><span class="pb"><i style="width:${o.n/mx*100}%"></i></span><span class="pn">${o.n}人${o.top?`<small>（1位に${o.top}人）</small>`:""}</span></li>`).join("")}</ol></section>`;
 }
 function renderThemes(){
  const all=themes(),me=myName();if(!themeById(S.theme))S.theme=all[0].id;
@@ -599,7 +624,7 @@ function renderThemes(){
  }
  const us=Object.keys(S.ans).filter(u=>has(items(u,th.id))).sort((a,b)=>((b===me)-(a===me))||((S.ans[b].a[th.id].at||0)-(S.ans[a].a[th.id].at||0)));
  $("#tlist").innerHTML=`<button class="back" data-tback>← お題の一覧へ</button><div class="thead"><div class="cvw">${cover(th)}</div><div><p class="meta" style="margin:0 0 6px"><span><span class="no">${numOf(th.id)}</span>　${esc(th.cat)}</span></p><h2>${esc(th.t)}</h2><p class="blank">${us.length}人が書いています</p></div></div>`
-  +(us.length?'<div class="rkgs">'+[0,1,2].map(k=>{
+  +popHTML(us,th)+(us.length?'<div class="rkgs">'+[0,1,2].map(k=>{
     const g=new Map();
     for(const u of us){const v=(items(u,th.id)[k]||"").trim();if(!v)continue;const key=v.normalize("NFKC").toLowerCase().replace(/\s+/g,"");if(!g.has(key))g.set(key,{v,who:[]});g.get(key).who.push(u)}
     const list=[...g.values()].sort((a,b)=>b.who.length-a.who.length);
@@ -680,6 +705,7 @@ function closeness(a,b){
  const common=va.filter(v=>vb.includes(v));sc+=common.length*2+shared*.2;
  return {sc,same,common};
 }
+const aniIco=u=>{const a=S.animals[(S.profiles[u]||{}).animal];return a?`<svg class="pa" viewBox="0 0 100 100" aria-hidden="true"><path d="${esc(a.d)}"/></svg>`:""};
 function renderPeople(){
  const all=themes(),me=myName();
  const cnt=u=>all.filter(th=>has(items(u,th.id))).length;
@@ -688,9 +714,9 @@ function renderPeople(){
  const us=Object.keys(S.ans).filter(u=>cnt(u)>0).sort((a,b)=>((b===me)-(a===me))||(mine?(sc[b].sc-sc[a].sc):(cnt(b)-cnt(a))));
  if(!us.includes(S.person))S.person=us[0]||null;
  const near=mine?us.filter(u=>u!==me&&sc[u].sc>0).slice(0,3):[];
- $("#pnear").innerHTML=near.length?'<h2 class="sh">あなたと近い人</h2><div class="nears">'+near.map(u=>{const o=sc[u],p=S.profiles[u]||{};return `<button class="near" data-person="${esc(u)}"><span class="nn">${esc(u)}<small>さん</small></span>${p.title?`<span class="nt">${esc(p.title)}</span>`:""}${o.same.length?`<span class="nr"><b>同じものを選んでいます</b>${o.same.slice(0,3).map(esc).join("・")}</span>`:""}${o.common.length?`<span class="nr"><b>近い価値観</b>${o.common.slice(0,4).map(esc).join("・")}</span>`:""}</button>`}).join("")+'</div><h2 class="sh">みんなの手帖</h2><p class="pnote">あなたと近い順に並んでいます</p>'
+ $("#pnear").innerHTML=near.length?'<h2 class="sh">あなたと近い人</h2><div class="nears">'+near.map(u=>{const o=sc[u],p=S.profiles[u]||{};return `<button class="near" data-person="${esc(u)}"><span class="nn">${aniIco(u)}${esc(u)}<small>さん</small></span>${p.title?`<span class="nt">${esc(p.title)}</span>`:""}${o.same.length?`<span class="nr"><b>同じものを選んでいます</b>${o.same.slice(0,3).map(esc).join("・")}</span>`:""}${o.common.length?`<span class="nr"><b>近い価値観</b>${o.common.slice(0,4).map(esc).join("・")}</span>`:""}</button>`}).join("")+'</div><h2 class="sh">みんなの手帖</h2><p class="pnote">あなたと近い順に並んでいます</p>'
   :(mine?"":'<p class="pnote">名前を登録して書くと、あなたと好みや価値観の近い人が上に並びます。</p>');
- $("#plist").innerHTML=us.length?us.map(u=>`<button class="f" aria-pressed="${u===S.person}" data-person="${esc(u)}">${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も書いていません。</p>';
+ $("#plist").innerHTML=us.length?us.map(u=>`<button class="f" aria-pressed="${u===S.person}" data-person="${esc(u)}">${aniIco(u)}${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も書いていません。</p>';
  $("#pprof").innerHTML=S.person?profHTML(S.person)+shelfHTML(S.person):"";
  fitTitles();
  $("#pgrid").innerHTML=S.person?all.filter(th=>has(items(S.person,th.id))).map(th=>cardHTML(th,S.person,false)).join(""):"";
@@ -760,9 +786,11 @@ document.addEventListener("click",e=>{
  else if(t.dataset.see){S.theme=t.dataset.see;S.topen=true;go("themes")}
  else if(t.dataset.cat){S.cat=t.dataset.cat;render()}
  else if(t.dataset.theme){S.theme=t.dataset.theme;S.topen=true;renderThemes();scrollTo({top:0})}
+ else if(t.closest("[data-seenprof]")){const me=myName();localStorage.setItem("sk-seen-"+me,profVer(me));$("#newprof").innerHTML="";$("#mineprof").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(t.dataset.img)saveImg(t.dataset.img);
  else if(t.dataset.shelf)saveShelf(t.dataset.shelf).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.person){S.person=t.dataset.person;render();if(t.classList.contains("near"))$("#pprof").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(t.dataset.clr){const k=+t.dataset.clr,v=[0,1,2].map(i=>$("#i"+i).value);v.splice(k,1);v.push("");v.forEach((x,i)=>$("#i"+i).value=x);$("#i"+k).focus()}
  else if(t.dataset.up){const k=+t.dataset.up,a=$("#i"+k),b=$("#i"+(k-1));[a.value,b.value]=[b.value,a.value]}
  else if(t.id==="add"||t.closest("#add2"))openAdd();
  else if(t.id==="dSave")deckSave();
@@ -773,7 +801,9 @@ document.addEventListener("click",e=>{
 $("#q").addEventListener("input",e=>{S.q=e.target.value.trim();renderMine()});
 $("#only").addEventListener("click",e=>{const b=e.target.closest("[data-only]");if(!b)return;S.only=b.dataset.only;document.querySelectorAll("#only [data-only]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderMine()});
 window.addEventListener("hashchange",route);
-renderMe();route();refresh(false);
+renderMe();route();
+try{const c=JSON.parse(localStorage.getItem("sk-cache")||"null");if(c&&c.answers){applyList(c);status("前回の内容を表示しています。最新を読み込み中…")}}catch(e){}
+refresh(false);
 for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/motifs.json","motifs"],["data/shelves.json","shelves"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
 setInterval(()=>{if(document.visibilityState==="visible"&&$("#ov").hidden)refresh(true)},60000);
 }
