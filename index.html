@@ -2,247 +2,304 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>好きなもの手帖</title>
-<meta name="claude:search" content="温泉・ラーメン屋・映画・本屋などのお題ごとに、好きなものTOP3を書きためて共有する手帖のようなページ。お題ごとに青い色調でそろえたカバーイラストがつく。カードを1枚ずつスワイプしながら答えていき、金・銀・銅のメダルつきのカードで一覧できる。お題の追加、お題別・人別の閲覧もできる、プロフィール帳や推しリストのような共有ボード。">
+<meta name="claude:search" content="お題ごとに好きなものTOP3を書きためて共有する、紙の手帖のようなページ。明朝体の見出しと罫線の紙面に、版画のような青い色調のカバー画がつく。カードをめくりながら答え、お題別・人別に読めて、回答から読み解いた人物像も載る。プロフィール帳や推しリストのような共有ノート。">
+<meta name="description" content="お題ごとに、好きなものを3つずつ。わたしをつくる好きなものを書きためる手帖。">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbfaf7'/%3E%3Cpath d='M9 4h14v24l-7-5-7 5z' fill='%232a4a7a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 親しみやすく、少し情緒的。自分をあらわす「好き」の手帖
-   IDEA: 1枚ずつめくる「好き」のカードデッキ＋書庫の棚
-   PICTURE: 重なったカードの束。右へ送ると保存、左へ送るとあとで
-   COLOUR and TYPE: 深い湖の青 #1d5b79 の帯、白地、水色 #8fd0ec、メダルの金銀銅／Zen Maru Gothic + Noto Sans JP
-   LAYOUT: 青い帯（タイトル・説明・タブ）→ デッキ → 絞り込み → 棚（カードグリッド） */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1519);--ink:light-dark(#16212a,#e8f0f5);--sub:light-dark(#5a6b78,#9fb2bf);--line:light-dark(#dfe8ee,#25323b);--card:light-dark(#fff,#16212a);--empty:light-dark(#f3f8fb,#121b21);--blue:light-dark(#1d5b79,#174a63);--acc:light-dark(#1d5b79,#8fd0ec);--sky:#8fd0ec;--gold:#e2a516;--silver:#97a1ad;--bronze:#c47a45;--no:light-dark(#8a99a6,#7d8e9a)}
+/* VOICE: 静かで上品。文芸誌や美しい手帖をめくる時間
+   IDEA: 一冊の手帖。1お題＝1ページ、通し番号と罫線、版画の挿絵
+   PICTURE: 紙の束から1枚ずつめくる「いまの一枚」と、版画のカバーが並ぶ棚
+   COLOUR and TYPE: 白い紙 #fbfaf7、藍墨 #1c2633、藍 #2a4a7a の一色刷り／Shippori Mincho B1 + Zen Kaku Gothic New
+   LAYOUT: 細いヘッダー → 見出しと進捗 → いまの一枚 → 罫線で区切った棚 */
+:root{color-scheme:light dark;--paper:light-dark(#fbfaf7,#14181e);--sheet:light-dark(#ffffff,#1a1f27);--ink:light-dark(#1c2633,#e8e5de);--sub:light-dark(#6b7380,#a2a8b1);--faint:light-dark(#9aa1ab,#6f7681);--line:light-dark(#e3e1db,#2b313a);--ai:light-dark(#2a4a7a,#a9c1e6);--aiInk:light-dark(#fff,#14181e);--rule:light-dark(rgba(42,74,122,.09),rgba(169,193,230,.10));--shadow:light-dark(rgba(28,38,51,.10),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.m,.tab,.btn,.stamp{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
-.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--blue);color:#fff;padding-bottom:0}
-.hd{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
-h1{margin:0;font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:900;letter-spacing:.03em}
-.lead{margin:6px 0 0;font:700 18px "Zen Maru Gothic",sans-serif;color:var(--sky)}
-.about{margin:10px 0 0;max-width:36em;opacity:.92;font-size:15px}
-.pg{min-width:220px;flex:0 1 300px}
-.pg b{font:700 15px "Zen Maru Gothic",sans-serif}
-.track{height:10px;background:rgba(255,255,255,.22);border-radius:9px;margin-top:6px;overflow:hidden}
-#bar{height:100%;width:0;background:var(--sky);border-radius:9px;transition:width .5s}
-#st{font-size:13px;opacity:.9;margin:6px 0 0}
-nav{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
-.tab{border:0;background:transparent;color:#fff;font-size:16px;font-weight:700;padding:12px 18px;border-radius:14px 14px 0 0;cursor:pointer;min-height:44px}
-.tab[aria-current=true]{background:var(--bg);color:var(--acc)}
-button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:40px}
-.chip[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.chip small{opacity:.75;margin-left:5px}
-input,select{font:16px "Noto Sans JP",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
-input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
-#q{flex:1 1 200px;max-width:320px}
-.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--sub);cursor:pointer}
-.chk input{min-height:auto;width:18px;height:18px;accent-color:var(--acc)}
-.sp{flex:1}
-.btn{border:0;background:var(--acc);color:var(--bg);font-size:15px;font-weight:700;padding:10px 18px;border-radius:12px;cursor:pointer;min-height:44px}
-.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid currentColor}
-.btn.danger{color:#c0392b}
-.btn:disabled{opacity:.5;cursor:wait}
-h2.sec{font-size:22px;margin:34px 0 14px;line-height:1.2}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .18 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.mincho,.n,.no{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-feature-settings:"palt";letter-spacing:.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 
-/* デッキ */
-.deckwrap{display:grid;justify-items:center;padding:8px 0 4px}
-.deck{position:relative;width:min(100%,440px);min-height:440px}
-.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:24px;background:var(--empty);border:1.5px solid var(--line)}
-.deck::before{transform:rotate(-4deg) translateY(10px)}
-.deck::after{transform:rotate(3deg) translateY(6px)}
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:8px 28px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 19px "Shippori Mincho B1",serif;letter-spacing:.06em}
+.logo svg{width:14px;height:20px;fill:var(--ai)}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tab{border:0;background:none;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--sub);font-size:14px;position:relative}
+.tab[aria-current=true]{color:var(--ink);font-weight:700}
+.tab[aria-current=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1.5px;background:var(--ai)}
+.who{border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:6px 14px;min-height:36px;font-size:13px;cursor:pointer;color:var(--sub);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who:hover{color:var(--ink);border-color:var(--faint)}
+
+/* 見出し */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(24px,4vw,40px)}
+h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.18;font-weight:800}
+.about{margin:0 0 18px;color:var(--sub);font-size:14.5px;line-height:2}
+.prog{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--sub)}
+.prog b{font:600 15px "Shippori Mincho B1",serif;color:var(--ink);white-space:nowrap}
+.track{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+#bar{position:absolute;inset:0 auto 0 0;width:0;background:var(--ai);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.st{font-size:12px;color:var(--faint);margin:10px 0 0}
+
+/* いまの一枚 */
+.today{padding:8px 0 clamp(40px,6vw,72px)}
+.deckwrap{display:grid;justify-items:center}
+.deck{position:relative;width:min(100%,460px)}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 2px var(--shadow)}
+.deck::before{transform:translate(8px,10px) rotate(1.6deg)}
+.deck::after{transform:translate(-6px,6px) rotate(-1.2deg)}
 .deck.flat::before,.deck.flat::after{display:none}
-.sw{position:relative;z-index:1;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px 22px 22px;min-height:440px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 34px rgba(16,40,56,.14);touch-action:pan-y;cursor:grab;user-select:none;transition:transform .32s ease,opacity .32s}
+.sw{position:relative;z-index:1;background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -18px var(--shadow),0 2px 6px var(--shadow);padding:16px 16px 22px;touch-action:pan-y;cursor:grab;user-select:none;transition:transform .45s cubic-bezier(.3,1.35,.5,1),opacity .35s;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);background-position:0 18px}
 .sw.drag{transition:none;cursor:grabbing}
 .sw input{user-select:text}
-.sw .top{display:flex;justify-content:space-between;align-items:center}
-.sw h3{font-size:clamp(28px,6vw,36px);line-height:1.1;margin:6px 0 4px;text-wrap:balance}
-.sw .ask{margin:0;color:var(--sub);font-size:14px}
-.sw .fld{margin:0}
-.stamp{position:absolute;top:22px;padding:4px 14px;border:3px solid;border-radius:10px;font-size:22px;font-weight:900;opacity:0;pointer-events:none;transform:rotate(-12deg)}
-.stamp.ok{left:20px;color:#2f9e6b}.stamp.ng{right:20px;color:var(--no);transform:rotate(12deg)}
-.round{display:flex;justify-content:center;gap:28px;margin-top:auto;padding-top:6px}
-.rb{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(16,40,56,.12);transition:transform .15s}
-.rb:hover{transform:scale(1.07)}
-.rb svg{width:28px;height:28px}
-.rb.skip{color:var(--no)}.rb.save{color:#fff;background:var(--acc);border-color:var(--acc)}
-.rb.save svg{color:var(--bg)}
-.rbl{display:flex;justify-content:center;gap:28px;font-size:12px;color:var(--sub);margin-top:-4px}
-.rbl span{width:64px;text-align:center}
-.done{text-align:center;padding:40px 20px;display:grid;gap:12px;justify-items:center;align-content:center;min-height:440px}
+.swcv{border-radius:2px;overflow:hidden}.swcv .cv{aspect-ratio:2/1}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 6px 2px;font-size:12px;color:var(--faint)}
+.no{font-size:13px;color:var(--ai);font-weight:600}
+.sw h3{margin:2px 6px 2px;font-size:clamp(28px,6vw,34px);line-height:1.3;font-weight:800}
+.ask{margin:0 6px 10px;color:var(--sub);font-size:13px}
+.fld{display:flex;align-items:center;gap:12px;margin:0 6px}
+.fld .n{width:1.3em;text-align:center;font-size:20px;color:var(--faint);flex:none}
+.fld:first-of-type .n{color:var(--ai)}
+.fld input{flex:1;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:10px 2px;min-height:44px;font:16px "Zen Kaku Gothic New",sans-serif;color:var(--ink)}
+.fld input:focus{outline:0;border-bottom-color:var(--ai)}
+.fld input::placeholder{color:var(--faint)}
+.acts2{display:flex;justify-content:center;gap:36px;margin-top:22px}
+.rb{display:grid;justify-items:center;gap:6px;border:0;background:none;cursor:pointer;font-size:12px;color:var(--sub)}
+.rb i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--sheet);transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s}
+.rb:hover i{transform:scale(1.06)}
+.rb svg{width:22px;height:22px}
+.rb.save i{background:var(--ai);border-color:var(--ai);color:var(--aiInk)}
+.stamp{position:absolute;top:28px;z-index:2;padding:2px 12px;border:1.5px solid;border-radius:2px;font:800 18px "Shippori Mincho B1",serif;opacity:0;pointer-events:none;background:var(--sheet)}
+.stamp.ok{left:28px;color:var(--ai);transform:rotate(-8deg)}.stamp.ng{right:28px;color:var(--faint);transform:rotate(8deg)}
+.done{text-align:center;padding:56px 28px;display:grid;gap:12px;justify-items:center}
 .done h3{font-size:26px;margin:0}
-.keys{font-size:12px;color:var(--sub);margin:12px 0 0;text-align:center}
+.keys{font-size:12px;color:var(--faint);margin:22px 0 0;text-align:center}
 
 /* 棚 */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
-.card.empty{background:var(--empty);border-style:dashed}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cat{font-size:12px;color:var(--sub);background:color-mix(in srgb,var(--sub) 13%,transparent);padding:2px 10px;border-radius:99px;margin:0}
-.cnt{font-size:12px;color:var(--sub)}
-.link{border:0;background:none;color:var(--acc);font:500 13px "Noto Sans JP",sans-serif;cursor:pointer;padding:6px 0;min-height:32px}
-.card h3{margin:0;font-size:19px;line-height:1.3;text-wrap:balance}
-.rank{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1}
-.rank li{display:flex;gap:10px;align-items:center}
-.rank li.no .t{color:var(--sub)}
-.m{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35)}
-.m1{background:var(--gold)}.m2{background:var(--silver)}.m3{background:var(--bronze)}
-.rank li:first-child .t{font-weight:700;font-size:17px}
-.t{overflow-wrap:anywhere;line-height:1.35}
-.hint{margin:0;color:var(--sub);font-size:14px;flex:1}
-.card .btn{align-self:flex-start;padding:8px 16px;min-height:40px;font-size:14px}
-.none{color:var(--sub)}
+.shelf{border-top:1px solid var(--line);padding:clamp(36px,5vw,56px) 0 24px}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;margin-bottom:22px}
+.shead h2{margin:0;font-size:clamp(26px,3.4vw,32px);font-weight:800}
+.shead .cnt{color:var(--faint);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:30px}
+.filters{display:flex;flex-wrap:wrap;gap:2px 18px}
+.f{border:0;background:none;padding:8px 0;min-height:40px;cursor:pointer;color:var(--sub);font-size:14px;position:relative}
+.f[aria-pressed=true]{color:var(--ink);font-weight:700}
+.f[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--ai)}
+.f small{color:var(--faint);margin-left:4px;font-weight:400}
+.sp{flex:1}
+.search{border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 2px;min-height:40px;font:15px "Zen Kaku Gothic New",sans-serif;color:var(--ink);width:180px;border-radius:0}
+.search:focus{outline:0;border-bottom-color:var(--ai)}
+.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--sub);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--ai)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:44px 30px}
+.card{display:flex;flex-direction:column;gap:10px}
+.card .cvw{border-radius:3px;overflow:hidden;box-shadow:0 1px 2px var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover .cvw{transform:translateY(-4px);box-shadow:0 14px 28px -12px var(--shadow)}
+.card .meta{margin:4px 0 0}
+.card h3{margin:0;font-size:21px;line-height:1.4;font-weight:800}
+.card.empty .cvw{opacity:.62}
+.card.empty h3{color:var(--sub)}
+.blank{margin:0;color:var(--faint);font-size:13px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.rank li:first-child{border-top:1px solid var(--line)}
+.rank .n{width:1.1em;flex:none;font-size:16px;color:var(--faint);text-align:center}
+.rank li:first-child .n{color:var(--ai)}
+.rank .t{font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.rank li:first-child .t{font-weight:700}
+.rank li.no .t{color:var(--faint)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.link{border:0;background:none;cursor:pointer;padding:6px 0;min-height:36px;font-size:13px;color:var(--ai)}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.link.sub{color:var(--sub)}
+.none{color:var(--faint);font-size:14px}
+
+/* ボタン */
+.btn{border:1px solid var(--ai);background:var(--ai);color:var(--aiInk);font-size:14px;font-weight:500;padding:10px 20px;border-radius:3px;cursor:pointer;min-height:44px;transition:opacity .2s}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--ai)}
+.btn.danger{border-color:#b4442f;color:#b4442f;background:transparent}
+.btn:disabled{opacity:.45;cursor:wait}
+
+/* お題別 */
 .view[hidden]{display:none}
-.sel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.sel select{flex:1 1 260px;max-width:460px}
-#tlist h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px;line-height:1.1}
-.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:18px}
-.row{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
-.row.me{border-color:var(--acc)}
-.who{font:700 15px "Zen Maru Gothic",sans-serif;margin-bottom:8px}
-.foot{color:var(--sub);font-size:13px;border-top:1.5px solid var(--line);margin-top:28px;padding-top:14px}
-.ov{position:fixed;inset:0;background:rgba(8,20,28,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.vpad{padding-top:clamp(32px,5vw,56px);padding-bottom:24px}
+.sel{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sel label{font-size:13px;color:var(--sub)}
+.sel select{border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 26px 8px 2px;min-height:44px;font:600 17px "Shippori Mincho B1",serif;color:var(--ink);border-radius:0}
+.tlinks{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:36px}
+.thead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 40px;align-items:end;margin-bottom:34px}
+.thead .cvw{border-radius:3px;overflow:hidden}.thead .cv{aspect-ratio:2/1}
+.thead h2{margin:0 0 4px;font-size:clamp(30px,4.4vw,44px);line-height:1.2;font-weight:800}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:34px 30px;margin-bottom:28px}
+.who2{font:700 16px "Shippori Mincho B1",serif;margin:0 0 8px}
+.row.me .who2{color:var(--ai)}
+
+/* 人別・読み解き */
+.plinks{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:32px}
+.essay{max-width:700px;margin:0 0 56px;padding:0 0 40px;border-bottom:1px solid var(--line)}
+.essay .pk{margin:0 0 6px;font-size:13px;color:var(--ai)}
+.essay h2{margin:0 0 26px;font-size:clamp(28px,4.4vw,42px);line-height:1.35;font-weight:800;text-wrap:balance}
+.essay .body p{margin:0 0 1.1em;font-size:16px;line-height:2.05;text-align:justify}
+.essay .body p:first-child::first-letter{font:800 2.6em/1 "Shippori Mincho B1",serif;float:left;margin:.08em .12em 0 0;color:var(--ai)}
+.ptags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;font-size:13px;color:var(--sub)}
+.ptags span::before{content:"— ";color:var(--faint)}
+.essay .pm{font-size:12px;color:var(--faint);margin:18px 0 0}
+.essay.wait{color:var(--sub)}
+.essay.wait p{margin:0}
+
+/* ダイアログ */
+.ov{position:fixed;inset:0;background:rgba(18,24,32,.42);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:9;animation:fade .2s}
 .ov[hidden]{display:none}
-.sheet{background:var(--bg);color:var(--ink);border-radius:22px;width:min(100%,480px);max-height:calc(100vh - 32px);overflow:auto;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.sheet h2{margin:6px 0 16px;font-size:24px;line-height:1.2}
-.fld{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.fld input{flex:1}
-.up{border:1.5px solid var(--line);background:var(--card);color:var(--sub);border-radius:10px;width:40px;height:44px;cursor:pointer;flex:none}
+.sheet{background:var(--sheet);color:var(--ink);border-radius:4px;width:min(100%,480px);max-height:calc(100vh - 32px);overflow:auto;padding:28px 28px 22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);animation:rise .35s cubic-bezier(.2,.9,.3,1)}
+.sheet .catl{font-size:12px;color:var(--faint);margin:0}
+.sheet h2{margin:4px 0 20px;font-size:26px;line-height:1.3;font-weight:800}
+.sheet .fld{margin:0 0 6px}
+.up{border:0;background:none;color:var(--faint);width:36px;height:40px;cursor:pointer;flex:none;font-size:15px}
 .up[disabled]{visibility:hidden}
-.note{font-size:13px;color:var(--sub);margin:4px 0 0}
-.err{color:#c0392b;font-size:14px;min-height:1.4em;margin:8px 0 0}
-.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+.note{font-size:12.5px;color:var(--sub);margin:10px 0 0;line-height:1.8}
+.err{color:#b4442f;font-size:13px;min-height:1.4em;margin:10px 0 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
 .acts .danger{margin-right:auto}
-#nt{width:100%}
-.lbl{font-weight:700;display:block;margin-bottom:6px}
-.mebox{margin:4px 0 0}.link.light{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.code{display:flex;gap:8px}.code input{flex:1;font-size:13px}
-details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--sub);min-height:32px}details input{width:100%;margin-top:8px}#meN{width:100%}
-/* 読み解き */
-.prof{position:relative;overflow:hidden;border-radius:22px;padding:clamp(20px,3vw,32px);margin-bottom:22px;color:#fff;background:radial-gradient(120% 140% at 85% 0%,#3f8fb6 0%,#1d5b79 45%,#113c54 100%);max-width:820px}
-.prof::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#8fd0ec 1px,transparent 1.2px);background-size:8px 8px;opacity:.16;pointer-events:none}
-.prof>*{position:relative;z-index:1}
-.prof .pk{margin:0;font:700 14px "Zen Maru Gothic",sans-serif;color:var(--sky)}
-.prof h2{margin:6px 0 12px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:900;text-wrap:balance}
-.prof p{margin:0 0 8px;max-width:42em}
-.ptags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.ptags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 12px;font-size:13px}
-.prof .pm{font-size:12px;opacity:.75;margin:10px 0 0}
-.prof.wait{background:var(--empty);color:var(--ink);border:1.5px dashed var(--line)}.prof.wait::after{display:none}.prof.wait .pk{color:var(--acc)}
-/* カバー */
-.cv{display:block;width:100%;height:auto;aspect-ratio:5/3}
-.card{padding:0;overflow:hidden;gap:0;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,40,56,.13)}
-.card .cb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card.empty .cv{opacity:.82}
-.card.empty{border-style:dashed}
-.swcv{margin:-20px -22px 2px}.swcv .cv{aspect-ratio:2.2/1}
-.sw{overflow:hidden}
-.stamp{z-index:2;background:rgba(255,255,255,.92)}
-.thead{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;max-width:560px}
-.thead .cv{aspect-ratio:2/1}
-#tlist .thead h2{position:absolute;left:22px;bottom:14px;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
-@media(max-width:600px){.tab{padding:10px 12px;font-size:15px}#q{max-width:none}.sp{display:none}.deck,.sw,.done{min-height:420px}.keys{display:none}}
-@media(prefers-reduced-motion:reduce){#bar,.sw,.rb,.card{transition:none}.card:hover{transform:none}}
-</style></head><body>
+.line-in{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 2px;min-height:44px;font:16px "Zen Kaku Gothic New",sans-serif;color:var(--ink);border-radius:0}
+.line-in:focus{outline:0;border-bottom-color:var(--ai)}
+.code{display:flex;gap:10px;align-items:center;margin-top:8px}.code .line-in{flex:1;font-size:13px}
+details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub);min-height:32px}
+.lbl{font-size:13px;color:var(--sub);display:block}
+
+/* トースト */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:99px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.2);z-index:10}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;font-size:12px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.thead{grid-template-columns:1fr}.tabs{order:3;width:100%;margin:0 0 4px -12px}.bar{padding-top:6px}.who{margin-left:auto}}
+@media(max-width:600px){.keys{display:none}.search{width:100%}.sp{display:none}.grid{gap:36px 20px}.essay .body p{text-align:left}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style></head>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6488"/><stop offset="1" stop-color="#113c54"/></linearGradient>
 <radialGradient id="glow" cx=".72" cy=".25" r=".65"><stop offset="0" stop-color="#8fd0ec" stop-opacity=".5"/><stop offset="1" stop-color="#8fd0ec" stop-opacity="0"/></radialGradient>
-<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#8fd0ec" opacity=".2"/></pattern>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#8fd0ec" opacity=".22"/></pattern>
+<filter id="print" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feColorMatrix in="d" type="saturate" values="0" result="g"/>
+ <feComponentTransfer in="g" result="t"><feFuncR type="table" tableValues=".925 .915 .52 .16"/><feFuncG type="table" tableValues=".935 .93 .6 .25"/><feFuncB type="table" tableValues=".95 .95 .7 .42"/></feComponentTransfer>
+ <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3" result="gr"/>
+ <feColorMatrix in="gr" type="matrix" values="0 0 0 0 .16  0 0 0 0 .25  0 0 0 0 .42  0 0 0 -.9 .55" result="ga"/>
+ <feMerge><feMergeNode in="t"/><feMergeNode in="ga"/></feMerge>
+</filter>
 </defs></svg>
-<header class="band"><div class="wrap">
- <div class="hd">
-  <div>
-   <h1>好きなもの手帖</h1>
-   <p class="lead">好きなもの、3つずつ。</p>
-   <p class="about">わたしが自分の「好き」を書きためておくための棚です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけでも、TOP3を置いていってください。</p>
-  </div>
-  <div class="pg"><b id="prog">回答済み 0</b><div class="track"><div id="bar"></div></div><p id="st" role="status">接続中…</p><p class="mebox"><button class="link light" id="meBtn">名前を登録する</button></p></div>
- </div>
- <nav aria-label="表示切り替え">
-  <button class="tab" data-view="mine">わたしの棚</button>
-  <button class="tab" data-view="themes">お題別に見る</button>
-  <button class="tab" data-view="people">人別に見る</button>
+
+<header class="top"><div class="wrap bar">
+ <a class="logo" href="#mine"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M0 0h14v20l-7-5-7 5z"/></svg>好きなもの手帖</a>
+ <nav class="tabs" aria-label="表示切り替え">
+  <button class="tab" data-view="mine">わたしの手帖</button>
+  <button class="tab" data-view="themes">お題をひらく</button>
+  <button class="tab" data-view="people">人をひらく</button>
  </nav>
+ <button class="who" id="meBtn">名前を登録する</button>
 </div></header>
-<main class="band"><div class="wrap">
+
+<main>
  <section class="view" id="v-mine">
-  <div class="deckwrap"><div class="deck" id="deck"></div></div>
-  <p class="keys">→ または Enter で保存して次へ ／ ← であとで ／ カードは左右にドラッグでも送れます</p>
-  <h2 class="sec">わたしの棚</h2>
-  <div class="tools">
-   <input id="q" type="search" placeholder="お題を検索" aria-label="お題を検索">
-   <label class="chk"><input type="checkbox" id="only">未回答だけ</label>
-   <span class="sp"></span>
-   <button class="btn" id="add">＋ お題を追加</button>
+  <div class="wrap intro">
+   <h1>好きなもの、<br>3つずつ。</h1>
+   <div>
+    <p class="about">わたしが自分の「好き」を書きためておくための手帖です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけでも、TOP3を置いていってください。</p>
+    <div class="prog"><b id="prog">0 / 0</b><div class="track"><div id="bar"></div></div></div>
+    <p class="st" id="st" role="status">接続中…</p>
+   </div>
   </div>
-  <div class="chips" id="cats" style="margin-bottom:18px"></div>
-  <div class="grid" id="grid"></div>
+  <div class="wrap today">
+   <div class="deckwrap"><div class="deck" id="deck"></div></div>
+   <p class="keys">→ / Enter で書きとめて次へ　← であとで　カードは左右にドラッグでもめくれます</p>
+  </div>
+  <div class="wrap shelf">
+   <div class="shead"><h2>わたしの棚</h2><span class="cnt" id="shcnt"></span></div>
+   <div class="tools">
+    <div class="filters" id="cats"></div>
+    <span class="sp"></span>
+    <label class="chk"><input type="checkbox" id="only">白紙だけ</label>
+    <input id="q" class="search" type="search" placeholder="お題をさがす" aria-label="お題をさがす">
+    <button class="btn ghost" id="add">お題を足す</button>
+   </div>
+   <div class="grid" id="grid"></div>
+  </div>
  </section>
- <section class="view" id="v-themes" hidden>
-  <div class="sel"><label for="tcat" class="lbl" style="margin:0">カテゴリ</label><select id="tcat"></select></div>
-  <div class="chips" id="tchips" style="margin-bottom:20px"></div>
+
+ <section class="view wrap vpad" id="v-themes" hidden>
+  <div class="sel"><label for="tcat">カテゴリ</label><select id="tcat"></select></div>
+  <div class="tlinks" id="tchips"></div>
   <div id="tlist"></div>
  </section>
- <section class="view" id="v-people" hidden>
-  <div class="chips" id="plist" style="margin-bottom:18px"></div>
+
+ <section class="view wrap vpad" id="v-people" hidden>
+  <div class="plinks" id="plist"></div>
   <div id="pprof"></div>
   <div class="grid" id="pgrid"></div>
  </section>
- <p class="foot">回答と追加したお題はこのページの管理者のスプレッドシートに保存され、ページを開いた人全員に表示されます。自分の回答を書き換えられるのは、名前を登録した端末からだけです。</p>
-</div></main>
+
+ <div class="wrap"><footer class="foot"><span>好きなもの手帖</span><span>回答と追加したお題は管理者のスプレッドシートに保存され、ページを開いた人全員に表示されます。書き換えられるのは、名前を登録した端末からだけです。</span></footer></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edT">
  <form id="ed" autocomplete="off">
-  <p class="cat" id="edC" style="display:inline-block"></p>
+  <p class="catl" id="edC"></p>
   <h2 id="edT"></h2>
   <div id="edAns">
-   <div class="fld"><span class="m m1">1</span><input id="i0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"><button type="button" class="up" disabled aria-hidden="true">↑</button></div>
-   <div class="fld"><span class="m m2">2</span><input id="i1" maxlength="40" placeholder="2番目" aria-label="2位"><button type="button" class="up" data-up="1" aria-label="2位を1位と入れ替え">↑</button></div>
-   <div class="fld"><span class="m m3">3</span><input id="i2" maxlength="40" placeholder="3番目" aria-label="3位"><button type="button" class="up" data-up="2" aria-label="3位を2位と入れ替え">↑</button></div>
-   <p class="note">全部空にして保存すると、このお題の回答を消します。</p>
+   <div class="fld"><span class="n">1</span><input id="i0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"><button type="button" class="up" disabled aria-hidden="true">↑</button></div>
+   <div class="fld"><span class="n">2</span><input id="i1" maxlength="40" placeholder="2番目" aria-label="2位"><button type="button" class="up" data-up="1" aria-label="2位を1位と入れ替え">↑</button></div>
+   <div class="fld"><span class="n">3</span><input id="i2" maxlength="40" placeholder="3番目" aria-label="3位"><button type="button" class="up" data-up="2" aria-label="3位を2位と入れ替え">↑</button></div>
+   <p class="note">↑で順位を入れ替えられます。全部空にして保存すると、このページは白紙に戻ります。</p>
   </div>
   <div id="edNew" hidden>
    <label class="lbl" for="nt">新しいお題</label>
-   <input id="nt" maxlength="30" placeholder="例：パン屋">
-   <p class="note">追加したお題はみんなに表示され、誰でも答えられます。</p>
+   <input id="nt" class="line-in" maxlength="30" placeholder="例：パン屋">
+   <p class="note">足したお題はみんなの手帖にも入り、誰でも答えられます。</p>
   </div>
   <p class="err" id="edE" role="alert"></p>
   <div class="acts">
-   <button type="button" class="btn ghost danger" id="edDel" hidden>お題を削除</button>
-   <button type="button" class="btn ghost" id="edX">キャンセル</button>
-   <button class="btn" id="edOk">保存</button>
+   <button type="button" class="btn danger" id="edDel" hidden>お題を削除</button>
+   <button type="button" class="btn ghost" id="edX">閉じる</button>
+   <button class="btn" id="edOk">書きとめる</button>
   </div>
  </form>
 </div></div>
 
 <div class="ov" id="ov2" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="meT">
  <form id="meF" autocomplete="off">
+  <p class="catl">この手帖での名前</p>
   <h2 id="meT">あなたの名前</h2>
   <div id="meNew">
-   <p class="note" style="margin:0 0 10px">みんなの一覧に表示される名前です。ニックネームでもOK。あとから変えることはできません。</p>
-   <input id="meN" maxlength="20" placeholder="例：ゆう" aria-label="名前">
-   <details><summary>別の端末で名前を登録済みの人はこちら</summary><input id="meC" placeholder="引き継ぎコードを貼り付け" aria-label="引き継ぎコード"></details>
+   <p class="note" style="margin:0 0 6px">みんなの手帖に表示される名前です。ニックネームでもかまいません。</p>
+   <input id="meN" class="line-in" maxlength="20" placeholder="例：ゆう" aria-label="名前">
+   <details><summary>別の端末で登録済みの方はこちら</summary><input id="meC" class="line-in" placeholder="引き継ぎコードを貼り付け" aria-label="引き継ぎコード"></details>
   </div>
   <div id="meHave" hidden>
-   <p style="margin:0 0 8px">登録している名前：<b id="meName"></b></p>
-   <p class="note" style="margin:0 0 8px">別の端末でも同じ名前で書きたいときは、この引き継ぎコードをその端末の「名前を登録する」で貼り付けてください。コードは人に教えないでください。</p>
-   <div class="code"><input id="meCode" readonly aria-label="引き継ぎコード"><button type="button" class="btn ghost" id="meCopy">コピー</button></div>
-   <details><summary>引き継ぎコードで切り替える</summary><p class="note" style="margin:6px 0 0">別の名前のコードを貼ると、この端末の登録がその名前に切り替わります。</p><div class="code" style="margin-top:8px"><input id="meC2" placeholder="引き継ぎコードを貼り付け" aria-label="切り替え用の引き継ぎコード"><button type="button" class="btn" id="meSw">切り替える</button></div></details>
-   <details id="meRenBox"><summary>名前を変える</summary><p class="note" style="margin:6px 0 0">これまでの回答は新しい名前に引き継がれます。</p><div class="code" style="margin-top:8px"><input id="meR" maxlength="20" placeholder="新しい名前" aria-label="新しい名前"><button type="button" class="btn" id="meRen">変更する</button></div></details>
+   <p style="margin:0 0 6px">登録している名前：<b id="meName" class="mincho"></b></p>
+   <p class="note" style="margin:0">別の端末でも同じ名前で書くときは、この引き継ぎコードをその端末で貼り付けてください。コードは人に教えないでください。</p>
+   <div class="code"><input id="meCode" class="line-in" readonly aria-label="引き継ぎコード"><button type="button" class="btn ghost" id="meCopy">コピー</button></div>
+   <details><summary>引き継ぎコードで切り替える</summary><div class="code"><input id="meC2" class="line-in" placeholder="引き継ぎコードを貼り付け" aria-label="切り替え用の引き継ぎコード"><button type="button" class="btn" id="meSw">切り替える</button></div></details>
+   <details id="meRenBox"><summary>名前を変える</summary><p class="note" style="margin:6px 0 0">これまでの回答は新しい名前に引き継がれます。</p><div class="code"><input id="meR" class="line-in" maxlength="20" placeholder="新しい名前" aria-label="新しい名前"><button type="button" class="btn" id="meRen">変更する</button></div></details>
   </div>
   <p class="err" id="meE" role="alert"></p>
-  <div class="acts"><button type="button" class="btn ghost" id="meX">閉じる</button><button class="btn" id="meOk">決定</button></div>
+  <div class="acts"><button type="button" class="btn ghost" id="meX">閉じる</button><button class="btn" id="meOk">決める</button></div>
  </form>
 </div></div>
 
 <script>
 {
-/* ▼ Apps Script を「ウェブアプリ」として公開したURLをここに入れる */
+/* ▼ Apps Script を「ウェブアプリ」として公開したURL */
 const API="https://script.google.com/macros/s/AKfycbzdD26lbP36KHpwxE3X70mbGEk_Ny3T6EMJY11DuWiYAXz13BaaDbLjiEC-pPN5hv9Lsw/exec";
 const BASE=[
  ["b01","旅","温泉"],["b02","食","日本酒銘柄"],["b03","カルチャー","アーティスト"],["b04","カルチャー","アパレルブランド"],
@@ -257,22 +314,25 @@ const ADDED="みんなのお題";
 const CATS=["すべて",...new Set(BASE.map(b=>b[1])),ADDED];
 const VIEWS=["mine","themes","people"];
 const ME_KEY="henai-library-me";
-const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{}};
+const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{}};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const themes=()=>[...BASE.map(([id,cat,t])=>({id,cat,t,base:true})),...S.custom];
 const themeById=id=>themes().find(x=>x.id===id);
+const numOf=id=>{const i=themes().findIndex(x=>x.id===id);return "No."+String(i+1).padStart(2,"0")};
 const myName=()=>S.me?S.me.name:null;
 const items=(u,tid)=>{const e=u&&S.ans[u]&&S.ans[u].a[tid];return e&&Array.isArray(e.i)?[0,1,2].map(k=>String(e.i[k]||"")):null};
 const has=a=>!!a&&a.some(x=>x.trim());
 const countFor=tid=>Object.keys(S.ans).filter(u=>has(items(u,tid))).length;
 const name=u=>u===myName()?u+"（あなた）":u;
-const status=t=>{$("#st").textContent=t};
-const rankHTML=a=>'<ol class="rank">'+[0,1,2].map(k=>{const v=(a[k]||"").trim();return `<li class="${v?"":"no"}"><span class="m m${k+1}">${k+1}</span><span class="t">${v?esc(v):"—"}</span></li>`}).join("")+"</ol>";
-const ICON_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-const ICON_H='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.4 1.1 4.4 2.5C12 6.1 13.3 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg>';
+const status=t=>{const e=$("#st");if(e)e.textContent=t};
+let toastT=null;
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2200)};
+const rankHTML=a=>'<ol class="rank">'+[0,1,2].map(k=>{const v=(a[k]||"").trim();return `<li class="${v?"":"no"}"><span class="n">${k+1}</span><span class="t">${v?esc(v):"—"}</span></li>`}).join("")+"</ol>";
+const ICON_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+const ICON_H='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 
-/* カバー画像：青のデュオトーンでそろえたお題ごとのイラスト */
+/* カバー画：モチーフを版画調（藍の一色刷り）に刷って表示する */
 const L="#d7f0fa",SK="#8fd0ec",W="#fff",MD="#3f8fb6";
 const st=(c,w)=>`stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
 const MOTIF={
@@ -307,8 +367,10 @@ b28:`<path d="M70 58l46-18v52L70 74z" fill="${L}"/><rect x="58" y="58" width="14
 };
 function cover(th,big){
  const m=MOTIF[th.id]||S.covers[th.id]||`<rect x="72" y="30" width="56" height="68" rx="5" fill="${L}"/><path d="M116 30v22l5-4 5 4V30z" fill="${SK}"/><text x="100" y="78" font-size="34" text-anchor="middle" fill="#1d5b79" font-family="'Zen Maru Gothic',sans-serif" font-weight="900">${esc([...th.t][0]||"？")}</text>`;
- return `<svg class="cv" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(th.t)}"><rect width="200" height="120" fill="url(#gbg)"/><rect width="200" height="120" fill="url(#glow)"/><rect width="200" height="120" fill="url(#dots)"/><ellipse cx="100" cy="100" rx="54" ry="6" fill="#0a2a3b" opacity=".45"/>${m}</svg>`;
+ return `<svg class="cv" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(th.t)}"><g filter="url(#print)"><rect x="-6" y="-6" width="212" height="132" fill="url(#gbg)"/><rect x="-6" y="-6" width="212" height="132" fill="url(#glow)"/><rect x="-6" y="-6" width="212" height="132" fill="url(#dots)"/><ellipse cx="100" cy="100" rx="54" ry="6" fill="#0a2a3b" opacity=".45"/>${m}</g></svg>`;
 }
+
+
 
 /* 本人情報（この端末に保存） */
 try{const v=JSON.parse(localStorage.getItem(ME_KEY)||"null");if(v&&v.name&&v.key)S.me=v}catch(e){}
@@ -331,11 +393,10 @@ function applyList(d){
  S.ready=true;render();
 }
 async function refresh(quiet){
- if(!API){status("準備中：保存先のスプレッドシートがまだつながっていません");return}
- try{applyList(await apiGet());status(`保存オン・${Object.keys(S.ans).length}人が回答中`)}
+ try{applyList(await apiGet());status(`${Object.keys(S.ans).length}人がこの手帖に書いています`)}
  catch(e){if(!quiet)status("読み込みに失敗しました。通信状況を確かめて、ページを開き直してください。")}
 }
-const canSave=()=>API&&S.ready;
+const canSave=()=>S.ready;
 
 /* 名前の登録 */
 let meWait=null;
@@ -347,24 +408,24 @@ function openMe(){
 }
 function closeMe(ok){$("#ov2").hidden=true;if(meWait){const w=meWait;meWait=null;w(!!ok)}}
 const ensureMe=()=>S.me?Promise.resolve(true):new Promise(r=>{meWait=r;openMe()});
-function renderMe(){$("#meBtn").textContent=S.me?`あなた：${S.me.name}（引き継ぎコード）`:"名前を登録する"}
+function renderMe(){$("#meBtn").textContent=S.me?`${S.me.name} さん`:"名前を登録する"}
 $("#meF").addEventListener("submit",async e=>{
  e.preventDefault();if(S.me){closeMe(true);return}
- if(!API)return meErr("保存先がまだつながっていないため、登録できません。");
  const code=$("#meC").value.trim();let m;
  if(code){m=fromCode(code);if(!m)return meErr("引き継ぎコードが正しくありません。")}
  else{const n=$("#meN").value.trim().slice(0,20);if(!n)return meErr("名前を入力してください。");m={name:n,key:newKey()}}
  $("#meOk").disabled=true;
- try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();render();closeMe(true);status(`${m.name}さんとして登録しました`)}
+ try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();render();closeMe(true);toast(`${m.name} さんとして登録しました`)}
  catch(x){meErr(x.code==="taken"?"この名前はほかの人（または別の端末）で登録済みです。別の名前にするか、ご本人なら元の端末の引き継ぎコードを貼り付けてください。":"登録できませんでした。通信状況を確かめてください。")}
  finally{$("#meOk").disabled=false}
 });
 $("#meX").addEventListener("click",()=>closeMe(!!S.me));
 $("#ov2").addEventListener("click",e=>{if(e.target.id==="ov2")closeMe(!!S.me)});
+$("#meCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#meCode").value);$("#meCopy").textContent="コピーしました"}catch(e){$("#meCode").select()}});
 $("#meSw").addEventListener("click",async()=>{
  const m=fromCode($("#meC2").value);if(!m)return meErr("引き継ぎコードが正しくありません。");
  const b=$("#meSw");b.disabled=true;meErr("");
- try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();$("#meC2").value="";openMe();render();status(`「${m.name}」に切り替えました`)}
+ try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();$("#meC2").value="";openMe();render();toast(`「${m.name}」に切り替えました`)}
  catch(x){meErr(x.code==="taken"?"このコードは使えません。スプレッドシートの「メンバー」の鍵と一致していません。":"切り替えられませんでした："+x.message)}
  finally{b.disabled=false}
 });
@@ -377,64 +438,62 @@ $("#meRen").addEventListener("click",async()=>{
   await apiPost({action:"hello"},nu);
   for(const [tid,e] of mine){const th=themeById(tid);await apiPost({action:"save",theme:tid,title:th?th.t:"",items:e.i},nu)}
   for(const [tid] of mine)await apiPost({action:"save",theme:tid,title:"",items:["","",""]},old);
-  S.me=nu;storeMe();renderMe();$("#meR").value="";openMe();status(`名前を「${n}」に変更しました`);
- }catch(x){meErr(x.code==="taken"?"その名前はすでに使われています。別の名前にしてください。":"変更の途中で失敗しました："+x.message);status("名前の変更に失敗しました")}
+  S.me=nu;storeMe();renderMe();$("#meR").value="";openMe();toast(`名前を「${n}」に変更しました`);
+ }catch(x){meErr(x.code==="taken"?"その名前はすでに使われています。別の名前にしてください。":"変更の途中で失敗しました："+x.message)}
  finally{b.disabled=false}
 });
-$("#meCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#meCode").value);$("#meCopy").textContent="コピーしました"}catch(e){$("#meCode").select()}});
 
 /* 保存 */
 async function saveMine(tid,arr){const th=themeById(tid);await apiPost({action:"save",theme:tid,title:th?th.t:"",items:arr})}
 
-/* デッキ */
+/* いまの一枚 */
 const orderOf=id=>(id in S.order)?S.order[id]:(S.order[id]=Math.random());
 const deckList=()=>themes().filter(th=>!has(items(myName(),th.id))&&!S.skipped.includes(th.id)).sort((a,b)=>orderOf(a.id)-orderOf(b.id));
 function renderDeck(force){
  if(S.flying&&!force)return;
  const d=$("#deck"),list=deckList(),rest=themes().filter(th=>!has(items(myName(),th.id))).length;
  const next=list[0]||null;
- if(!force&&next&&S.cur===next.id&&d.querySelector(".sw")){const l=d.querySelector(".left");if(l)l.textContent=`あと ${rest} 枚`;return}
+ if(!force&&next&&S.cur===next.id&&d.querySelector(".sw")){const l=d.querySelector(".left");if(l)l.textContent=`のこり ${rest} 枚`;return}
  S.cur=next?next.id:null;
  if(!next){
   d.classList.add("flat");
-  d.innerHTML=S.skipped.length&&rest?`<div class="sw done"><h3>ひとまず最後まで来ました</h3><p class="hint">あとで回したお題が ${S.skipped.length} 枚あります。</p><button class="btn" id="again">もう一度めくる</button></div>`
-   :`<div class="sw done"><h3>全部のお題に答えました</h3><p class="hint">下の棚から書き直したり、お題を足したりできます。</p><button class="btn ghost" data-view="themes">みんなの回答を見る</button></div>`;
+  d.innerHTML=S.skipped.length&&rest?`<div class="sw done"><h3>ひとまず最後のページです</h3><p class="blank">あとで、にしたお題が ${S.skipped.length} 枚あります。</p><button class="btn" id="again">もう一度めくる</button></div>`
+   :`<div class="sw done"><h3>すべてのページが埋まりました</h3><p class="blank">棚から書き直したり、お題を足したりできます。</p><button class="btn ghost" data-view="people">人をひらく</button></div>`;
   return;
  }
  d.classList.toggle("flat",list.length<2);
- d.innerHTML=`<div class="sw" id="sw"><span class="stamp ok">保存</span><span class="stamp ng">あとで</span>
-  <div class="swcv">${cover(next)}</div><div class="top"><span class="cat">${esc(next.cat)}</span><span class="cnt left">あと ${rest} 枚</span></div>
-  <h3>${esc(next.t)}</h3><p class="ask">あなたのTOP3は？ 1つだけでもOK</p>
-  <div class="fld"><span class="m m1">1</span><input id="d0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"></div>
-  <div class="fld"><span class="m m2">2</span><input id="d1" maxlength="40" placeholder="2番目" aria-label="2位"></div>
-  <div class="fld"><span class="m m3">3</span><input id="d2" maxlength="40" placeholder="3番目" aria-label="3位"></div>
-  <div><div class="round"><button class="rb skip" id="dSkip" aria-label="あとで">${ICON_X}</button><button class="rb save" id="dSave" aria-label="保存して次へ">${ICON_H}</button></div>
-  <div class="rbl"><span>あとで</span><span>保存</span></div></div></div>`;
+ d.innerHTML=`<div class="sw" id="sw"><span class="stamp ok">書きとめる</span><span class="stamp ng">あとで</span>
+  <div class="swcv">${cover(next)}</div>
+  <div class="meta"><span><span class="no">${numOf(next.id)}</span>　${esc(next.cat)}</span><span class="left">のこり ${rest} 枚</span></div>
+  <h3>${esc(next.t)}</h3><p class="ask">あなたの好きなもの、3つまで。ひとつだけでも。</p>
+  <div class="fld"><span class="n">1</span><input id="d0" maxlength="40" placeholder="いちばん好きなもの" aria-label="1位"></div>
+  <div class="fld"><span class="n">2</span><input id="d1" maxlength="40" placeholder="2番目" aria-label="2位"></div>
+  <div class="fld"><span class="n">3</span><input id="d2" maxlength="40" placeholder="3番目" aria-label="3位"></div>
+  <div class="acts2"><button class="rb skip" id="dSkip"><i>${ICON_X}</i>あとで</button><button class="rb save" id="dSave"><i>${ICON_H}</i>書きとめる</button></div></div>`;
  bindSwipe($("#sw"));
 }
 function fly(dir,after){
  const c=$("#sw");if(!c||S.flying){if(!S.flying)after();return}
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  c.querySelector(dir>0?".ok":".ng").style.opacity=1;
- c.style.transform=`translateX(${dir*130}%) rotate(${dir*18}deg)`;c.style.opacity=0;
- S.flying=true;setTimeout(()=>{S.flying=false;after()},reduce?0:300);
+ c.style.transform=`translateX(${dir*125}%) rotate(${dir*12}deg)`;c.style.opacity=0;
+ S.flying=true;setTimeout(()=>{S.flying=false;after()},reduce?0:340);
 }
 function resetCard(){const c=$("#sw");if(!c)return;c.style.transform="";c.querySelector(".ok").style.opacity=0;c.querySelector(".ng").style.opacity=0}
 async function deckSave(){
  const arr=[0,1,2].map(k=>($("#d"+k)||{value:""}).value.trim().slice(0,40));
  if(!has(arr)){deckSkip();return}
- if(!canSave()){resetCard();status(API?"読み込み中です。少し待ってから保存してください。":"準備中のため、まだ保存できません");return}
+ if(!canSave()){resetCard();toast("読み込み中です。少し待ってからもう一度どうぞ");return}
  if(!(await ensureMe())){resetCard();return}
  const tid=S.cur;
  fly(1,()=>renderDeck(true));
- status("保存中…");
- try{await saveMine(tid,arr);status("保存しました")}catch(x){status("保存できませんでした："+x.message);render()}
+ try{await saveMine(tid,arr);toast("手帖に書きとめました")}catch(x){toast("保存できませんでした："+x.message);render()}
 }
 function deckSkip(){const tid=S.cur;if(tid&&!S.skipped.includes(tid))S.skipped.push(tid);fly(-1,()=>renderDeck(true))}
 function bindSwipe(c){
  let x0=null,dx=0,id=null;
  c.addEventListener("pointerdown",e=>{if(e.target.closest("input,button"))return;x0=e.clientX;dx=0;id=e.pointerId;c.setPointerCapture(id);c.classList.add("drag")});
- c.addEventListener("pointermove",e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+ c.addEventListener("pointermove",e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;
   const r=Math.min(Math.abs(dx)/110,1);c.querySelector(".ok").style.opacity=dx>0?r:0;c.querySelector(".ng").style.opacity=dx<0?r:0});
  const end=()=>{if(x0===null)return;x0=null;c.classList.remove("drag");
   if(dx>110)deckSave();else if(dx<-110)deckSkip();else resetCard()};
@@ -442,46 +501,54 @@ function bindSwipe(c){
 }
 
 /* 棚・一覧 */
+const cardHTML=(th,u,mineMode)=>{
+ const a=items(u,th.id),ok=has(a),n=countFor(th.id);
+ return `<article class="card ${ok?"":"empty"}"><div class="cvw">${cover(th)}</div>
+  <div class="meta"><span><span class="no">${numOf(th.id)}</span>　${esc(th.cat)}</span>${mineMode?`<button class="link sub" data-see="${esc(th.id)}">みんな ${n}</button>`:""}</div>
+  <h3>${esc(th.t)}</h3>${ok?rankHTML(a):'<p class="blank">まだ白紙のページです</p>'}
+  ${mineMode?`<div class="cfoot"><button class="link" data-edit="${esc(th.id)}">${ok?"書き直す →":"書く →"}</button></div>`:""}</article>`;
+};
 function renderMine(){
  const all=themes(),me=myName(),done=all.filter(th=>has(items(me,th.id))).length;
- $("#prog").textContent=`回答済み ${done} / ${all.length}`;
+ $("#prog").textContent=`${done} / ${all.length}`;
  $("#bar").style.width=(all.length?done/all.length*100:0)+"%";
- $("#cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+ $("#shcnt").textContent=`${all.length}のお題のうち、${done}ページを書きました`;
+ $("#cats").innerHTML=CATS.map(c=>`<button class="f" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
  const list=all.filter(th=>(S.cat==="すべて"||th.cat===S.cat)&&(!S.q||th.t.toLowerCase().includes(S.q.toLowerCase()))&&(!S.only||!has(items(me,th.id))));
- $("#grid").innerHTML=list.length?list.map(th=>{const a=items(me,th.id),ok=has(a),n=countFor(th.id);
-  return `<article class="card ${ok?"":"empty"}">${cover(th)}<div class="cb"><div class="top"><span class="cat">${esc(th.cat)}</span><button class="link" data-see="${esc(th.id)}">みんなの回答 ${n}件 →</button></div><h3>${esc(th.t)}</h3>${ok?rankHTML(a):'<p class="hint">まだ書いていません</p>'}<button class="btn ${ok?"ghost":""}" data-edit="${esc(th.id)}">${ok?"書き直す":"TOP3を書く"}</button></div></article>`}).join(""):'<p class="none">当てはまるお題がありません。</p>';
+ $("#grid").innerHTML=list.length?list.map(th=>cardHTML(th,me,true)).join(""):'<p class="none">当てはまるお題がありません。</p>';
  renderDeck(false);
 }
 function renderThemes(){
  const all=themes(),me=myName();if(!themeById(S.theme))S.theme=all[0].id;
  const th=themeById(S.theme);
  const cats=CATS.filter(c=>c!=="すべて"&&all.some(x=>x.cat===c));
- if(!cats.includes(S.tcat))S.tcat=th.cat;
- if(th.cat!==S.tcat)S.tcat=th.cat;
+ S.tcat=th.cat;
  $("#tcat").innerHTML=cats.map(c=>`<option value="${esc(c)}"${c===S.tcat?" selected":""}>${esc(c)}（${all.filter(x=>x.cat===c).length}）</option>`).join("");
- $("#tchips").innerHTML=all.filter(x=>x.cat===S.tcat).map(x=>`<button class="chip" aria-pressed="${x.id===S.theme}" data-theme="${esc(x.id)}">${esc(x.t)}<small>${countFor(x.id)}</small></button>`).join("");
+ $("#tchips").innerHTML=all.filter(x=>x.cat===S.tcat).map(x=>`<button class="f" aria-pressed="${x.id===S.theme}" data-theme="${esc(x.id)}">${esc(x.t)}<small>${countFor(x.id)}</small></button>`).join("");
  const us=Object.keys(S.ans).filter(u=>has(items(u,th.id))).sort((a,b)=>((b===me)-(a===me))||((S.ans[b].a[th.id].at||0)-(S.ans[a].a[th.id].at||0)));
- $("#tlist").innerHTML=`<div class="thead">${cover(th)}<h2>${esc(th.t)}</h2></div>`+(us.length?'<div class="rows">'+us.map(u=>`<div class="row${u===me?" me":""}"><div class="who">${esc(name(u))}</div>${rankHTML(items(u,th.id))}</div>`).join("")+"</div>":'<p class="none">まだ誰も答えていません。</p>')+`<button class="btn" data-edit="${esc(th.id)}">${has(items(me,th.id))?"自分の回答を書き直す":"自分も答える"}</button>`;
+ $("#tlist").innerHTML=`<div class="thead"><div class="cvw">${cover(th)}</div><div><p class="meta" style="margin:0 0 6px"><span><span class="no">${numOf(th.id)}</span>　${esc(th.cat)}</span></p><h2>${esc(th.t)}</h2><p class="blank">${us.length}人が書いています</p></div></div>`
+  +(us.length?'<div class="rows">'+us.map(u=>`<div class="row${u===me?" me":""}"><p class="who2">${esc(name(u))}</p>${rankHTML(items(u,th.id))}</div>`).join("")+"</div>":'<p class="none">まだ誰も書いていません。</p>')
+  +`<button class="btn" data-edit="${esc(th.id)}">${has(items(me,th.id))?"自分のページを書き直す":"自分も書く"}</button>`;
 }
 function profHTML(u){
  const p=S.profiles[u],n=themes().filter(th=>has(items(u,th.id))).length;
- if(p&&p.title)return `<div class="prof"><p class="pk">${esc(name(u))}は、こんな人かも</p><h2>${esc(p.title)}</h2>${String(p.text||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}${Array.isArray(p.tags)&&p.tags.length?`<div class="ptags">${p.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="pm">${esc(p.n||"")}個の回答をもとにClaudeが読み解きました${p.at?"・"+esc(new Date(p.at).toLocaleDateString("ja-JP",{month:"long",day:"numeric"}))+"更新":""}</p></div>`;
- return `<div class="prof wait"><p class="pk">どんな人かの読み解き</p><p>${n>=5?"次の更新（平日12時・18時）で、回答から読み解いた「どんな人か」がここに出ます。":`あと${5-n}個のお題に答えると、回答から読み解いた「どんな人か」がここに出ます。`}</p></div>`;
+ if(p&&p.title)return `<article class="essay"><p class="pk">${esc(u)} さんは、こんな人かもしれません</p><h2>${esc(p.title)}</h2><div class="body">${String(p.text||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}</div>${Array.isArray(p.tags)&&p.tags.length?`<div class="ptags">${p.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="pm">${esc(p.n||"")}ページの回答から、Claudeが読み解きました${p.at?"　"+esc(new Date(p.at).toLocaleDateString("ja-JP",{month:"long",day:"numeric"}))+"更新":""}</p></article>`;
+ return `<article class="essay wait"><p class="pk">どんな人かの読み解き</p><p>${n>=5?"次の更新（平日12時・18時）で、回答から読み解いた「どんな人か」がここに載ります。":`あと${5-n}ページ書くと、回答から読み解いた「どんな人か」がここに載ります。`}</p></article>`;
 }
 function renderPeople(){
  const all=themes(),me=myName();
  const us=Object.keys(S.ans).filter(u=>all.some(th=>has(items(u,th.id)))).sort((a,b)=>(b===me)-(a===me));
  if(!us.includes(S.person))S.person=us[0]||null;
- $("#plist").innerHTML=us.length?us.map(u=>`<button class="chip" aria-pressed="${u===S.person}" data-person="${esc(u)}">${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も回答していません。</p>';
+ $("#plist").innerHTML=us.length?us.map(u=>`<button class="f" aria-pressed="${u===S.person}" data-person="${esc(u)}">${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も書いていません。</p>';
  $("#pprof").innerHTML=S.person?profHTML(S.person):"";
- $("#pgrid").innerHTML=S.person?all.filter(th=>has(items(S.person,th.id))).map(th=>`<article class="card">${cover(th)}<div class="cb"><div class="top"><span class="cat">${esc(th.cat)}</span></div><h3>${esc(th.t)}</h3>${rankHTML(items(S.person,th.id))}</div></article>`).join(""):"";
+ $("#pgrid").innerHTML=S.person?all.filter(th=>has(items(S.person,th.id))).map(th=>cardHTML(th,S.person,false)).join(""):"";
 }
 function render(){
  for(const b of document.querySelectorAll(".tab"))b.setAttribute("aria-current",b.dataset.view===S.view);
  for(const v of VIEWS)$("#v-"+v).hidden=v!==S.view;
  renderMine();if(S.view==="themes")renderThemes();if(S.view==="people")renderPeople();
 }
-function route(){const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:"mine";render()}
+function route(){const h=location.hash.slice(1);const prev=S.view;S.view=VIEWS.includes(h)?h:"mine";render();if(prev!==S.view)scrollTo({top:0})}
 function go(v){if(location.hash.slice(1)===v)route();else location.hash=v}
 
 /* 編集ダイアログ */
@@ -491,35 +558,35 @@ function openOv(){lastFocus=document.activeElement;$("#ov").hidden=false;err("")
 function closeOv(){$("#ov").hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function openEd(id){
  const th=themeById(id);if(!th)return;edMode="answer";edId=id;delArm=false;
- $("#edC").textContent=th.cat;$("#edT").textContent=th.t;$("#edAns").hidden=false;$("#edNew").hidden=true;$("#edOk").textContent="保存";
+ $("#edC").textContent=`${numOf(id)}　${th.cat}`;$("#edT").textContent=th.t;$("#edAns").hidden=false;$("#edNew").hidden=true;$("#edOk").textContent="書きとめる";
  const a=items(myName(),id)||["","",""];[0,1,2].forEach(k=>$("#i"+k).value=a[k]);
  const d=$("#edDel");d.hidden=th.base||th.by!==myName();d.textContent="お題を削除";
  openOv();$("#i0").focus();
 }
 function openAdd(){
- edMode="new";edId=null;$("#edC").textContent=ADDED;$("#edT").textContent="お題を追加";$("#edAns").hidden=true;$("#edNew").hidden=false;$("#edDel").hidden=true;$("#edOk").textContent="追加して答える";$("#nt").value="";
+ edMode="new";edId=null;$("#edC").textContent=ADDED;$("#edT").textContent="お題を足す";$("#edAns").hidden=true;$("#edNew").hidden=false;$("#edDel").hidden=true;$("#edOk").textContent="足して書く";$("#nt").value="";
  openOv();$("#nt").focus();
 }
 $("#ed").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!canSave())return err(API?"読み込み中です。少し待ってから保存してください。":"準備中のため、まだ保存できません。");
- if(!(await ensureMe()))return err("保存するには名前の登録が必要です。");
+ if(!canSave())return err("読み込み中です。少し待ってからもう一度どうぞ。");
+ if(!(await ensureMe()))return err("書きとめるには名前の登録が必要です。");
  const ok=$("#edOk");ok.disabled=true;
  try{
   if(edMode==="new"){
    const t=$("#nt").value.trim().slice(0,30);if(!t)return err("お題を入力してください。");
    if(themes().some(x=>x.t===t))return err("同じお題がすでにあります。");
-   const d=await apiPost({action:"addTheme",t});status("お題を追加しました");openEd(d.id);
+   const d=await apiPost({action:"addTheme",t});toast("お題を足しました。挿絵は次の更新で入ります");openEd(d.id);
   }else{
    const arr=[0,1,2].map(k=>$("#i"+k).value.trim().slice(0,40));
-   await saveMine(edId,arr);closeOv();status(has(arr)?"保存しました":"回答を消しました");
+   await saveMine(edId,arr);closeOv();toast(has(arr)?"手帖に書きとめました":"ページを白紙に戻しました");
   }
  }catch(x){err(x.message||"保存できませんでした。")}
  finally{ok.disabled=false}
 });
 $("#edDel").addEventListener("click",async()=>{
  if(!delArm){delArm=true;$("#edDel").textContent="本当に削除する";return}
- try{await apiPost({action:"deleteTheme",id:edId});closeOv();status("お題を削除しました")}catch(x){err(x.message||"削除できませんでした。")}
+ try{await apiPost({action:"deleteTheme",id:edId});closeOv();toast("お題を削除しました")}catch(x){err(x.message||"削除できませんでした。")}
 });
 $("#edX").addEventListener("click",closeOv);
 $("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
