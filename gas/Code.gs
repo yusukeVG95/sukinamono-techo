@@ -1,14 +1,15 @@
 /**
- * 偏愛ライブラリ 保存用 Apps Script
+ * 好きなもの手帖 保存用 Apps Script
  * スプレッドシートの「拡張機能 > Apps Script」に貼り付け、ウェブアプリとして公開して使う。
  * シート「回答」「メンバー」「追加されたお題」は初回アクセス時に自動で作られる。
  */
 const COLS = {
   answers: ["名前", "お題ID", "お題", "1位", "2位", "3位", "更新日時"],
   people: ["名前", "鍵（ハッシュ）", "登録日時"],
-  themes: ["お題ID", "お題", "追加した人", "追加日時"]
+  themes: ["お題ID", "お題", "追加した人", "追加日時", "カテゴリ"]
 };
 const SHEET_NAMES = { answers: "回答", people: "メンバー", themes: "追加されたお題" };
+const KINDS = ["旅", "食", "カルチャー", "お店・場所", "くらし・自然"];
 const LIMITS = { people: 300, answers: 5000, themes: 100 };
 
 function sheet_(k) {
@@ -20,6 +21,7 @@ function sheet_(k) {
     s.setFrozenRows(1);
     s.getRange(1, 1, 1, COLS[k].length).setFontWeight("bold");
   }
+  if (s.getRange(1, COLS[k].length).getValue() === "") s.getRange(1, 1, 1, COLS[k].length).setValues([COLS[k]]);
   return s;
 }
 function rows_(k) {
@@ -44,7 +46,7 @@ function list_() {
   const answers = rows_("answers").map(r => ({
     name: String(r[0]), theme: String(r[1]), i: [r[3], r[4], r[5]].map(String), at: time_(r[6])
   }));
-  const themes = rows_("themes").map(r => ({ id: String(r[0]), t: String(r[1]), by: String(r[2]), at: time_(r[3]) }));
+  const themes = rows_("themes").map(r => ({ id: String(r[0]), t: String(r[1]), by: String(r[2]), at: time_(r[3]), cat: String(r[4] || "") }));
   return { ok: true, answers: answers, themes: themes };
 }
 
@@ -108,7 +110,8 @@ function addTheme_(name, b) {
   if (rs.some(r => String(r[1]) === t)) return { ok: false, error: "同じお題がすでにあります" };
   if (rs.length >= LIMITS.themes) return { ok: false, error: "お題の数の上限に達しました" };
   const id = "c" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
-  sheet_("themes").appendRow([id, safe_(t), safe_(name), new Date()]);
+  const cat = KINDS.indexOf(String(b.cat)) >= 0 ? String(b.cat) : "";
+  sheet_("themes").appendRow([id, safe_(t), safe_(name), new Date(), cat]);
   const res = list_();
   res.id = id;
   return res;

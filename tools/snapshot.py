@@ -1,17 +1,19 @@
-"""好きなもの手帖：シートの最新データを取り、人ごとの回答・署名と、カバー未作成のお題を表示する（定期タスク用）"""
+"""好きなもの手帖：シートの最新データを取り、人ごとの回答・署名と、カバー未作成・カテゴリ未設定のお題を表示する（定期タスク用）"""
 import json, hashlib, sys, urllib.request, pathlib
 API = "https://script.google.com/macros/s/AKfycbzdD26lbP36KHpwxE3X70mbGEk_Ny3T6EMJY11DuWiYAXz13BaaDbLjiEC-pPN5hv9Lsw/exec"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 d = json.load(urllib.request.urlopen(API, timeout=60))
 covers = json.loads((ROOT / "data/covers.json").read_text(encoding="utf-8"))
 profiles = json.loads((ROOT / "data/profiles.json").read_text(encoding="utf-8"))
+cats = json.loads((ROOT / "data/categories.json").read_text(encoding="utf-8"))
 people = {}
 for a in d["answers"]:
     p = people.setdefault(a["name"], {})
     if a["theme"] not in p or p[a["theme"]]["at"] <= a["at"]:
         p[a["theme"]] = a
 titles = {t["id"]: t["t"] for t in d["themes"]}
-out = {"missing_covers": [t for t in d["themes"] if t["id"] not in covers], "people": []}
+out = {"missing_covers": [t for t in d["themes"] if t["id"] not in covers],
+       "missing_categories": [t for t in d["themes"] if not t.get("cat") and t["id"] not in cats], "people": []}
 for name, p in people.items():
     rows = sorted(f'{k}|' + "|".join(v["i"]) for k, v in p.items() if any(x.strip() for x in v["i"]))
     sig = hashlib.sha256("\n".join(rows).encode()).hexdigest()[:12]
