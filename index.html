@@ -556,7 +556,7 @@ function renderThemes(){
 function profHTML(u){
  const p=S.profiles[u],n=themes().filter(th=>has(items(u,th.id))).length;
  if(p&&p.title)return `<article class="essay"><p class="pname">${esc(u)}<span>さん</span></p><p class="pk">は、こんな人かもしれません</p><h2 class="ptitle">${String(p.title).split("、").map((x,i,a)=>`<span class="nb">${esc(x)}${i<a.length-1?"、":""}</span>`).join("")}</h2><div class="body">${String(p.text||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}</div>${Array.isArray(p.tags)&&p.tags.length?`<div class="ptags">${p.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="pm"><span>${esc(p.n||"")}ページの回答から、Claudeが読み解きました${p.at?"　"+esc(new Date(p.at).toLocaleDateString("ja-JP",{month:"long",day:"numeric"}))+"更新":""}</span><b>好きなもの手帖</b></p></article>`;
- return `<article class="essay wait"><p class="pk">どんな人かの読み解き</p><p>${n>=5?"次の更新（平日12時・18時）で、回答から読み解いた「どんな人か」がここに載ります。":`あと${5-n}ページ書くと、回答から読み解いた「どんな人か」がここに載ります。`}</p></article>`;
+ return `<article class="essay wait"><p class="pk">どんな人かの読み解き</p><p>${n>=5?"次の自動更新（2時間ごと）で、回答から読み解いた「どんな人か」がここに載ります。":`あと${5-n}ページ書くと、回答から読み解いた「どんな人か」がここに載ります。`}</p></article>`;
 }
 function fitTitles(){
  for(const el of document.querySelectorAll(".ptitle")){
