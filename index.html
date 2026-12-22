@@ -195,7 +195,7 @@ a.q:hover{color:var(--ai);background-size:100% 1px}
 .nr{font-size:12.5px;line-height:1.6}.nr b{display:block;font-weight:500;font-size:11px;color:var(--faint)}
 @media(max-width:600px){.nears{gap:10px;margin-bottom:32px}.near{padding:13px 15px;gap:4px}.nn{font-size:18px}.nt{font-size:13px}}
 .pnote{margin:-4px 0 14px;font-size:12.5px;color:var(--sub)}
-.hako{max-width:780px;margin:-32px 0 56px}.hako svg{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 40px -30px var(--shadow)}
+.hako{max-width:780px;margin:-32px 0 56px}.hako img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 40px -30px var(--shadow)}
 .hako figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--sub)}
 @media(max-width:600px){.hako{margin:-24px 0 40px}}
 .f .pa,.nn .pa{width:15px;height:15px;fill:currentColor;opacity:.5;vertical-align:-2px;margin-right:4px}.nn .pa{width:20px;height:20px;opacity:.4;vertical-align:-3px}
@@ -212,20 +212,29 @@ a.q:hover{color:var(--ai);background-size:100% 1px}
 @media(max-width:600px){.pop li{grid-template-columns:minmax(0,7.5em) 1fr auto;gap:8px;font-size:13px}.pn small{display:none}}
 .rkgs.one{grid-template-columns:1fr;max-width:640px}.rnote{margin:-6px 0 10px;font-size:12px;color:var(--sub)}
 #recs:empty{display:none}#recs{margin-top:64px}
-.letter{max-width:780px;padding:clamp(22px,4vw,40px);background:var(--sheet);border:1px solid var(--line);border-radius:4px;border-top:3px solid var(--ai);box-shadow:0 18px 40px -32px var(--shadow)}
-.letter .lk{margin:0 0 4px;font-size:12px;letter-spacing:.2em;color:var(--ai)}.letter h2{font:800 clamp(20px,3vw,26px) "Shippori Mincho B1",serif;margin:0 0 8px}
-.letter .lin{margin:0 0 18px;font-size:13.5px;color:var(--sub)}
-.letter ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.letter li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;align-items:start}
-.lg{font-size:11.5px;text-align:center;padding:3px 0;border:1px solid var(--ai);color:var(--ai);border-radius:99px;margin-top:3px}
-.letter a{font:700 16px "Shippori Mincho B1",serif;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ai) 45%,transparent);text-underline-offset:4px}
-.letter a:hover{color:var(--ai)}.letter li p{margin:4px 0 0;font-size:13px;line-height:1.7;color:var(--sub)}
-.letter .lsig{margin:20px 0 0;text-align:right;font-size:11.5px;color:var(--faint)}
+.letter{max-width:780px;padding:11px;border-radius:5px;background:repeating-linear-gradient(135deg,var(--c2) 0 14px,#fbf8f1 14px 24px,var(--c1) 24px 38px,#fbf8f1 38px 48px);box-shadow:0 18px 40px -30px var(--shadow)}
+.lpaper{background:#fbf8f1;color:#22323c;padding:clamp(22px,4.4vw,44px);border:1px solid #22323c;border-radius:2px}
+.ltop{display:grid;grid-template-columns:1fr auto;gap:20px 28px;align-items:start;margin-bottom:26px}
+.letter .lk{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.34em;color:var(--c2)}
+.letter h2{font:800 clamp(24px,4vw,34px)/1.35 "Shippori Mincho B1",serif;margin:0 0 10px;overflow-wrap:anywhere}.letter h2 small{font-size:.62em;margin-left:.3em;white-space:nowrap;display:inline-block}
+.letter .lin{margin:0;font-size:14px;line-height:1.85;color:#4a5561}
+.lstamp{position:relative;width:148px;margin:2px 4px 0 0;padding:9px;background:radial-gradient(circle at 5px 5px,#fbf8f1 3px,transparent 3.4px) -5px -5px/12px 12px #fff;transform:rotate(2deg);filter:drop-shadow(0 1px 2px rgba(34,50,60,.28))}
+.lstamp img{display:block;width:100%;height:auto;aspect-ratio:1.22;object-fit:cover;border:1px solid #d9d3c4;background:#fbf8f1}
+.pmark{position:absolute;left:-28px;bottom:-22px;width:60px;height:60px;border-radius:50%;border:1.5px solid #22323c;outline:1.5px solid #22323c;outline-offset:-6px;display:grid;place-content:center;text-align:center;line-height:1.15;transform:rotate(-12deg);opacity:.72}
+.pmark i{font-style:normal;font-size:8.5px}.pmark b{font:800 13px "Shippori Mincho B1",serif}
+.letter ol{list-style:none;margin:0;padding:0;counter-reset:l}
+.letter li{counter-increment:l;display:grid;grid-template-columns:34px 1fr;gap:16px;padding:20px 0;border-top:2px dotted #b9bdba}
+.letter li::before{content:counter(l);width:34px;height:34px;border-radius:50%;display:grid;place-content:center;font:800 16px "Shippori Mincho B1",serif;background:var(--c2);color:#fff}
+.letter li:nth-child(even)::before{background:var(--c1);color:#22323c}
+.lg{margin:0 0 5px;font-size:12px;color:#5d6770}.lg b{margin-left:9px;padding:1px 9px;border-radius:3px;background:color-mix(in srgb,var(--c1) 42%,#fbf8f1);color:#22323c;font-weight:600}
+.letter a{font:700 18px/1.5 "Shippori Mincho B1",serif;color:#22323c;text-decoration:underline;text-decoration-color:var(--c2);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.letter .lw{margin:7px 0 4px;font-size:13.5px;line-height:1.8;color:#4a5561}.letter .link{color:#22323c;font-size:12.5px}
+.letter .lsig{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-top:4px;padding-top:18px;border-top:2px dotted #b9bdba;font-size:11.5px;color:#6a747c}
 .pmore{all:unset;cursor:pointer;grid-column:1/-1;justify-self:center;padding:10px 22px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--ai);background:var(--sheet)}
 #pgrid .card.mh{display:none}
 @media(min-width:601px){#pgrid .card.mh{display:flex}.pmore{display:none}}
 @media(max-width:600px){#pgrid{grid-template-columns:1fr;gap:0}#pgrid .card{gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}#pgrid .card .cvw{display:none}#pgrid .card h3{font-size:17px;margin:0}#pgrid .meta{margin:0}.pmore{margin-top:16px}
- .letter li{grid-template-columns:1fr;gap:4px}.lg{justify-self:start;padding:2px 10px;margin:0}}
+ .ltop{grid-template-columns:1fr 104px;gap:14px}.ltop .lin{grid-column:1/-1}.lstamp{width:104px;padding:7px}.pmark{left:-22px;bottom:-20px;width:50px;height:50px}.pmark i{font-size:7px}.pmark b{font-size:11px}.letter li{gap:12px;padding:18px 0}}
 #mapsec{margin:0 0 56px}.mapf{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px}
 #map{height:min(62vh,480px);border-radius:6px;border:1px solid var(--line);z-index:0;background:#eef0ee}
 .mapn{margin:8px 0 0;font-size:12px;color:var(--sub)}
@@ -423,7 +432,7 @@ const cats=()=>["すべて",...KINDS,...(S.custom.some(t=>t.cat===ADDED)?[ADDED]
 const catOf=t=>KINDS.includes(t.rawCat)?t.rawCat:(KINDS.includes(S.cmap[t.id])?S.cmap[t.id]:ADDED);
 const VIEWS=["mine","themes","people"];
 const ME_KEY="henai-library-me";
-const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},parts:{},scenes:{},recs:{},places:[],mapType:"すべて",topen:false,animals:{}};
+const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},art:{},recs:{},places:[],mapType:"すべて",topen:false,animals:{}};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const themes=()=>[...BASE.map(([id,cat,t])=>({id,cat,t,base:true})),...S.custom.map(t=>({...t,cat:catOf(t)}))];
@@ -619,9 +628,12 @@ const cardHTML=(th,u,mineMode)=>{
   <h3>${esc(th.t)}</h3>${ok?rankHTML(a,mineMode?null:th):'<p class="blank">まだ白紙のページです</p>'}
   ${mineMode?`<div class="cfoot"><button class="link" data-edit="${esc(th.id)}">${ok?"書き直す →":"書く →"}</button></div>`:""}</article>`;
 };
-function recsHTML(u){const r=S.recs[u];if(!r||!r.items||!r.items.length)return "";
- return `<section class="letter"><p class="lk">おたより</p><h2>${esc(u)}さんへの、おすすめ</h2><p class="lin">${esc(r.intro||"")}</p><ol>${r.items.map(x=>`<li><span class="lg">${esc(x.g)}</span><div><a href="https://www.google.com/search?q=${encodeURIComponent(x.q||x.t)}" target="_blank" rel="noopener">${esc(x.t)} <span aria-hidden="true">↗</span></a><p>${esc(x.w)}</p></div></li>`).join("")}</ol><p class="lsig">回答の傾向から、Claudeが選びました。ときどき入れ替わります。</p></section>`}
-const profVer=u=>{const p=S.profiles[u],h=S.scenes[u];return Math.max(p&&p.title?+p.at||0:0,h?+h.at||0:0)};
+function recsHTML(u){const r=S.recs[u],L=recList(u);if(!L.length)return "";
+ const a=artOf(u),D=recDate(r);
+ return `<section class="letter" style="--c1:${colOf(a,"c1","#8fb9c9")};--c2:${colOf(a,"c2","#2a4a7a")}"><div class="lpaper"><header class="ltop"><div><p class="lk">おたより</p><h2>${esc(u)}<small>さんへ</small></h2><p class="lin">${esc(r.intro||"")}</p></div>${a?`<div class="lstamp" aria-hidden="true"><img src="${artURL(a)}" alt="" width="1200" height="850"><span class="pmark"><i>${D.y}</i><b>${D.m}.${D.d}</b><i>手帖局</i></span></div>`:""}</header>
+ <ol>${L.map(x=>`<li><div><p class="lg">${x.open?"まだ白紙のページ":"もう一歩先へ"}<b>${esc(x.g||"")}</b></p><a href="https://www.google.com/search?q=${encodeURIComponent(x.q||x.t)}" target="_blank" rel="noopener">${esc(x.t)} <span aria-hidden="true">↗</span></a><p class="lw">${esc(x.w)}</p>${x.open?`<button class="link" data-edit="${esc(x.th)}">このページを書く →</button>`:""}</div></li>`).join("")}</ol>
+ <footer class="lsig"><span>回答の傾向から、Claudeが選びました。毎週月曜に入れ替わります。</span><button class="link" data-letter="${esc(u)}">画像で保存 ↓</button></footer></div></section>`}
+const profVer=u=>{const p=S.profiles[u],h=S.art[u];return Math.max(p&&p.title?+p.at||0:0,h?+h.at||0:0)};
 function renderMine(){
  const all=themes(),me=myName(),nf=th=>(items(me,th.id)||[]).filter(v=>v&&String(v).trim()).length;
  const full=all.filter(th=>nf(th)>=3).length,part=all.filter(th=>{const n=nf(th);return n>0&&n<3}).length,done=full+part,T=all.length||1;
@@ -739,19 +751,54 @@ async function outPNG(c,fname){
  if(/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
  const url=URL.createObjectURL(blob),dl=document.createElement("a");dl.href=url;dl.download=file.name;document.body.appendChild(dl);dl.click();dl.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("画像を保存しました");
 }
-// 一人ひとりの「好きなものの景色」。layers は奥から順に、背景のSVG文字列か [部品キー,x,y,倍率]
-function sceneSVG(sc,w,h){
- const g=sc.layers.map(l=>typeof l==="string"?l:`<g transform="translate(${+l[1]} ${+l[2]}) scale(${+l[3]})">${S.parts[l[0]]||""}</g>`).join("");
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640"${w?` width="${w}" height="${h}"`:""} role="img" aria-label="好きなものを集めて描いた1枚の景色"><defs><filter id="pr" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" values="0 0 0 0 0.98  0 0 0 0 0.97  0 0 0 0 0.94  0 0 0 0.9 -0.45" result="gr"/><feComposite in="gr" in2="d" operator="in" result="gi"/><feMerge><feMergeNode in="d"/><feMergeNode in="gi"/></feMerge></filter></defs><rect width="900" height="640" fill="#f7f3ea"/><g filter="url(#pr)" stroke-linejoin="round">${g}</g></svg>`;
-}
-const sceneOf=u=>{const sc=S.scenes[u];return sc&&Array.isArray(sc.layers)&&Object.keys(S.parts).length?sc:null};
-function shelfHTML(u){const sc=sceneOf(u);if(!sc)return "";
- return `<figure class="hako">${sceneSVG(sc)}<figcaption><span>好きなものの景色</span><button class="link" data-shelf="${esc(u)}">画像で保存 ↓</button></figcaption></figure>`}
-async function saveShelf(u){const sc=sceneOf(u);if(!sc)return;
- const W=1800,H=1280,img=new Image(),url=URL.createObjectURL(new Blob([sceneSVG(sc,W,H)],{type:"image/svg+xml"}));
- await new Promise((ok,ng)=>{img.onload=ok;img.onerror=ng;img.src=url});
- const c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(img,0,0,W,H);URL.revokeObjectURL(url);
+// 一人ひとりの「好きなものの景色」。data/art.json に絵のファイル名と、その人の2色が入っている
+const artOf=u=>{const a=S.art[u];return a&&/^[\w-]+\.svg$/.test(a.f||"")?a:null};
+const artURL=a=>`data/art/${a.f}?v=${+a.at||0}`;
+const colOf=(a,k,d)=>a&&/^#[0-9a-f]{6}$/i.test(a[k]||"")?a[k]:d;
+function shelfHTML(u){const a=artOf(u);if(!a)return "";
+ return `<figure class="hako"><img src="${artURL(a)}" width="1200" height="850" loading="lazy" alt="${esc(u)}さんの好きなものを、${esc(a.v||"1枚の絵")}に集めて描いたペン画"><figcaption><span>好きなものの景色</span><button class="link" data-shelf="${esc(u)}">画像で保存 ↓</button></figcaption></figure>`}
+const loadImg=src=>new Promise((ok,ng)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=ng;m.src=src});
+async function saveShelf(u){const a=artOf(u);if(!a)return;toast("画像をつくっています…");
+ const W=2400,H=1700,img=await loadImg(artURL(a)),c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(img,0,0,W,H);
  await outPNG(c,`好きなものの景色_${u}.png`);
+}
+// おたより：まだ答えていないお題のおすすめを先に5件。答えたお題の分は後ろに回す
+function recList(u){const r=S.recs[u];if(!r||!Array.isArray(r.items))return [];
+ const open=x=>!x.th||!has(items(u,x.th)),ok=new Set(themes().map(t=>t.id)),l=r.items.filter(x=>!x.th||ok.has(x.th));
+ return [...l.filter(open),...l.filter(x=>!open(x))].slice(0,5).map(x=>({...x,open:!!x.th&&open(x)}))}
+const recDate=r=>{const d=new Date(+r.at||Date.now());return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()}};
+async function saveLetter(u){
+ const r=S.recs[u],L=recList(u);if(!L.length)return;toast("画像をつくっています…");
+ const a=artOf(u),c1=colOf(a,"c1","#8fb9c9"),c2=colOf(a,"c2","#2a4a7a"),K="#22323c",fm='"Shippori Mincho B1",serif',fg='"Zen Kaku Gothic New",sans-serif';
+ try{await Promise.all([`800 60px ${fm}`,`700 38px ${fm}`,`400 28px ${fg}`,`500 24px ${fg}`].map(f=>document.fonts.load(f,"あ")))}catch(e){}
+ let art=null;try{if(a)art=await loadImg(artURL(a))}catch(e){}
+ const W=1200,B=34,P=96,TW=W-P*2,c=document.createElement("canvas"),x=c.getContext("2d");
+ const wrap=(t,w)=>{const out=[];let cur="";for(const ch of t){if(cur&&x.measureText(cur+ch).width>w){if("、。」）！？".includes(ch)){cur+=ch;continue}out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
+ const F={n:`800 62px ${fm}`,i:`400 28px ${fg}`,t:`700 38px ${fm}`,w:`400 27px ${fg}`,g:`500 23px ${fg}`};
+ c.width=W;c.height=10;x.font=F.i;const intro=wrap(r.intro||"",TW-320);
+ const rows=L.map(o=>{x.font=F.t;const t=wrap(o.t,TW-96);x.font=F.w;return {o,t,w:wrap(o.w,TW-96)}});
+ const top=Math.max(410,300+intro.length*46+30),H=top+rows.reduce((s,q)=>s+64+q.t.length*50+q.w.length*42+44,0)+110;
+ c.height=H;x.fillStyle="#fbf8f1";x.fillRect(0,0,W,H);
+ // エアメール風の縁
+ x.save();x.beginPath();x.rect(0,0,W,H);x.rect(B,B,W-B*2,H-B*2);x.clip("evenodd");
+ for(let k=-H,n=0;k<W+H;k+=52,n++){x.fillStyle=n%2?c1:c2;x.beginPath();x.moveTo(k,0);x.lineTo(k+30,0);x.lineTo(k+30-H,H);x.lineTo(k-H,H);x.fill()}x.restore();
+ x.strokeStyle=K;x.lineWidth=2;x.strokeRect(B,B,W-B*2,H-B*2);
+ x.fillStyle=c2;x.font=`500 26px ${fg}`;x.fillText("お た よ り",P,132);
+ x.fillStyle=K;let ns=62;do{x.font=`800 ${ns}px ${fm}`;ns-=4}while(ns>30&&x.measureText(u+"さんへ").width>TW-330);x.fillText(u+"さんへ",P,214);
+ x.font=F.i;x.fillStyle="#4a5561";intro.forEach((s,k)=>x.fillText(s,P,276+k*46));
+ // 切手と消印
+ const sw=250,sh=200,sx=W-P-sw+20,sy=88;x.fillStyle="#fff";x.fillRect(sx,sy,sw,sh);x.fillStyle="#fbf8f1";
+ for(let k=0;k<=12;k++){for(const yy of [sy,sy+sh]){x.beginPath();x.arc(sx+k*sw/12,yy,6,0,7);x.fill()}}for(let k=0;k<=10;k++){for(const xx of [sx,sx+sw]){x.beginPath();x.arc(xx,sy+k*sh/10,6,0,7);x.fill()}}
+ x.strokeStyle="#d9d3c4";x.lineWidth=1.5;x.strokeRect(sx+14,sy+14,sw-28,sh-28);if(art)x.drawImage(art,130*art.naturalWidth/1200,55*art.naturalHeight/850,940*art.naturalWidth/1200,740*art.naturalHeight/850,sx+15,sy+15,sw-30,sh-30);
+ const D=recDate(r);x.save();x.translate(sx-6,sy+sh-6);x.rotate(-.14);x.globalAlpha=.75;x.strokeStyle=K;x.fillStyle=K;x.lineWidth=2.5;x.beginPath();x.arc(0,0,54,0,7);x.stroke();x.beginPath();x.arc(0,0,45,0,7);x.stroke();x.textAlign="center";x.font=`500 18px ${fg}`;x.fillText(D.y,0,-14);x.font=`800 27px ${fm}`;x.fillText(D.m+"."+D.d,0,14);x.font=`500 13px ${fg}`;x.fillText("手帖局",0,32);
+ for(let k=0;k<4;k++){x.beginPath();for(let q=0;q<=150;q+=5)x[q?"lineTo":"moveTo"](58+q,-24+k*15+Math.sin(q/12)*4);x.stroke()}x.restore();x.textAlign="left";
+ let y=top;x.setLineDash([3,8]);x.strokeStyle="#a9b0b5";x.lineWidth=2;
+ rows.forEach((q,k)=>{x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();y+=54;
+  x.fillStyle=k%2?c1:c2;x.beginPath();x.arc(P+28,y+30,28,0,7);x.fill();x.fillStyle=k%2?K:"#fff";x.font=`800 30px ${fm}`;x.textAlign="center";x.fillText(k+1,P+28,y+41);x.textAlign="left";
+  x.font=F.g;x.fillStyle=c2;x.fillText((q.o.open?"まだ白紙のページ　":"もう一歩先へ　")+(q.o.g||""),P+92,y);y+=50;
+  x.font=F.t;x.fillStyle=K;for(const s of q.t){x.fillText(s,P+92,y);y+=50}y-=4;x.font=F.w;x.fillStyle="#4a5561";for(const s of q.w){x.fillText(s,P+92,y);y+=42}y+=4});
+ x.setLineDash([]);x.font=`500 22px ${fg}`;x.fillStyle="#7a828a";x.fillText("Claudeが回答の傾向から選びました",P,H-82);x.font=`800 26px ${fm}`;x.fillStyle=K;const lb="好きなもの手帖";x.fillText(lb,W-P-x.measureText(lb).width,H-82);
+ await outPNG(c,`おたより_${u}.png`);
 }
 const normI=v=>String(v).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
 function closeness(a,b){
@@ -855,6 +902,7 @@ document.addEventListener("click",e=>{
  else if(t.closest("[data-pmore]")){S.pmore=true;renderPeople()}
  else if(t.dataset.mtype){S.mapType=t.dataset.mtype;renderMap()}
  else if(t.dataset.img)saveImg(t.dataset.img);
+ else if(t.dataset.letter)saveLetter(t.dataset.letter).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.shelf)saveShelf(t.dataset.shelf).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.person){S.person=t.dataset.person;render();if(t.classList.contains("near"))$("#pprof").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(t.dataset.clr){const k=+t.dataset.clr,v=[0,1,2].map(i=>$("#i"+i).value);v.splice(k,1);v.push("");v.forEach((x,i)=>$("#i"+i).value=x);$("#i"+k).focus()}
@@ -871,7 +919,7 @@ window.addEventListener("hashchange",route);
 renderMe();route();
 try{const c=JSON.parse(localStorage.getItem("sk-cache")||"null");if(c&&c.answers){applyList(c);status("前回の内容を表示しています。最新を読み込み中…")}}catch(e){}
 refresh(false);
-for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/parts.json","parts"],["data/scenes.json","scenes"],["data/recs.json","recs"],["data/places.json","places"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
+for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/art.json","art"],["data/recs.json","recs"],["data/places.json","places"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
 setInterval(()=>{if(document.visibilityState==="visible"&&$("#ov").hidden)refresh(true)},60000);
 }
 </script>
