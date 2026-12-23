@@ -4,3 +4,4 @@
 
 - ページ本体: `index.html`（GitHub Pagesで公開）
 - 保存先: Googleスプレッドシート（`gas/Code.gs` をApps Scriptとして公開して使う）
+- 基本情報（血液型・MBTI／部活／きょうだい）は、シート「回答」にお題ID `binfo` の行として入る。回答数やお題には数えない

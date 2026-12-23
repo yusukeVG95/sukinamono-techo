@@ -183,6 +183,34 @@ a.q::after{content:"↗";font-size:.7em;margin-left:2px;color:var(--faint);verti
 a.q:hover{color:var(--ai);background-size:100% 1px}
 .row.me .who2{color:var(--ai)}
 
+/* 絵の展覧会 */
+#v-art{padding-top:clamp(32px,5vw,56px)}
+.xhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;margin-bottom:30px}
+.xhead h1{font-size:clamp(32px,4.8vw,52px)}.xhead p{margin:10px 0 0;color:var(--sub);font-size:14px;line-height:1.9}
+.xwall{background:linear-gradient(light-dark(#dfe5e6,#222a33),light-dark(#d3dbdd,#1b2129));padding:clamp(28px,5vw,72px) 0 clamp(40px,6vw,88px);box-shadow:inset 0 14px 24px -18px rgba(20,30,40,.35)}
+.xg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,4.6vw,64px) clamp(16px,3vw,40px)}
+.xw{all:unset;box-sizing:border-box;cursor:pointer;display:block;grid-column:span var(--w);align-self:var(--v)}
+.xf{display:block;background:#fff;border:clamp(4px,.6vw,8px) solid #2c3238;padding:clamp(5px,.9vw,14px);box-shadow:0 2px 3px rgba(20,30,40,.25),0 22px 30px -16px rgba(20,30,40,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.xw.oak .xf{border-color:#a98a62}.xw.wht .xf{border-color:#f4f2ec}
+.xw:hover .xf{transform:translateY(-4px);box-shadow:0 2px 3px rgba(20,30,40,.2),0 34px 38px -18px rgba(20,30,40,.55)}
+.xw:focus-visible .xf{outline:3px solid var(--ai);outline-offset:4px}
+.xf img{display:block;width:100%;height:auto;background:#fbf8f1}
+.xc{display:inline-block;margin-top:14px;padding:7px 12px 8px;background:#fdfcf9;color:#1c2633;box-shadow:0 1px 3px rgba(20,30,40,.3);max-width:100%}
+.xc b{display:block;font:800 15px/1.4 "Shippori Mincho B1",serif}.xc small{display:block;font-size:11.5px;color:#4a5361}
+.xlink{margin:-4px 0 22px}
+@media(max-width:700px){.xw{grid-column:span 6;align-self:start}.xw.m1{grid-column:span 12}.xg{gap:30px 14px}.xc{padding:5px 9px 6px;margin-top:9px}.xc b{font-size:13.5px}#ifT{font-size:22px}}
+
+/* 基本情報 */
+.ibox{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:4px 14px;width:100%;margin-top:10px;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);font-size:13px}
+.ibox:hover{border-color:var(--ai)}.ibox:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+.ibox b{flex:none;font-size:12px;font-weight:500;color:var(--sub)}.ibox span{flex:1;overflow-wrap:anywhere}.ibox i{flex:none;font-style:normal;font-size:12px;color:var(--ai)}
+.pinfo{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
+.sheet .lead{margin:-10px 0 4px;font-size:13.5px;line-height:1.85;color:var(--sub)}
+.ig{border:0;margin:16px 0 0;padding:0}.ig legend,.ig .lbl{padding:0;margin:0 0 7px;font-size:13px;color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 14px;min-height:38px;border:1px solid var(--line);border-radius:99px;font-size:13.5px;color:var(--sub)}
+.chips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--aiInk)}.chips button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+
 /* 人別・読み解き */
 .plinks{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:32px}
 .essay{max-width:780px;margin:0 0 56px;padding:clamp(24px,4vw,44px);background:var(--sheet);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -24px var(--shadow)}
@@ -281,7 +309,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .foot{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;font-size:12px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media(max-width:760px){.intro{grid-template-columns:1fr}.thead{grid-template-columns:1fr}.tabs{order:3;width:100%;margin:0 0 4px;justify-content:space-between}.tab{padding:10px 4px}.tab[aria-current=true]::after{left:4px;right:4px}.bar{padding-top:6px;gap:4px 12px}.who{margin-left:auto;max-width:46vw}}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.thead{grid-template-columns:1fr}.tabs{order:3;width:100%;margin:0 0 4px;justify-content:space-between}.tab{padding:10px 2px}.tab[aria-current=true]::after{left:4px;right:4px}.bar{padding-top:6px;gap:4px 12px}.who{margin-left:auto;max-width:46vw}}
 @media(max-width:600px){.essay{padding:18px 16px 14px;margin-bottom:40px}.pname{font-size:22px}.essay .body p{font-size:13px;line-height:1.7;margin-bottom:.55em;text-align:left}.essay .pk{margin-bottom:10px}.ptitle{margin-bottom:10px}.ptags{font-size:11.5px;margin-top:8px;gap:4px 12px}.ptags span:nth-child(n+4){display:none}.ptags{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}.ptags span{flex:none}.essay .body p{line-height:1.62}.essay{padding:16px 14px 12px}.essay .pm{margin-top:10px;padding-top:8px}.deck{width:calc(100% - 12px)}.deck::before{transform:translate(5px,6px) rotate(1deg)}.deck::after{transform:translate(-4px,4px) rotate(-.8deg)}.sw{padding:12px 12px 18px}.acts2{gap:28px}.tools{gap:10px 16px}.tools .btn{margin-left:auto}.keys{display:none}.search{width:100%}.sp{display:none}.grid{gap:36px 20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head>
@@ -307,6 +335,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
   <button class="tab" data-view="mine">わたしの手帖</button>
   <button class="tab" data-view="themes">お題をひらく</button>
   <button class="tab" data-view="people">人をひらく</button>
+  <button class="tab" data-view="art">展覧会</button>
  </nav>
  <button class="who" id="meBtn">名前を登録する</button>
 </div></header>
@@ -319,6 +348,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
     <p class="about">わたしが自分の「好き」を書きためておくための手帖です。せっかくなので、まわりのみなさんの好きも知りたくて開いています。気になるお題だけ、好きなものを<strong>ひとつからで大丈夫</strong>なので置いていってください（多くても3つまで）。</p>
     <div class="stat" id="stat"></div>
     <div id="newprof"></div>
+    <div id="infobox"></div>
     <p class="st" id="st" role="status">接続中…</p>
    </div>
   </div>
@@ -359,6 +389,11 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
   <div class="plinks" id="plist"></div>
   <div id="pprof"></div>
   <div class="grid" id="pgrid"></div>
+ </section>
+
+ <section class="view" id="v-art" hidden>
+  <div class="wrap xhead"><div><h1>好きなものの景色 展</h1><p id="xlead"></p></div><button class="btn ghost" id="xposter">1枚のポスターで保存 ↓</button></div>
+  <div class="xwall"><div class="wrap xg" id="xg"></div></div>
  </section>
 
  <div class="wrap"><footer class="foot"><span>好きなもの手帖</span><span>回答と追加したお題は管理者のスプレッドシートに保存され、ページを開いた人全員に表示されます。書き換えられるのは、名前を登録した端末からだけです。</span></footer></div>
@@ -412,6 +447,21 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
  </form>
 </div></div>
 
+<div class="ov" id="ov3" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ifT">
+ <form id="ifF" autocomplete="off">
+  <p class="catl" id="ifC">基本情報</p>
+  <h2 id="ifT">あなたのこと、少しだけ</h2>
+  <p class="lead">読み解きとおたよりの参考にします。<b>ぜんぶ任意</b>です。書きたいところだけどうぞ。</p>
+  <fieldset class="ig"><legend>血液型</legend><div class="chips" id="ifB"><button type="button" data-b="A型" aria-pressed="false">A型</button><button type="button" data-b="B型" aria-pressed="false">B型</button><button type="button" data-b="O型" aria-pressed="false">O型</button><button type="button" data-b="AB型" aria-pressed="false">AB型</button></div></fieldset>
+  <div class="ig"><label class="lbl" for="ifM">MBTI</label><select id="ifM" class="line-in"><option value="">えらばない・わからない</option><option value="INTJ">INTJ（建築家）</option><option value="INTP">INTP（論理学者）</option><option value="ENTJ">ENTJ（指揮官）</option><option value="ENTP">ENTP（討論者）</option><option value="INFJ">INFJ（提唱者）</option><option value="INFP">INFP（仲介者）</option><option value="ENFJ">ENFJ（主人公）</option><option value="ENFP">ENFP（運動家）</option><option value="ISTJ">ISTJ（管理者）</option><option value="ISFJ">ISFJ（擁護者）</option><option value="ESTJ">ESTJ（幹部）</option><option value="ESFJ">ESFJ（領事）</option><option value="ISTP">ISTP（巨匠）</option><option value="ISFP">ISFP（冒険家）</option><option value="ESTP">ESTP（起業家）</option><option value="ESFP">ESFP（エンターテイナー）</option></select></div>
+  <div class="ig"><label class="lbl" for="ifK">昔やっていた部活（中学・高校、好きなときので）</label><input id="ifK" class="line-in" maxlength="40" placeholder="例：吹奏楽部でホルン"></div>
+  <fieldset class="ig"><legend>きょうだい</legend><div class="chips" id="ifS"><button type="button" data-s="ひとりっ子" aria-pressed="false">ひとりっ子</button><button type="button" data-s="いちばん上" aria-pressed="false">いちばん上</button><button type="button" data-s="真ん中" aria-pressed="false">真ん中</button><button type="button" data-s="末っ子" aria-pressed="false">末っ子</button><button type="button" data-s="双子・三つ子" aria-pressed="false">双子・三つ子</button></div></fieldset>
+  <p class="note">書いた内容は、回答と同じように名前と一緒に手帖に載り、このページを開いた人はだれでも見られます。あとから「わたしの手帖」で直したり消したりできます。</p>
+  <p class="err" id="ifE" role="alert"></p>
+  <div class="acts"><button type="button" class="btn ghost" id="ifX">あとで</button><button class="btn" id="ifOk">書きとめる</button></div>
+ </form>
+</div></div>
+
 <script>
 {
 /* ▼ Apps Script を「ウェブアプリ」として公開したURL */
@@ -430,9 +480,10 @@ const ADDED="みんなのお題";
 const KINDS=["旅","食","カルチャー","お店・場所","くらし・自然"];
 const cats=()=>["すべて",...KINDS,...(S.custom.some(t=>t.cat===ADDED)?[ADDED]:[])];
 const catOf=t=>KINDS.includes(t.rawCat)?t.rawCat:(KINDS.includes(S.cmap[t.id])?S.cmap[t.id]:ADDED);
-const VIEWS=["mine","themes","people"];
+const VIEWS=["mine","themes","people","art"];
+const INFO="binfo"; // 基本情報。回答と同じシートに、1位＝血液型・MBTI／2位＝部活／3位＝きょうだい で入る
 const ME_KEY="henai-library-me";
-const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},art:{},recs:{},places:[],mapType:"すべて",topen:false,animals:{}};
+const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},art:{},recs:{},places:[],mapType:"すべて",topen:false,animals:{},info:{},fresh:false};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const themes=()=>[...BASE.map(([id,cat,t])=>({id,cat,t,base:true})),...S.custom.map(t=>({...t,cat:catOf(t)}))];
@@ -505,15 +556,15 @@ async function apiPost(body,me){
  const m=me||S.me;
  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,name:m.name,key:m.key})});
  const d=await r.json();if(!d.ok){const e=new Error(d.error||"保存できませんでした");e.code=d.code;throw e}
- if(d.answers)applyList(d);return d;
+ if(d.answers){S.fresh=true;applyList(d)}return d;
 }
 function applyList(d){
- const o={};for(const a of d.answers||[]){const n=String(a.name),t=String(a.theme),p=(o[n]||(o[n]={a:{}})),at=+a.at||0;if(!p.a[t]||p.a[t].at<=at)p.a[t]={i:(a.i||[]).map(String),at}}
- S.ans=o;S.custom=(d.themes||[]).map(t=>({id:String(t.id),t:String(t.t).slice(0,30)||"（無題）",rawCat:String(t.cat||""),cat:ADDED,by:String(t.by),at:+t.at||0}));
+ const o={},inf={};for(const a of d.answers||[]){const n=String(a.name),t=String(a.theme);if(t===INFO){inf[n]=(a.i||[]).map(String);continue}const p=(o[n]||(o[n]={a:{}})),at=+a.at||0;if(!p.a[t]||p.a[t].at<=at)p.a[t]={i:(a.i||[]).map(String),at}}
+ S.ans=o;S.info=inf;S.custom=(d.themes||[]).map(t=>({id:String(t.id),t:String(t.t).slice(0,30)||"（無題）",rawCat:String(t.cat||""),cat:ADDED,by:String(t.by),at:+t.at||0}));
  S.ready=true;render();
 }
 async function refresh(quiet){
- try{const d=await apiGet();try{localStorage.setItem("sk-cache",JSON.stringify({answers:d.answers,themes:d.themes,t:Date.now()}))}catch(e){}applyList(d);status(`${Object.keys(S.ans).length}人がこの手帖に書いています`)}
+ try{const d=await apiGet();try{localStorage.setItem("sk-cache",JSON.stringify({answers:d.answers,themes:d.themes,t:Date.now()}))}catch(e){}S.fresh=true;applyList(d);askInfo();status(`${Object.keys(S.ans).length}人がこの手帖に書いています`)}
  catch(e){if(!quiet)status("読み込みに失敗しました。通信状況を確かめて、ページを開き直してください。")}
 }
 const canSave=()=>S.ready;
@@ -535,7 +586,7 @@ $("#meF").addEventListener("submit",async e=>{
  if(code){m=fromCode(code);if(!m)return meErr("引き継ぎコードが正しくありません。")}
  else{const n=$("#meN").value.trim().slice(0,20);if(!n)return meErr("名前を入力してください。");m={name:n,key:newKey()}}
  $("#meOk").disabled=true;
- try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();render();closeMe(true);toast(`${m.name} さんとして登録しました`)}
+ try{await apiPost({action:"hello"},m);S.me=m;storeMe();renderMe();render();closeMe(true);toast(`${m.name} さんとして登録しました`);infoNew=!code;setTimeout(askInfo,1200)}
  catch(x){meErr(x.code==="taken"?"この名前はほかの人（または別の端末）で登録済みです。別の名前にするか、ご本人なら元の端末の引き継ぎコードを貼り付けてください。":"登録できませんでした。通信状況を確かめてください。")}
  finally{$("#meOk").disabled=false}
 });
@@ -557,6 +608,7 @@ $("#meRen").addEventListener("click",async()=>{
  try{
   await apiPost({action:"hello"},nu);
   for(const [tid,e] of mine){const th=themeById(tid);await apiPost({action:"save",theme:tid,title:th?th.t:"",items:e.i},nu)}
+  const inf=S.info[old.name];if(inf){await apiPost({action:"save",theme:INFO,title:"基本情報",items:inf},nu);await apiPost({action:"save",theme:INFO,title:"",items:["","",""]},old)}
   for(const [tid] of mine)await apiPost({action:"save",theme:tid,title:"",items:["","",""]},old);
   S.me=nu;storeMe();renderMe();$("#meR").value="";openMe();toast(`名前を「${n}」に変更しました`);
  }catch(x){meErr(x.code==="taken"?"その名前はすでに使われています。別の名前にしてください。":"変更の途中で失敗しました："+x.message)}
@@ -565,6 +617,28 @@ $("#meRen").addEventListener("click",async()=>{
 
 /* 保存 */
 async function saveMine(tid,arr){const th=themeById(tid);await apiPost({action:"save",theme:tid,title:th?th.t:"",items:arr})}
+
+/* 基本情報（ぜんぶ任意） */
+let infoNew=false;
+const infoOf=u=>{const i=S.info[u]||[],h=String(i[0]||"");return {b:(h.match(/(AB|A|B|O)型/)||[""])[0],m:(h.match(/[EI][NS][TF][JP]/)||[""])[0],k:String(i[1]||"").trim(),s:String(i[2]||"").trim()}};
+const infoList=u=>{const i=infoOf(u);return [i.b,i.m,i.k,i.s].filter(Boolean)};
+const pick=(box,v)=>document.querySelectorAll(box+" button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));
+const picked=box=>{const b=document.querySelector(box+' [aria-pressed="true"]');return b?b.textContent:""};
+function openInfo(label){const i=infoOf(myName());$("#ifC").textContent=label||"基本情報";pick("#ifB",i.b);$("#ifM").value=i.m;$("#ifK").value=i.k;pick("#ifS",i.s);$("#ifE").textContent="";$("#ifX").textContent=label?"あとで":"閉じる";$("#ov3").hidden=false;$("#ov3 .sheet").scrollTop=0;$("#ifB button").focus({preventScroll:true})}
+const closeInfo=()=>{$("#ov3").hidden=true};
+// まだ書いていない人が帰ってきたとき（または登録した直後）に、一度だけ開く。書いている途中なら次の機会に回す
+function askInfo(){const me=myName();if(!me||!S.fresh||infoList(me).length||!$("#ov").hidden||!$("#ov2").hidden||!$("#ov3").hidden)return;
+ const k="sk-info-asked-"+me,ae=document.activeElement;if(localStorage.getItem(k)||(ae&&/^(INPUT|SELECT)$/.test(ae.tagName))||[0,1,2].some(i=>$("#d"+i)&&$("#d"+i).value))return;
+ localStorage.setItem(k,"1");openInfo(infoNew?"登録ありがとうございます":"新しくなりました　基本情報を書けるようになりました")}
+$("#ifF").addEventListener("click",e=>{const b=e.target.closest(".chips button");if(!b)return;const on=b.getAttribute("aria-pressed")==="true";pick("#"+b.parentNode.id,on?"":b.textContent)});
+$("#ifF").addEventListener("submit",async e=>{e.preventDefault();const me=myName();if(!me)return closeInfo();
+ const arr=[[picked("#ifB"),$("#ifM").value].filter(Boolean).join("・"),$("#ifK").value.trim().slice(0,40),picked("#ifS")];
+ if(!has(arr)&&!infoList(me).length)return closeInfo();
+ const ok=$("#ifOk");ok.disabled=true;$("#ifE").textContent="";
+ try{await apiPost({action:"save",theme:INFO,title:"基本情報",items:arr});closeInfo();toast(has(arr)?"基本情報を書きとめました":"基本情報を消しました")}
+ catch(x){$("#ifE").textContent="保存できませんでした："+x.message}finally{ok.disabled=false}});
+$("#ifX").addEventListener("click",closeInfo);
+$("#ov3").addEventListener("click",e=>{if(e.target.id==="ov3")closeInfo()});
 
 /* いまの一枚 */
 const orderOf=id=>(id in S.order)?S.order[id]:(S.order[id]=Math.random());
@@ -644,6 +718,8 @@ function renderMine(){
  if(me&&done){$("#mineprof").innerHTML=`<h2 class="sh">わたしの読み解き</h2>`+profHTML(me)+shelfHTML(me);fitTitles()}else $("#mineprof").innerHTML="";
  const pv=profVer(me),seen=+(localStorage.getItem("sk-seen-"+me)||0);
  $("#newprof").innerHTML=me&&pv>seen?`<button class="newmark" data-seenprof><span class="dot"></span><span><b>${seen?"あなたの読み解きが新しくなりました":"あなたの読み解きができました"}</b><small>読み解きと好きなものの景色を見る →</small></span></button>`:"";
+ const il=me?infoList(me):[];
+ $("#infobox").innerHTML=me&&S.ready?`<button class="ibox" data-info><b>基本情報</b><span>${il.length?il.map(esc).join("　"):"血液型・MBTI・部活・きょうだい（任意）"}</span><i>${il.length?"直す":"書く"} →</i></button>`:"";
  $("#cats").innerHTML=cats().map(c=>`<button class="f" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
  const list=all.filter(th=>(S.cat==="すべて"||th.cat===S.cat)&&(!S.q||th.t.toLowerCase().includes(S.q.toLowerCase()))&&(!S.only||(S.only==="blank"?nf(th)===0:(nf(th)>0&&nf(th)<3))));
  $("#grid").innerHTML=list.length?list.map(th=>cardHTML(th,me,true)).join(""):'<p class="none">当てはまるお題がありません。</p>';
@@ -703,7 +779,7 @@ function renderThemes(){
 }
 function profHTML(u){
  const p=S.profiles[u],n=themes().filter(th=>has(items(u,th.id))).length;
- if(p&&p.title)return `<article class="essay">${S.animals[p.animal]?`<svg class="pani" viewBox="0 0 100 100" aria-hidden="true"><path d="${esc(S.animals[p.animal].d)}"/></svg>`:""}<p class="pname">${esc(u)}<span>さん</span></p><p class="pk">は、こんな人かもしれません</p><h2 class="ptitle">${String(p.title).split("、").map((x,i,a)=>`<span class="nb">${esc(x)}${i<a.length-1?"、":""}</span>`).join("")}</h2><div class="body">${String(p.text||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}</div>${Array.isArray(p.tags)&&p.tags.length?`<div class="ptags">${p.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="pm"><span>${esc(p.n||"")}ページの回答から、Claudeが読み解きました${p.at?"　"+esc(new Date(p.at).toLocaleDateString("ja-JP",{month:"long",day:"numeric"}))+"更新":""}</span><button class="link" data-img="${esc(u)}">画像で保存 ↓</button></p></article>`;
+ if(p&&p.title)return `<article class="essay">${S.animals[p.animal]?`<svg class="pani" viewBox="0 0 100 100" aria-hidden="true"><path d="${esc(S.animals[p.animal].d)}"/></svg>`:""}<p class="pname">${esc(u)}<span>さん</span></p>${infoList(u).length?`<p class="pinfo">${infoList(u).map(esc).join("　")}</p>`:""}<p class="pk">は、こんな人かもしれません</p><h2 class="ptitle">${String(p.title).split("、").map((x,i,a)=>`<span class="nb">${esc(x)}${i<a.length-1?"、":""}</span>`).join("")}</h2><div class="body">${String(p.text||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}</div>${Array.isArray(p.tags)&&p.tags.length?`<div class="ptags">${p.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="pm"><span>${esc(p.n||"")}ページの回答から、Claudeが読み解きました${p.at?"　"+esc(new Date(p.at).toLocaleDateString("ja-JP",{month:"long",day:"numeric"}))+"更新":""}</span><button class="link" data-img="${esc(u)}">画像で保存 ↓</button></p></article>`;
  return `<article class="essay wait"><p class="pk">どんな人かの読み解き</p><p>${n>=5?"次の自動更新（平日12時・18時）で、回答から読み解いた「どんな人か」がここに載ります。":`あと${5-n}ページ書くと、回答から読み解いた「どんな人か」がここに載ります。`}</p></article>`;
 }
 function fitTitles(){
@@ -824,6 +900,7 @@ function renderPeople(){
  const near=mine?us.filter(u=>u!==me&&sc[u].sc>0).slice(0,3):[];
  $("#pnear").innerHTML=near.length?'<h2 class="sh">あなたと近い人</h2><div class="nears">'+near.map(u=>{const o=sc[u],p=S.profiles[u]||{};return `<button class="near" data-person="${esc(u)}"><span class="nn">${aniIco(u)}${esc(u)}<small>さん</small></span>${p.title?`<span class="nt">${esc(p.title)}</span>`:""}${o.same.length?`<span class="nr"><b>同じものを選んでいます</b>${o.same.slice(0,3).map(esc).join("・")}</span>`:""}${o.common.length?`<span class="nr"><b>近い価値観</b>${o.common.slice(0,4).map(esc).join("・")}</span>`:""}</button>`}).join("")+'</div><h2 class="sh">みんなの手帖</h2><p class="pnote">あなたと近い順に並んでいます</p>'
   :(mine?"":'<p class="pnote">名前を登録して書くと、あなたと好みや価値観の近い人が上に並びます。</p>');
+ $("#pnear").insertAdjacentHTML("beforeend",'<button class="link xlink" data-view="art">みんなの絵を展覧会で見る →</button>');
  $("#plist").innerHTML=us.length?us.map(u=>`<button class="f" aria-pressed="${u===S.person}" data-person="${esc(u)}">${aniIco(u)}${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も書いていません。</p>';
  $("#pprof").innerHTML=S.person?profHTML(S.person)+shelfHTML(S.person):"";
  fitTitles();
@@ -833,10 +910,46 @@ function renderPeople(){
  const pl=S.person?all.filter(th=>has(items(S.person,th.id))).sort((a,b)=>((nfi(b)>=3)-(nfi(a)>=3))||(rnd(a.id)-rnd(b.id))):[];
  $("#pgrid").innerHTML=pl.map((th,i)=>cardHTML(th,S.person,false).replace('<article class="card ',`<article class="card ${!S.pmore&&i>=6?"mh ":""}`)).join("")+(!S.pmore&&pl.length>6?`<button class="pmore" data-pmore>残り${pl.length-6}ページも見る ↓</button>`:"");
 }
+/* 絵の展覧会：開くたびに並びが変わる。大きさは列ごとに変え、たくさん書いた人ほど大きい額に入る */
+const XROW=[[7,5],[3,5,4],[5,7],[4,3,5]],PROW=[[4,3,3,2],[2,4,3,3],[3,3,2,4],[3,2,4,3]],XV=["end","center","start"];
+function artRows(pat=XROW){
+ const h=u=>{let x=PSEED;for(const c of u)x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0};
+ const us=Object.keys(S.art).filter(u=>artOf(u)&&S.ans[u]).sort((a,b)=>h(a)-h(b)),out=[];
+ for(let k=0,i=0;i<us.length;k++){let sp=pat[k%4];const g=us.slice(i,i+sp.length);i+=g.length;
+  if(g.length<sp.length)sp=pat===PROW?sp.slice(0,g.length):g.length===1?[7]:[5,7];
+  const by=[...g].sort((a,b)=>(+S.art[b].n||0)-(+S.art[a].n||0)),rk=sp.map((w,j)=>[w,j]).sort((a,b)=>b[0]-a[0]);
+  const row=[];rk.forEach(([w,j],q)=>row[j]={u:by[q],w});out.push(row)}
+ return out;
+}
+function renderArt(){
+ const rows=artRows(),n=rows.flat().length;let i=0;
+ $("#xlead").textContent=n?`${n}人の好きなものを、ひとりにつき1枚のペン画にしました。絵を押すと、その人の手帖がひらきます。`:"絵を運び込んでいます…";
+ $("#xposter").hidden=!n;
+ const html=rows.map((r,k)=>r.map((o,j)=>{const a=artOf(o.u);i++;return `<button class="xw ${["","oak","wht"][(k*2+j)%3]}${i%5===1?" m1":""}" style="--w:${o.w};--v:${XV[(k+j)%3]}" data-artp="${esc(o.u)}"><span class="xf"><img src="${artURL(a)}" width="1200" height="850" loading="lazy" alt="${esc(o.u)}さんの好きなものを、${esc(a.v||"1枚の絵")}に集めて描いたペン画"></span><span class="xc"><b>${esc(a.v||"無題")}</b><small>${esc(o.u)} さん</small></span></button>`}).join("")).join("");
+ if(renderArt.h!==html){renderArt.h=html;$("#xg").innerHTML=html}
+}
+async function savePoster(){
+ const rows=artRows(PROW);if(!rows.length)return;toast("ポスターをつくっています…");
+ const fm='"Shippori Mincho B1",serif',fg='"Zen Kaku Gothic New",sans-serif';
+ try{await Promise.all([`800 90px ${fm}`,`700 30px ${fm}`,`400 24px ${fg}`].map(f=>document.fonts.load(f,"あ")))}catch(e){}
+ const im={};await Promise.all(rows.flat().map(async o=>{im[o.u]=await loadImg(artURL(artOf(o.u)))}));
+ const W=2400,P=130,G=56,CW=(W-P*2-G*11)/12,FR=12,MT=18,CP=112,wd=w=>CW*w+G*(w-1),ht=w=>(wd(w)-(FR+MT)*2)*850/1200+(FR+MT)*2+CP;
+ const T=430,H=T+rows.reduce((s,r)=>s+Math.max(...r.map(o=>ht(o.w)))+76,0)+110,c=document.createElement("canvas"),x=c.getContext("2d");c.width=W;c.height=Math.round(H);
+ x.fillStyle="#d9e0e2";x.fillRect(0,0,W,H);
+ x.fillStyle="#1c2633";x.font=`800 104px ${fm}`;x.fillText("好きなものの景色 展",P,232);
+ x.font=`400 34px ${fg}`;x.fillStyle="#4a5361";x.fillText(`${rows.flat().length}人の好きなものを、ひとりにつき1枚のペン画に。`,P+4,304);
+ let y=T;const fit=(t,w)=>{let q=t;while(q.length>1&&x.measureText(q).width>w)q=q.slice(0,-1);return q===t?t:q.slice(0,-1)+"…"};
+ rows.forEach((r,k)=>{const mh=Math.max(...r.map(o=>ht(o.w)));let X=P;r.forEach((o,j)=>{const w=wd(o.w),h=ht(o.w),yy=y+(mh-h)*[1,.5,0][(k+j)%3],fh=h-CP;
+  x.save();x.shadowColor="rgba(20,30,40,.42)";x.shadowBlur=34;x.shadowOffsetY=20;x.fillStyle=["#2c3238","#a98a62","#f4f2ec"][(k*2+j)%3];x.fillRect(X,yy,w,fh);x.restore();
+  x.fillStyle="#fff";x.fillRect(X+FR,yy+FR,w-FR*2,fh-FR*2);x.drawImage(im[o.u],X+FR+MT,yy+FR+MT,w-(FR+MT)*2,fh-(FR+MT)*2);
+  x.fillStyle="#1c2633";x.font=`800 31px ${fm}`;x.fillText(fit(artOf(o.u).v||"無題",w),X+2,yy+fh+52);x.fillStyle="#4a5361";x.font=`400 25px ${fg}`;x.fillText(fit(o.u+" さん",w),X+2,yy+fh+90);X+=w+G});y+=mh+76});
+ x.fillStyle="#1c2633";x.font=`800 34px ${fm}`;const lb="好きなもの手帖";x.fillText(lb,W-P-x.measureText(lb).width,H-80);
+ await outPNG(c,"好きなものの景色展.png");
+}
 function render(){setTimeout(()=>{if(S.view==="themes")renderMap()},0);
  for(const b of document.querySelectorAll(".tab"))b.setAttribute("aria-current",b.dataset.view===S.view);
  for(const v of VIEWS)$("#v-"+v).hidden=v!==S.view;
- renderMine();if(S.view==="themes")renderThemes();if(S.view==="people")renderPeople();
+ renderMine();if(S.view==="themes")renderThemes();if(S.view==="people")renderPeople();if(S.view==="art")renderArt();
 }
 function route(){const h=location.hash.slice(1);const prev=S.view;S.view=VIEWS.includes(h)?h:"mine";render();if(prev!==S.view)scrollTo({top:0})}
 function go(v){if(location.hash.slice(1)===v)route();else location.hash=v}
@@ -883,6 +996,7 @@ $("#edX").addEventListener("click",closeOv);
 $("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
 
 document.addEventListener("keydown",e=>{
+ if(!$("#ov3").hidden){if(e.key==="Escape")closeInfo();return}
  if(!$("#ov2").hidden){if(e.key==="Escape")closeMe(!!S.me);return}
  if(!$("#ov").hidden){if(e.key==="Escape")closeOv();return}
  if(S.view!=="mine"||!$("#sw")||!S.cur)return;
@@ -894,6 +1008,9 @@ document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
  if(t.dataset.view){if(t.dataset.view==="themes")S.topen=false;go(t.dataset.view)}
  else if("tback" in t.dataset){S.topen=false;renderThemes();scrollTo({top:0})}
+ else if("info" in t.dataset)openInfo();
+ else if(t.dataset.artp){S.person=t.dataset.artp;go("people");setTimeout(()=>$("#pprof").scrollIntoView({block:"start"}),60)}
+ else if(t.id==="xposter")savePoster().catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.edit)openEd(t.dataset.edit);
  else if(t.dataset.see){S.theme=t.dataset.see;S.topen=true;go("themes")}
  else if(t.dataset.cat){S.cat=t.dataset.cat;render()}

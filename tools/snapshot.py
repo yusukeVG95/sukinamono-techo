@@ -6,8 +6,11 @@ d = json.load(urllib.request.urlopen(API, timeout=60))
 covers = json.loads((ROOT / "data/covers.json").read_text(encoding="utf-8"))
 profiles = json.loads((ROOT / "data/profiles.json").read_text(encoding="utf-8"))
 cats = json.loads((ROOT / "data/categories.json").read_text(encoding="utf-8"))
-people = {}
+people, info = {}, {}
 for a in d["answers"]:
+    if a["theme"] == "binfo":  # 基本情報（1位＝血液型・MBTI／2位＝部活／3位＝きょうだい）。回答数には数えない
+        info[a["name"]] = a["i"]
+        continue
     p = people.setdefault(a["name"], {})
     if a["theme"] not in p or p[a["theme"]]["at"] <= a["at"]:
         p[a["theme"]] = a
@@ -18,9 +21,12 @@ out = {"missing_covers": [t for t in d["themes"] if t["id"] not in covers],
        "missing_categories": [t for t in d["themes"] if not t.get("cat") and t["id"] not in cats], "people": []}
 for name, p in people.items():
     rows = sorted(f'{k}|' + "|".join(v["i"]) for k, v in p.items() if any(x.strip() for x in v["i"]))
+    n, inf = len(rows), [x for x in info.get(name, []) if x.strip()]
+    if inf:  # 書いた・直したときも読み解きの更新対象にする
+        rows.append("binfo|" + "|".join(info[name]))
     sig = hashlib.sha256("\n".join(rows).encode()).hexdigest()[:12]
     old = profiles.get(name, {})
-    out["people"].append({"name": name, "n": len(rows), "sig": sig, "needs_update": len(rows) >= 5 and old.get("sig") != sig,
+    out["people"].append({"name": name, "n": n, "sig": sig, "info": inf, "needs_update": n >= 5 and old.get("sig") != sig,
                           "answers": [{"theme": titles.get(k, k), "items": [x for x in v["i"] if x.strip()]} for k, v in p.items() if any(x.strip() for x in v["i"])]})
 sys.stdout.reconfigure(encoding="utf-8")
 print(json.dumps(out, ensure_ascii=False, indent=1))
