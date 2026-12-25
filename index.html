@@ -240,6 +240,34 @@ a.q:hover{color:var(--ai);background-size:100% 1px}
 @media(max-width:600px){.pop li{grid-template-columns:minmax(0,7.5em) 1fr auto;gap:8px;font-size:13px}.pn small{display:none}}
 .rkgs.one{grid-template-columns:1fr;max-width:640px}.rnote{margin:-6px 0 10px;font-size:12px;color:var(--sub)}
 #recs:empty{display:none}#recs{margin-top:64px}
+/* 取扱説明書 */
+.man{max-width:780px;margin:0 0 56px;background:#fff;color:#22323c;border:1.5px solid #22323c;border-radius:3px;box-shadow:0 18px 40px -30px var(--shadow)}
+.mtop{display:grid;grid-template-columns:1fr auto;border-bottom:1.5px solid #22323c}
+.mtop>div{padding:clamp(16px,3vw,26px) clamp(18px,3.6vw,34px)}.mtop p{margin:0;font-size:12px;color:#4a5561}
+.mtop h2{margin:2px 0 6px;font:800 clamp(25px,4.4vw,38px)/1.25 "Shippori Mincho B1",serif}
+.mtop .mk{font:700 14px/1.5 "Shippori Mincho B1",serif;color:#22323c}
+.mtop .mno{display:grid;align-content:center;justify-items:center;background:var(--c2);color:#fff;border-left:1.5px solid #22323c;min-width:112px}
+.mno small{font-size:11px;opacity:.9}.mno b{font:800 clamp(18px,2.8vw,24px)/1.3 "Shippori Mincho B1",serif;white-space:nowrap}
+.mbd{padding:clamp(18px,3.6vw,34px)}.mlead{margin:0 0 20px;font-size:14px;line-height:1.9}
+.mfig{position:relative;border:1px solid #c9cdca;background:#fbf8f1}.mfig img,.mfig svg{display:block;width:100%;height:auto}.mfig svg{position:absolute;inset:0;height:100%}
+.man h3{display:flex;align-items:center;gap:10px;margin:28px 0 10px;font:800 17px/1.4 "Shippori Mincho B1",serif}.man h3::after{content:"";flex:1;height:1.5px;background:#22323c}
+.man .mfig+dl{margin-top:16px}
+.mparts{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin:0}.mparts div{display:grid;grid-template-columns:24px 1fr;gap:0 9px}
+.mparts i{grid-row:span 2;width:23px;height:23px;border-radius:50%;background:var(--c2);color:#fff;display:grid;place-content:center;font:700 12.5px "Zen Kaku Gothic New",sans-serif;margin-top:1px}
+.mparts dt{font-weight:700;font-size:14.5px}.mparts dd{margin:1px 0 0;font-size:13px;line-height:1.7;color:#4a5561}
+.man ul{list-style:none;margin:0;padding:0}.man li{position:relative;padding:5px 0 5px 20px;font-size:14px;line-height:1.75}
+.man li::before{content:"";position:absolute;left:3px;top:14px;width:8px;height:8px;background:var(--c1);border:1.2px solid #22323c}
+.m2{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.mng{border:1.5px solid var(--c2);padding:4px 16px 12px;margin-top:28px}.mng h3{margin:10px 0 4px;color:var(--c2)}.mng h3::after{display:none}.mng li::before{background:var(--c2);border-radius:50%;border:0}
+.mplace{display:flex;flex-wrap:wrap;gap:8px}.mplace span{border:1.2px solid #22323c;padding:5px 13px;font-size:13.5px;background:color-mix(in srgb,var(--c1) 26%,#fff)}
+.man table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7}.man th,.man td{border:1px solid #a9b0b5;padding:9px 12px;text-align:left;vertical-align:top}.man th{width:38%;font-weight:700;background:color-mix(in srgb,var(--c1) 22%,#fff)}
+.mwar{margin:26px 0 0;font:700 15px/1.8 "Shippori Mincho B1",serif}
+.mft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;border-top:1.5px solid #22323c;padding:8px clamp(18px,3.6vw,34px);font-size:11.5px;color:#6a747c}.man .link{color:#22323c}
+.mwait{all:unset;box-sizing:border-box;display:block;width:100%;max-width:780px;margin:0 0 56px;padding:22px 26px;border:1.5px dashed var(--ai);border-radius:4px;background:var(--sheet)}button.mwait{cursor:pointer}button.mwait:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+.mwait b{display:block;font:800 18px/1.5 "Shippori Mincho B1",serif}.mwait small{display:block;margin-top:3px;font-size:13px;color:var(--sub)}.mwait i{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--ai)}
+#manual:empty{display:none}
+@media(max-width:600px){.mparts,.m2{grid-template-columns:1fr}.mtop .mno{min-width:84px;padding:12px}.man,.mwait{margin-bottom:40px}.man h3{margin-top:22px}}
+
 .letter{max-width:780px;padding:11px;border-radius:5px;background:repeating-linear-gradient(135deg,var(--c2) 0 14px,#fbf8f1 14px 24px,var(--c1) 24px 38px,#fbf8f1 38px 48px);box-shadow:0 18px 40px -30px var(--shadow)}
 .lpaper{background:#fbf8f1;color:#22323c;padding:clamp(22px,4.4vw,44px);border:1px solid #22323c;border-radius:2px}
 .ltop{display:grid;grid-template-columns:1fr auto;gap:20px 28px;align-items:start;margin-bottom:26px}
@@ -358,6 +386,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
    <div class="addwrap"><button class="addbig" id="add2"><span class="plus">＋</span><span><b>書きたいお題が見つからない？</b><small>自分でお題を足すと、みんなの手帖にも並びます</small></span></button></div>
   </div>
   <div class="wrap" id="mineprof"></div>
+  <div class="wrap" id="manual"></div>
   <div class="wrap" id="recs"></div>
   <div class="wrap shelf">
    <div class="shead"><h2>わたしの棚</h2><div class="stat mini" id="shcnt"></div></div>
@@ -451,7 +480,7 @@ details{margin-top:16px;font-size:13.5px}summary{cursor:pointer;color:var(--sub)
  <form id="ifF" autocomplete="off">
   <p class="catl" id="ifC">基本情報</p>
   <h2 id="ifT">あなたのこと、少しだけ</h2>
-  <p class="lead">読み解きとおたよりの参考にします。<b>ぜんぶ任意</b>です。書きたいところだけどうぞ。</p>
+  <p class="lead">書くと、あなたの<b>取扱説明書</b>が届きます。読み解きとおたよりの参考にもします。<b>ぜんぶ任意</b>なので、書きたいところだけどうぞ。</p>
   <fieldset class="ig"><legend>血液型</legend><div class="chips" id="ifB"><button type="button" data-b="A型" aria-pressed="false">A型</button><button type="button" data-b="B型" aria-pressed="false">B型</button><button type="button" data-b="O型" aria-pressed="false">O型</button><button type="button" data-b="AB型" aria-pressed="false">AB型</button></div></fieldset>
   <div class="ig"><label class="lbl" for="ifM">MBTI</label><select id="ifM" class="line-in"><option value="">えらばない・わからない</option><option value="INTJ">INTJ（建築家）</option><option value="INTP">INTP（論理学者）</option><option value="ENTJ">ENTJ（指揮官）</option><option value="ENTP">ENTP（討論者）</option><option value="INFJ">INFJ（提唱者）</option><option value="INFP">INFP（仲介者）</option><option value="ENFJ">ENFJ（主人公）</option><option value="ENFP">ENFP（運動家）</option><option value="ISTJ">ISTJ（管理者）</option><option value="ISFJ">ISFJ（擁護者）</option><option value="ESTJ">ESTJ（幹部）</option><option value="ESFJ">ESFJ（領事）</option><option value="ISTP">ISTP（巨匠）</option><option value="ISFP">ISFP（冒険家）</option><option value="ESTP">ESTP（起業家）</option><option value="ESFP">ESFP（エンターテイナー）</option></select></div>
   <div class="ig"><label class="lbl" for="ifK">昔やっていた部活（中学・高校、好きなときので）</label><input id="ifK" class="line-in" maxlength="40" placeholder="例：吹奏楽部でホルン"></div>
@@ -483,7 +512,7 @@ const catOf=t=>KINDS.includes(t.rawCat)?t.rawCat:(KINDS.includes(S.cmap[t.id])?S
 const VIEWS=["mine","themes","people","art"];
 const INFO="binfo"; // 基本情報。回答と同じシートに、1位＝血液型・MBTI／2位＝部活／3位＝きょうだい で入る
 const ME_KEY="henai-library-me";
-const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},art:{},recs:{},places:[],mapType:"すべて",topen:false,animals:{},info:{},fresh:false};
+const S={me:null,custom:[],ans:{},ready:false,view:"mine",cat:"すべて",q:"",only:false,theme:"b01",tcat:null,person:null,skipped:[],cur:null,flying:false,order:{},covers:{},profiles:{},cmap:{},art:{},recs:{},manuals:{},places:[],mapType:"すべて",topen:false,animals:{},info:{},fresh:false};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const themes=()=>[...BASE.map(([id,cat,t])=>({id,cat,t,base:true})),...S.custom.map(t=>({...t,cat:catOf(t)}))];
@@ -707,7 +736,7 @@ function recsHTML(u){const r=S.recs[u],L=recList(u);if(!L.length)return "";
  return `<section class="letter" style="--c1:${colOf(a,"c1","#8fb9c9")};--c2:${colOf(a,"c2","#2a4a7a")}"><div class="lpaper"><header class="ltop"><div><p class="lk">おたより</p><h2>${esc(u)}<small>さんへ</small></h2><p class="lin">${esc(r.intro||"")}</p></div>${a?`<div class="lstamp" aria-hidden="true"><img src="${artURL(a)}" alt="" width="1200" height="850"><span class="pmark"><i>${D.y}</i><b>${D.m}.${D.d}</b><i>手帖局</i></span></div>`:""}</header>
  <ol>${L.map(x=>`<li><div><p class="lg">${x.open?"まだ白紙のページ":"もう一歩先へ"}<b>${esc(x.g||"")}</b></p><a href="https://www.google.com/search?q=${encodeURIComponent(x.q||x.t)}" target="_blank" rel="noopener">${esc(x.t)} <span aria-hidden="true">↗</span></a><p class="lw">${esc(x.w)}</p>${x.open?`<button class="link" data-edit="${esc(x.th)}">このページを書く →</button>`:""}</div></li>`).join("")}</ol>
  <footer class="lsig"><span>回答の傾向から、Claudeが選びました。毎週月曜に入れ替わります。</span><button class="link" data-letter="${esc(u)}">画像で保存 ↓</button></footer></div></section>`}
-const profVer=u=>{const p=S.profiles[u],h=S.art[u];return Math.max(p&&p.title?+p.at||0:0,h?+h.at||0:0)};
+const profVer=u=>{const p=S.profiles[u],h=S.art[u],m=S.manuals[u];return Math.max(p&&p.title?+p.at||0:0,h?+h.at||0:0,m?+m.at||0:0)};
 function renderMine(){
  const all=themes(),me=myName(),nf=th=>(items(me,th.id)||[]).filter(v=>v&&String(v).trim()).length;
  const full=all.filter(th=>nf(th)>=3).length,part=all.filter(th=>{const n=nf(th);return n>0&&n<3}).length,done=full+part,T=all.length||1;
@@ -717,7 +746,9 @@ function renderMine(){
  $("#recs").innerHTML=me&&done?recsHTML(me):"";
  if(me&&done){$("#mineprof").innerHTML=`<h2 class="sh">わたしの読み解き</h2>`+profHTML(me)+shelfHTML(me);fitTitles()}else $("#mineprof").innerHTML="";
  const pv=profVer(me),seen=+(localStorage.getItem("sk-seen-"+me)||0);
- $("#newprof").innerHTML=me&&pv>seen?`<button class="newmark" data-seenprof><span class="dot"></span><span><b>${seen?"あなたの読み解きが新しくなりました":"あなたの読み解きができました"}</b><small>読み解きと好きなものの景色を見る →</small></span></button>`:"";
+ const nm=me&&S.manuals[me]&&(+S.manuals[me].at||0)>seen;
+ $("#manual").innerHTML=me&&done?manualHTML(me,true):"";
+ $("#newprof").innerHTML=nm?`<button class="newmark" data-seenprof="manual"><span class="dot"></span><span><b>あなたの取扱説明書が届きました</b><small>開いて読む →</small></span></button>`:me&&pv>seen?`<button class="newmark" data-seenprof><span class="dot"></span><span><b>${seen?"あなたの読み解きが新しくなりました":"あなたの読み解きができました"}</b><small>読み解きと好きなものの景色を見る →</small></span></button>`:"";
  const il=me?infoList(me):[];
  $("#infobox").innerHTML=me&&S.ready?`<button class="ibox" data-info><b>基本情報</b><span>${il.length?il.map(esc).join("　"):"血液型・MBTI・部活・きょうだい（任意）"}</span><i>${il.length?"直す":"書く"} →</i></button>`:"";
  $("#cats").innerHTML=cats().map(c=>`<button class="f" aria-pressed="${c===S.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
@@ -833,6 +864,43 @@ const artURL=a=>`data/art/${a.f}?v=${+a.at||0}`;
 const colOf=(a,k,d)=>a&&/^#[0-9a-f]{6}$/i.test(a[k]||"")?a[k]:d;
 function shelfHTML(u){const a=artOf(u);if(!a)return "";
  return `<figure class="hako"><img src="${artURL(a)}" width="1200" height="850" loading="lazy" alt="${esc(u)}さんの好きなものを、${esc(a.v||"1枚の絵")}に集めて描いたペン画"><figcaption><span>好きなものの景色</span><button class="link" data-shelf="${esc(u)}">画像で保存 ↓</button></figcaption></figure>`}
+// わたしの取扱説明書：基本情報を書いた人に届く。data/manuals.json。図は「好きなものの景色」に番号を付けて使う
+const mparts=(m,a)=>a&&Array.isArray(m.parts)?m.parts.slice(0,4):[];
+function manualHTML(u,mine){const m=S.manuals[u],a=artOf(u);
+ if(!m||!m.kind||!infoList(u).length){if(!mine||!S.ready)return "";const inf=infoList(u).length,n=themes().filter(th=>has(items(u,th.id))).length;
+  if(!inf)return `<h2 class="sh">わたしの取扱説明書</h2><button class="mwait" data-info><b>あなたの取扱説明書、つくれます</b><small>正しい声のかけ方、元気がないときのお手入れ、連れていくと喜ぶ場所を1枚に。血液型・MBTI・部活・きょうだいのうち、ひとつ書くだけで届きます。</small><i>基本情報を書く →</i></button>`;
+  return `<h2 class="sh">わたしの取扱説明書</h2><div class="mwait"><b>ただいま印刷中です</b><small>${n>=5?"次の自動更新（平日12時・18時）で届きます。":`あと${5-n}ページ書くと届きます。`}</small></div>`}
+ const ps=mparts(m,a),li=l=>"<ul>"+(l||[]).map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>",N=v=>+v||0;
+ const fig=ps.length?`<h3>各部のなまえ</h3><div class="mfig"><img src="${artURL(a)}" width="1200" height="850" loading="lazy" alt="${esc(u)}さんの「${esc(a.v||"絵")}」の図"><svg viewBox="0 0 1200 850" aria-hidden="true">${ps.map((p,k)=>`<path d="M${N(p.lx)} ${N(p.ly)}L${N(p.x)} ${N(p.y)}" stroke="#fff" stroke-width="9"/><path d="M${N(p.lx)} ${N(p.ly)}L${N(p.x)} ${N(p.y)}" stroke="#22323c" stroke-width="3.5"/><circle cx="${N(p.x)}" cy="${N(p.y)}" r="8" fill="#22323c" stroke="#fff" stroke-width="3"/><circle cx="${N(p.lx)}" cy="${N(p.ly)}" r="33" fill="${colOf(a,"c2","#2a4a7a")}" stroke="#fff" stroke-width="5"/><text x="${N(p.lx)}" y="${N(p.ly)+14}" text-anchor="middle" font-size="39" font-weight="700" fill="#fff" font-family="Zen Kaku Gothic New,sans-serif">${k+1}</text>`).join("")}</svg></div><dl class="mparts">${ps.map((p,k)=>`<div><i>${k+1}</i><dt>${esc(p.n)}</dt><dd>${esc(p.d)}</dd></div>`).join("")}</dl>`:"";
+ return `${mine?'<h2 class="sh">わたしの取扱説明書</h2>':""}<article class="man" style="--c1:${colOf(a,"c1","#8fb9c9")};--c2:${colOf(a,"c2","#2a4a7a")}"><header class="mtop"><div><p>取扱説明書</p><h2>${esc(u)}</h2><p class="mk">${esc(m.kind)}</p></div><div class="mno"><small>型番</small><b>${esc(m.model||"")}</b></div></header>
+ <div class="mbd"><p class="mlead">${esc(m.lead||"")}</p>${fig}<h3>正しい使い方</h3>${li(m.use)}<div class="mng"><h3>ご注意ください</h3>${li(m.ng)}</div>
+ <div class="m2"><div><h3>お手入れ（元気がないとき）</h3>${li(m.care)}</div><div><h3>置くとよろこぶ場所</h3><div class="mplace">${(m.place||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div>
+ <h3>故障かな？と思ったら</h3><table>${(m.trouble||[]).map(x=>`<tr><th scope="row">${esc(x.s)}</th><td>${esc(x.a)}</td></tr>`).join("")}</table><p class="mwar">${esc(m.war||"")}</p></div>
+ <footer class="mft"><span>基本情報と回答から、Claudeが楽しく書きました</span><button class="link" data-manual="${esc(u)}">画像で保存 ↓</button></footer></article>`}
+async function saveManual(u){const m=S.manuals[u],a=artOf(u);if(!m)return;toast("画像をつくっています…");
+ const c1=colOf(a,"c1","#8fb9c9"),c2=colOf(a,"c2","#2a4a7a"),K="#22323c",G="#4a5561",fm='"Shippori Mincho B1",serif',fg='"Zen Kaku Gothic New",sans-serif';
+ try{await Promise.all([`800 60px ${fm}`,`700 30px ${fm}`,`400 26px ${fg}`,`700 26px ${fg}`].map(f=>document.fonts.load(f,"あ")))}catch(e){}
+ const ps=mparts(m,a),art=ps.length?await loadImg(artURL(a)):null,W=1200,P=76,TW=W-P*2;
+ const wrap=(x,t,w)=>{const out=[];let cur="";for(const ch of String(t||"")){if(cur&&x.measureText(cur+ch).width>w){if("、。」）！？ー".includes(ch)){cur+=ch;continue}out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
+ // 1回目は高さを測るだけ、2回目で本番を描く
+ const paint=x=>{let y=0;const T=(t,X,w,f,col,lh)=>{x.font=f;x.fillStyle=col;for(const s of wrap(x,t,w)){x.fillText(s,X,y);y+=lh}};
+  const head=(t,X=P,w=TW,col=K)=>{y+=60;x.font=`800 31px ${fm}`;x.fillStyle=col;x.fillText(t,X,y);const q=x.measureText(t).width+18;if(w>q+20)x.fillRect(X+q,y-11,w-q,2.5);y+=48};
+  const list=(l,X=P,w=TW,dot=c1)=>{for(const t of l||[]){x.fillStyle=dot;x.fillRect(X+2,y-17,13,13);x.strokeStyle=K;x.lineWidth=2;x.strokeRect(X+2,y-17,13,13);T(t,X+34,w-34,`400 26px ${fg}`,K,41);y+=8}};
+  x.fillStyle=c2;x.fillRect(W-250,0,250,210);x.fillStyle="#fff";x.textAlign="center";x.font=`400 22px ${fg}`;x.fillText("型番",W-125,92);x.font=`800 44px ${fm}`;x.fillText(m.model||"",W-125,142);x.textAlign="left";
+  x.fillStyle=G;x.font=`400 24px ${fg}`;x.fillText("取扱説明書",P,62);let ns=62;do{x.font=`800 ${ns}px ${fm}`;ns-=4}while(ns>28&&x.measureText(u).width>W-250-P-40);x.fillStyle=K;x.fillText(u,P,132);x.font=`700 29px ${fm}`;x.fillText(m.kind,P,180);
+  x.fillRect(0,209,W,3);x.fillRect(W-251,0,3,210);
+  y=270;T(m.lead,P,TW,`400 27px ${fg}`,K,45);
+  if(art){head("各部のなまえ");y-=20;const h=TW*850/1200,k=TW/1200;x.fillStyle="#fbf8f1";x.fillRect(P,y,TW,h);x.drawImage(art,P,y,TW,h);x.strokeStyle="#c9cdca";x.lineWidth=2;x.strokeRect(P,y,TW,h);
+   ps.forEach((p,i)=>{const X=P+p.x*k,Y=y+p.y*k,A=P+p.lx*k,B=y+p.ly*k;for(const [col,w] of [["#fff",8],[K,3]]){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(A,B);x.lineTo(X,Y);x.stroke()}x.fillStyle=K;x.beginPath();x.arc(X,Y,7,0,7);x.fill();x.fillStyle=c2;x.strokeStyle="#fff";x.lineWidth=4;x.beginPath();x.arc(A,B,27,0,7);x.fill();x.stroke();x.fillStyle="#fff";x.font=`700 32px ${fg}`;x.textAlign="center";x.fillText(i+1,A,B+11);x.textAlign="left"});
+   y+=h+52;const cw=(TW-44)/2;for(let i=0;i<ps.length;i+=2){const y0=y;let mx=y;[ps[i],ps[i+1]].forEach((p,j)=>{if(!p)return;y=y0;const X=P+j*(cw+44);x.fillStyle=c2;x.beginPath();x.arc(X+18,y-9,18,0,7);x.fill();x.fillStyle="#fff";x.font=`700 22px ${fg}`;x.textAlign="center";x.fillText(i+j+1,X+18,y-1);x.textAlign="left";T(p.n,X+50,cw-50,`700 27px ${fg}`,K,38);T(p.d,X+50,cw-50,`400 23px ${fg}`,G,36);mx=Math.max(mx,y)});y=mx+20}y-=26}
+  head("正しい使い方");list(m.use);
+  y+=22;const b0=y;y+=2;head("ご注意ください",P+28,0,c2);list(m.ng,P+28,TW-56,c2);x.strokeStyle=c2;x.lineWidth=3;x.strokeRect(P,b0,TW,y-b0);y+=6;
+  const y1=y,cw=(TW-50)/2;head("お手入れ（元気がないとき）",P,cw);list(m.care,P,cw);const y2=y;y=y1;head("置くとよろこぶ場所",P+cw+50,cw);y-=4;for(const t of m.place||[]){x.font=`400 26px ${fg}`;const w=x.measureText(t).width+36;x.globalAlpha=.28;x.fillStyle=c1;x.fillRect(P+cw+50,y-30,w,46);x.globalAlpha=1;x.strokeStyle=K;x.lineWidth=2;x.strokeRect(P+cw+50,y-30,w,46);x.fillStyle=K;x.fillText(t,P+cw+68,y+3);y+=60}y=Math.max(y,y2);
+  head("故障かな？と思ったら");y-=22;const lw=TW*.38;for(const t of m.trouble||[]){x.font=`700 25px ${fg}`;const l=wrap(x,t.s,lw-36);x.font=`400 25px ${fg}`;const q=wrap(x,t.a,TW-lw-36),h=Math.max(l.length,q.length)*38+28;x.globalAlpha=.24;x.fillStyle=c1;x.fillRect(P,y,lw,h);x.globalAlpha=1;x.strokeStyle="#a9b0b5";x.lineWidth=2;x.strokeRect(P,y,lw,h);x.strokeRect(P+lw,y,TW-lw,h);x.fillStyle=K;x.font=`700 25px ${fg}`;l.forEach((s,i)=>x.fillText(s,P+18,y+42+i*38));x.font=`400 25px ${fg}`;q.forEach((s,i)=>x.fillText(s,P+lw+18,y+42+i*38));y+=h}
+  y+=68;T(m.war,P,TW,`700 29px ${fm}`,K,48);y+=16;x.fillStyle=K;x.fillRect(0,y,W,3);y+=50;x.font=`400 21px ${fg}`;x.fillStyle="#6a747c";x.fillText("基本情報と回答から、Claudeが楽しく書きました",P,y);x.font=`800 26px ${fm}`;x.fillStyle=K;const lb="好きなもの手帖";x.fillText(lb,W-P-x.measureText(lb).width,y);return y+36};
+ const t=document.createElement("canvas");t.width=W;t.height=10;const H=Math.ceil(paint(t.getContext("2d"))),c=document.createElement("canvas"),x=c.getContext("2d");c.width=W;c.height=H;x.fillStyle="#fff";x.fillRect(0,0,W,H);paint(x);x.strokeStyle=K;x.lineWidth=6;x.strokeRect(3,3,W-6,H-6);
+ await outPNG(c,`取扱説明書_${u}.png`);
+}
 const loadImg=src=>new Promise((ok,ng)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=ng;m.src=src});
 async function saveShelf(u){const a=artOf(u);if(!a)return;toast("画像をつくっています…");
  const W=2400,H=1700,img=await loadImg(artURL(a)),c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(img,0,0,W,H);
@@ -902,7 +970,7 @@ function renderPeople(){
   :(mine?"":'<p class="pnote">名前を登録して書くと、あなたと好みや価値観の近い人が上に並びます。</p>');
  $("#pnear").insertAdjacentHTML("beforeend",'<button class="link xlink" data-view="art">みんなの絵を展覧会で見る →</button>');
  $("#plist").innerHTML=us.length?us.map(u=>`<button class="f" aria-pressed="${u===S.person}" data-person="${esc(u)}">${aniIco(u)}${esc(name(u))}<small>${all.filter(th=>has(items(u,th.id))).length}</small></button>`).join(""):'<p class="none">まだ誰も書いていません。</p>';
- $("#pprof").innerHTML=S.person?profHTML(S.person)+shelfHTML(S.person):"";
+ $("#pprof").innerHTML=S.person?profHTML(S.person)+shelfHTML(S.person)+manualHTML(S.person):"";
  fitTitles();
  if(S.pmoreFor!==S.person){S.pmore=false;S.pmoreFor=S.person}
  const nfi=th=>(items(S.person,th.id)||[]).filter(v=>v&&String(v).trim()).length;
@@ -1015,10 +1083,11 @@ document.addEventListener("click",e=>{
  else if(t.dataset.see){S.theme=t.dataset.see;S.topen=true;go("themes")}
  else if(t.dataset.cat){S.cat=t.dataset.cat;render()}
  else if(t.dataset.theme){S.theme=t.dataset.theme;S.topen=true;renderThemes();scrollTo({top:0})}
- else if(t.closest("[data-seenprof]")){const me=myName();localStorage.setItem("sk-seen-"+me,profVer(me));$("#newprof").innerHTML="";$("#mineprof").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(t.closest("[data-seenprof]")){const me=myName();localStorage.setItem("sk-seen-"+me,profVer(me));$("#newprof").innerHTML="";(t.dataset.seenprof?$("#manual"):$("#mineprof")).scrollIntoView({behavior:"smooth",block:"start"})}
  else if(t.closest("[data-pmore]")){S.pmore=true;renderPeople()}
  else if(t.dataset.mtype){S.mapType=t.dataset.mtype;renderMap()}
  else if(t.dataset.img)saveImg(t.dataset.img);
+ else if(t.dataset.manual)saveManual(t.dataset.manual).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.letter)saveLetter(t.dataset.letter).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.shelf)saveShelf(t.dataset.shelf).catch(()=>toast("画像を作れませんでした"));
  else if(t.dataset.person){S.person=t.dataset.person;render();if(t.classList.contains("near"))$("#pprof").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -1036,7 +1105,7 @@ window.addEventListener("hashchange",route);
 renderMe();route();
 try{const c=JSON.parse(localStorage.getItem("sk-cache")||"null");if(c&&c.answers){applyList(c);status("前回の内容を表示しています。最新を読み込み中…")}}catch(e){}
 refresh(false);
-for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/art.json","art"],["data/recs.json","recs"],["data/places.json","places"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
+for(const [f,k] of [["data/covers.json","covers"],["data/profiles.json","profiles"],["data/categories.json","cmap"],["data/animals.json","animals"],["data/art.json","art"],["data/recs.json","recs"],["data/manuals.json","manuals"],["data/places.json","places"]])fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){S[k]=j;render()}}).catch(()=>{});
 setInterval(()=>{if(document.visibilityState==="visible"&&$("#ov").hidden)refresh(true)},60000);
 }
 </script>
